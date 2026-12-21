@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Summarizer — Free, Private, Runs in Your Browser</title>
+<meta name="description" content="Summarize articles and notes locally. Instant extractive summary, optional on-device DistilBART model. No signup, text never uploaded.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC",sans-serif;background:#0f1220;color:#eef} .wrap{max-width:960px;margin:auto;padding:20px}header{text-align:center;padding:30px 0 6px}h1{font-size:34px;margin:0}.sub{color:#aab}.card{background:#171b30;border:1px solid #262c4d;border-radius:16px;padding:20px;margin:16px 0}textarea{width:100%;background:#0f1220;color:#eef;border:1px solid #333a63;border-radius:12px;padding:14px;font-size:15px;resize:vertical}button{background:#6c5cff;color:#fff;border:0;padding:12px 22px;border-radius:999px;font-size:15px;cursor:pointer}button.ghost{background:transparent;border:1px solid #6c5cff;color:#bdb4ff;padding:8px 16px}button:disabled{opacity:.5}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.badge{display:inline-block;background:#1e2a1e;color:#7ee2a0;border:1px solid #2c5c3a;padding:4px 12px;border-radius:999px;font-size:13px;margin:3px}.warn{background:#2a2113;border-left:4px solid #ffb020;padding:10px 14px;border-radius:8px;font-size:14px}.out{white-space:pre-wrap;line-height:1.7;font-size:16px}.tag{display:inline-block;background:#232850;padding:5px 12px;border-radius:999px;margin:4px;font-size:14px}.muted{color:#99a;font-size:14px}input[type=range]{accent-color:#6c5cff}.lang{position:fixed;top:14px;right:16px;z-index:9}</style><style id="mob-fix-v1">/* MOB-FIX-V1 */
+html,body{overflow-x:clip}
+img,canvas,video,svg{max-width:100%}
+pre,table{max-width:100%}
+@media(max-width:640px){
+ input,select,textarea{font-size:16px!important}
+ button,.btn,a.btn{min-height:40px}
+ #preview{overflow-wrap:anywhere}
+}
+</style>
+</head><body>
+<button class="ghost lang" onclick="toggleLang()">中文</button><div class="wrap">
+<header><h1 data-en="✨ AI Summarizer" data-zh="✨ AI 摘要工具">✨ AI Summarizer</h1>
+<p class="sub" data-en="Paste text → key sentences instantly. Runs 100% in your browser, nothing is uploaded." data-zh="粘贴文本 → 立刻提取关键句。100% 本地运行，不上传。">Paste text → key sentences instantly. Runs 100% in your browser, nothing is uploaded.</p>
+<span class="badge" data-en="🔒 Private / local" data-zh="🔒 私密 / 本地">🔒 Private / local</span><span class="badge" data-en="No signup" data-zh="无需注册">No signup</span><span class="badge" data-en="English + Chinese" data-zh="中文 + 英文">English + Chinese</span></header>
+
+<div class="card">
+<textarea id="input" rows="10" placeholder="Paste an article, meeting notes, or a long email here…" data-ph-en="Paste an article, meeting notes, or a long email here…" data-ph-zh="在此粘贴文章、会议纪要或长邮件…"></textarea>
+<div class="row"><span id="stats" class="muted">0 words</span>
+<label><span data-en="Summary length" data-zh="摘要长度">Summary length</span>: <input type="range" id="len" min="1" max="10" value="3"> <b id="lenV">3</b> <span data-en="sentences" data-zh="句">sentences</span></label></div>
+<div class="row"><button onclick="summarize()" data-en="Summarize (instant)" data-zh="生成摘要（即时）">Summarize (instant)</button>
+<button class="ghost" onclick="sample()" data-en="Try a sample" data-zh="试用示例">Try a sample</button>
+<button class="ghost" onclick="document.getElementById('input').value='';upd()" data-en="Clear" data-zh="清空">Clear</button></div>
+<p class="muted" data-en="Instant mode is extractive: it ranks and picks the most important original sentences (TF-IDF + position). It does not rewrite text, so it never invents facts." data-zh="即时模式为抽取式：按重要性挑选原文关键句，不改写、不会编造。">Instant mode is extractive: it ranks and picks the most important original sentences (TF-IDF + position). It does not rewrite text, so it never invents facts.</p>
+</div>
+
+<div class="card" id="resultCard" style="display:none"><h3 data-en="Summary" data-zh="摘要">Summary</h3>
+<div class="out" id="output"></div><div id="keywords" style="margin-top:12px"></div>
+<div class="row"><button class="ghost" onclick="copyOut()" data-en="Copy" data-zh="复制">Copy</button>
+<button class="ghost" onclick="download()" data-en="Download .txt" data-zh="下载 .txt">Download .txt</button>
+<span id="ratio" class="muted"></span></div></div>
+
+<div class="card"><h3 data-en="Optional: abstractive AI model (on-device)" data-zh="可选：生成式 AI 模型（本地）">Optional: abstractive AI model (on-device)</h3>
+<div class="warn" data-en="⚠️ Honest label: this downloads the DistilBART model (~284 MB, quantized) from Hugging Face on first use, then caches it. English news-style text only, ~700 words per pass, can take 15–90s and may rephrase inaccurately. Your text still never leaves this device. Most people should use instant mode above." data-zh="⚠️ 如实说明：首次需从 Hugging Face 下载 DistilBART 模型（约284MB），之后缓存。仅适合英文新闻体，每次约700词，可能需15–90秒且改写可能不准。文本仍不离开本机。多数情况用上面的即时模式即可。">⚠️ Honest label: this downloads the DistilBART model (~284 MB, quantized) from Hugging Face on first use, then caches it. English news-style text only, ~700 words per pass, can take 15–90s and may rephrase inaccurately. Your text still never leaves this device. Most people should use instant mode above.</div>
+<div class="row"><button class="ghost" id="modelBtn" onclick="modelSummarize()" data-en="Load model & rewrite summary" data-zh="加载模型并生成改写摘要">Load model & rewrite summary</button><span id="modelStatus" class="muted"></span></div>
+<div class="out" id="modelOut"></div></div>
+
+<p class="muted" style="text-align:center"><span data-en="Free core tool" data-zh="免费核心工具">Free core tool</span> · <a href="/" style="color:#bdb4ff" data-en="More free tools" data-zh="更多免费工具">More free tools</a> ·<span data-en="Pro from $9/mo — all tools" data-zh="Pro $9/月起 — 全部工具">Pro from $9/mo — all tools</span> — <a href="https://www.creem.io/payment/prod_4F0a1jQTNGzNWfizwsEBbI" style="color:#bdb4ff" data-en="upgrade" data-zh="升级">upgrade</a> · <span data-en="Support" data-zh="支持">Support</span>: <a href="mailto:shaoouso@hotmail.com" style="color:#bdb4ff">shaoouso@hotmail.com</a></p>
+</div>
+<script>
+let lang=localStorage.getItem('owen-lang')||'en'; if(lang==='cn')lang='zh'; if(lang!=='zh')lang='en'; // EN default, accept legacy 'cn'
+function applyLang(){document.querySelectorAll('[data-en]').forEach(e=>e.textContent=lang==='zh'?e.dataset.zh:e.dataset.en);document.querySelectorAll('[data-ph-en]').forEach(e=>e.placeholder=lang==='zh'?e.dataset.phZh:e.dataset.phEn);document.querySelector('.lang').textContent=lang==='zh'?'EN':'中文';document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=lang==='zh'?'AI 摘要工具 — 免费、私密、浏览器本地运行':'AI Summarizer — Free, Private, Runs in Your Browser';upd();if(lastShow)show(lastShow.text,lastShow.kw,lastShow.orig,true);}
+function toggleLang(){lang=lang==='zh'?'en':'zh';localStorage.setItem('owen-lang',lang);applyLang()}
+const $=id=>document.getElementById(id);let lastShow=null;
+$('len').oninput=e=>$('lenV').textContent=e.target.value;
+function words(t){return (t.match(/[\u4e00-\u9fff]|[A-Za-z0-9']+/g)||[]).length}
+function upd(){const w=words($('input').value),m=Math.max(1,Math.round(w/200));$('stats').textContent=lang==='zh'?w+' 字 · 约 '+m+' 分钟阅读':w+' words · ~'+m+' min read'}
+$('input').oninput=upd;
+const STOP=new Set('the a an and or but if then else of at by for with about into through after over between out against during without before under around among is are was were be been being have has had do does did will would shall should can could may might must i you he she it we they this that these those as in on to from not no so very just also than too 的 了 是 在 和 与 及 或 但 而 就 都 也 还 把 被 让 给 从 到 对 为 之 其 这 那 有 无 不 人 们 个 中 上 下 里 后 前'.split(' '));
+function sentences(t){return t.replace(/\s+/g,' ').match(/[^.!?。！？；;]+[.!?。！？；;]?/g)?.map(s=>s.trim()).filter(s=>s.length>8)||[]}
+function tokens(s){const en=s.toLowerCase().match(/[a-z0-9']+/g)||[];const cn=s.match(/[\u4e00-\u9fff]{2}/g)||[];return en.concat(cn).filter(w=>!STOP.has(w)&&w.length>1)}
+function summarize(){
+ const t=$('input').value.trim(); if(!t){alert(lang==='zh'?'先粘贴文本':'Paste some text first');return}
+ const sents=sentences(t); if(sents.length<=2){show(t,sents);return}
+ const df={},tfAll={}; const sentTokens=sents.map(tokens);
+ sentTokens.forEach(ts=>{new Set(ts).forEach(w=>df[w]=(df[w]||0)+1);ts.forEach(w=>tfAll[w]=(tfAll[w]||0)+1)});
+ const N=sents.length;
+ const scored=sents.map((s,i)=>{let sc=0;const ts=sentTokens[i];ts.forEach(w=>sc+=Math.log(1+N/(df[w]||1)));sc/=Math.sqrt(ts.length+1);
+   if(i===0)sc*=1.35; if(i<3)sc*=1.15; if(i===N-1)sc*=1.1; if(/\d/.test(s))sc*=1.08; if(s.length<25)sc*=.7; return{s,i,sc}});
+ const k=Math.min(+$('len').value,N);
+ const picked=[...scored].sort((a,b)=>b.sc-a.sc).slice(0,k).sort((a,b)=>a.i-b.i);
+ const kw=Object.entries(tfAll).sort((a,b)=>b[1]-a[1]).slice(0,8).map(e=>e[0]);
+ show(picked.map(p=>p.s).join(' '),kw,t);
+}
+function show(text,kw,orig,silent){lastShow={text,kw,orig};$('resultCard').style.display='block';$('output').textContent=text;
+ $('keywords').innerHTML=(kw&&kw.length?'<b>'+(lang==='zh'?'关键词':'Keywords')+':</b> '+kw.map(k=>'<span class="tag">'+k+'</span>').join(''):'');
+ if(orig)$('ratio').textContent=lang==='zh'?'占原文长度的 '+Math.round(text.length/orig.length*100)+'%':Math.round(text.length/orig.length*100)+'% of original length';
+ if(!silent)$('resultCard').scrollIntoView({behavior:'smooth'})}
+function copyOut(){navigator.clipboard.writeText($('output').textContent)}
+function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('output').textContent],{type:'text/plain'}));a.download='summary.txt';a.click()}
+function sample(){if(lang==='zh'){$('input').value=`远程办公已经永久改变了企业的招聘方式。2026年一项针对4000家雇主的调查发现，62%的企业现在提供混合办公安排，主要是为了留住资深员工。生产力数据喜忧参半：在家专注的个人工作效率有所提升，而头脑风暴和带教则受到影响。重视书面沟通的企业效果最好，因为决策被记录下来，而不是困在会议里。随着企业缩小办公室规模，房地产成本大幅下降，平均节省18%。然而，初级员工表示，没有身边的同事，他们的学习速度变慢了。报告得出结论：当管理者衡量产出而不是工时时，混合办公就能成功；而当他们只是把办公室习惯搬到视频会议上时，就会失败。`;upd();summarize();return}$('input').value=`Remote work has permanently changed how companies hire. A 2026 survey of 4,000 employers found that 62 percent now offer hybrid schedules, mainly to retain senior staff. Productivity data is mixed: focused individual work improves at home, while brainstorming and mentoring suffer. Companies that invest in written communication report the best results, because decisions are documented instead of trapped in meetings. Real estate costs fell sharply as firms downsized offices, saving an average of 18 percent. However, junior employees say they learn slower without nearby colleagues. The report concludes that hybrid work succeeds when managers measure output instead of hours, and fails when they simply move office habits onto video calls.`;upd();summarize()}
+
+/* Transformers.js loader: China npm mirror first, then jsDelivr/unpkg;
+   model files via hf-mirror.com first, Hugging Face as fallback. */
+async function __loadTransformers(){
+ const urls=[
+  'https://cdn.npmmirror.com/packages/@huggingface/transformers/3.5.2/files/dist/transformers.min.js',
+  'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2',
+  'https://unpkg.com/@huggingface/transformers@3.5.2',
+  'https://esm.sh/@huggingface/transformers@3.5.2'];
+ let lastErr=null;
+ for(const u of urls){
+  try{const m=await import(u);m.env.allowLocalModels=false;
+   try{const dir=u.includes('/dist/')?u.slice(0,u.lastIndexOf('/')+1):u.replace(/@3\.5\.2$/,'@3.5.2/dist/');
+    if(m.env.backends&&m.env.backends.onnx&&m.env.backends.onnx.wasm)m.env.backends.onnx.wasm.wasmPaths=dir;}catch(_){}
+   return m;}
+  catch(e){lastErr=e;}
+ }
+ throw lastErr||new Error('Transformers.js failed to load from all mirrors');
+}
+async function __makePipeline(task,model,opts){
+ const {pipeline,env}=await __loadTransformers();
+ const hosts=['https://hf-mirror.com/','https://huggingface.co/'];
+ let lastErr=null;
+ for(const h of hosts){
+  try{env.remoteHost=h;return await pipeline(task,model,opts);}
+  catch(e){lastErr=e;}
+ }
+ throw lastErr||new Error('Model failed to load from all mirrors');
+}
+let pipe=null;
+async function modelSummarize(){
+ const t=$('input').value.trim(); if(words(t)<40){alert(lang==='zh'?'模型模式需要至少约40词的英文文本。':'Model mode needs at least ~40 words of English text.');return}
+ const btn=$('modelBtn');btn.disabled=true;
+ try{
+  if(!pipe){$('modelStatus').textContent=lang==='zh'?'正在下载模型（首次约284MB）…':'Downloading model (~284 MB first time)…';
+   pipe=await __makePipeline('summarization','Xenova/distilbart-cnn-6-6',{dtype:'q8',progress_callback:p=>{if(p.status==='progress')$('modelStatus').textContent=(lang==='zh'?'正在下载 ':'Downloading ')+p.file+' '+Math.round(p.progress||0)+'%'}});}
+  $('modelStatus').textContent=lang==='zh'?'正在本地生成摘要…':'Summarizing on-device…';
+  const chunk=t.slice(0,3500);
+  const out=await pipe(chunk,{max_new_tokens:90,min_new_tokens:25,num_beams:2});
+  $('modelOut').textContent=out[0].summary_text;$('modelStatus').textContent=lang==='zh'?'完成（模型改写，可能不准确）。':'Done (model, may rephrase).';
+ }catch(e){$('modelStatus').textContent=(lang==='zh'?'模型在此设备上加载/运行失败——上方即时模式仍可用。（':'Model failed to load/run on this device — instant mode above still works. (')+e.message+(lang==='zh'?'）':')')}
+ btn.disabled=false;
+}
+applyLang();
+</script>
+
+
+
+
+
+
+<p class="owen-single-link" style="text-align:center;font-size:12px;opacity:.65;margin:14px auto">Prefer just this one? <a href="https://www.creem.io/payment/prod_2BWGYRp79rvx9DD84KYHig" style="color:inherit;text-decoration:underline">AI Tools Pro $19 one-time</a> · 只想要这个？<a href="https://www.creem.io/payment/prod_2BWGYRp79rvx9DD84KYHig" style="color:inherit;text-decoration:underline">AI 工具包 $19 一次付费</a></p><!-- OWEN-LICENSE-V1 -->
+<script>
+(function(){
+var PRODUCTS={
+ "prod_6YnjyjZFBGTQJDSEBRn0Ii":["formula"],"prod_5lFIOSyErHzhwLc4TBkCIv":["invoice"],
+ "prod_Spzo5bhuzYvw0fKuDQ1Dr":["ats"],"prod_3C0L2W3BKIayXZ7QX8mqjU":["hook"],
+ "prod_3zA6Pv5dEo5G3vNfSHzK7v":["profit"],"prod_5gvqOGOgF0jy4v5wk1KXsM":["contract"],
+ "prod_KZf9YH6G4lotLCpmvp7Vc":["pdf-toolkit"],"prod_25K9WfoHVstWW9vrPavxXP":["image-toolkit"],
+ "prod_4M0HlOmhflD9rRRwiAd0s7":["qr-generator"],"prod_3OOlv805xgMXN4RWl4Fbh4":["ocr"],
+ "prod_6SWrxrb2qKm5XByI1PG1QC":["transcriber"],
+ "prod_2BWGYRp79rvx9DD84KYHig":["ai-summarizer","ai-sentiment","ai-bg-remover","ai"],
+ "prod_4AhTkPxXRTwTRw2Eulu12f":["json"],"prod_32bc1SB7XhhOjNhIU3XRvK":["regex"],
+ "prod_4ipdhbUOdQrDtWUPKYy9uA":["markdown"],"prod_5LZHGLr6YM3B5uex9PMVH3":["color"]};
+var ALL="prod_4epyNJIgx1ZEc1IHJKR8mX";
+var ALLS=[ALL,"prod_4F0a1jQTNGzNWfizwsEBbI","prod_73GTDryhU6ryzxfOlLhmpV","prod_3FWbH055wnyqDKElbLJrw3"];
+var ALLFLAGS=["formula","invoice","ats","hook","profit","contract","pdf-toolkit","image-toolkit","qr-generator","ocr","transcriber","ai-summarizer","ai-sentiment","ai-bg-remover","ai","json","regex","markdown","color"];
+function decide(r){ // pure: license response -> {ok,flags,reason}
+ if(!r||typeof r!=="object")return{ok:false,reason:"bad"};
+ if(r.status==="expired")return{ok:false,reason:"expired"};
+ if(r.status==="disabled")return{ok:false,reason:"disabled"};
+ if(r.status!=="active"&&r.status!=="inactive")return{ok:false,reason:"status"};
+ if(r.expires_at&&Date.parse(r.expires_at)<Date.now())return{ok:false,reason:"expired"};
+ if(ALLS.indexOf(r.product_id)>=0)return{ok:true,flags:ALLFLAGS.slice(),all:true};
+ var f=PRODUCTS[r.product_id]; if(!f)return{ok:false,reason:"product"};
+ return{ok:true,flags:f.slice()};}
+window.__owenLicense={decide:decide,PRODUCTS:PRODUCTS,ALL:ALL,ALLS:ALLS};
+function lang(){return localStorage.getItem("owen-lang")==="zh"?"zh":"en";}
+var T={en:{btn:"Activate Pro",title:"Activate Pro license",ph:"Paste license key from your Creem receipt email",go:"Activate",checking:"Checking…",ok:"Pro activated on this device 🎉 Reloading…",okAll:"All-Access activated — every tool unlocked 🎉 Reloading…",active:"Pro active ✓",bad:"Key not recognized. Check for typos, or activation may not be enabled yet — email shaoouso@hotmail.com with your receipt and we'll sort it out.",expired:"This license has expired.",disabled:"This license is disabled. Email shaoouso@hotmail.com.",product:"This key is for a different product.",net:"Network error — please retry.",empty:"Please paste your license key.",tipTitle:"How Pro stays unlocked",tip:"After payment, Creem emails you a license key. Paste it here once — it is stored in this browser, so Pro stays unlocked next time you open the site, even after closing the browser. New device/browser or cleared data? Paste the same key again (up to 3 devices). Monthly ($9) and yearly ($59) plans auto-renew; if you cancel, Pro lasts until the end of the paid period, then free quotas return. Lifetime ($149) and single-tool Pro never expire.",note:"No account needed: your key is stored in this browser. On a new device, just paste the same key again (up to 3 devices)."},
+zh:{btn:"激活 Pro",title:"激活 Pro 授权",ph:"粘贴 Creem 收据邮件里的 license key",go:"激活",checking:"验证中…",ok:"Pro 已在本设备激活 🎉 刷新中…",okAll:"All-Access 已激活，全部工具解锁 🎉 刷新中…",active:"Pro 已激活 ✓",bad:"无法识别该 key。请检查拼写，或激活功能尚未开启——把收据发到 shaoouso@hotmail.com 我们帮你处理。",expired:"该授权已过期。",disabled:"该授权已被禁用，请联系 shaoouso@hotmail.com。",product:"该 key 属于其他产品。",net:"网络错误，请重试。",empty:"请先粘贴 license key。",tipTitle:"付费后如何保持 Pro",tip:"付款后 Creem 会邮件发 license key。在这里粘贴一次即可——key 保存在本浏览器，下次打开网站（哪怕关过浏览器）自动保持 Pro。换设备/浏览器或清除了数据，重新粘贴同一个 key 即可（最多 3 台）。月付（$9）与年付（$59）自动续费；取消后 Pro 保持到已付周期结束，之后回到免费额度。终身版（$149）与单工具 Pro 永不过期。",note:"无需账号：key 保存在本浏览器。换设备时粘贴同一个 key 即可（最多3台）。"}};
+function saved(){try{return JSON.parse(localStorage.getItem("owen-license")||"null")}catch(e){return null}}
+function apply(key,r,d){localStorage.setItem("owen-license",JSON.stringify({key:key,product_id:r.product_id,status:r.status,expires_at:r.expires_at||null,ts:Date.now()}));
+ d.flags.forEach(function(f){localStorage.setItem("owen-pro-"+f,"1")});
+ if(d.all)localStorage.setItem("owen-pro-all","1");}
+async function call(path,body){var res=await fetch("https://api.creem.io/v1/client/licenses/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ var data=null;try{data=await res.json()}catch(e){}
+ return{status:res.status,data:data};}
+async function activate(key){
+ var v=await call("validate",{key:key});
+ if(v.status===404)return{err:"bad"};
+ if(v.status!==200||!v.data)return{err:"net"};
+ var r=v.data;
+ if(r.status==="inactive"){var a=await call("activate",{key:key,instance_name:"owentemplates.com"});
+   if(a.status===200&&a.data)r=a.data; else if(a.status===404)return{err:"bad"};}
+ var d=decide(r); if(!d.ok)return{err:d.reason};
+ apply(key,r,d); return{ok:true,all:!!d.all};}
+function build(){
+ var s=saved(),t=T[lang()];
+ var wrap=document.createElement("div");wrap.className="owen-ui";
+ wrap.innerHTML='<div style="position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:8px;align-items:center"><button id="owen-lic-tip-btn" aria-label="How Pro activation works" title="!" style="width:22px;height:22px;padding:0;border-radius:50%;background:rgba(22,24,29,.85);color:#f5b301;border:1px solid rgba(245,179,1,.55);font-size:13px;line-height:1;cursor:pointer;opacity:.85">i</button><button id="owen-lic-btn" style="background:#f5b301;color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)">'+(s?t.active:t.btn)+'</button></div>'
+ +'<div id="owen-lic-tip" role="tooltip" style="display:none;position:fixed;right:16px;bottom:64px;z-index:10000;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #f5b301;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif;font-size:13px;line-height:1.6"><div id="owen-lic-tip-title" style="font-weight:700;margin-bottom:6px;color:#f5b301">'+t.tipTitle+'</div><div id="owen-lic-tip-body">'+t.tip+'</div></div>'
+ +'<div id="owen-lic-panel" style="display:none;position:fixed;right:16px;bottom:64px;z-index:9999;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #333;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif">'
+ +'<div id="owen-lic-title" style="font-weight:700;margin-bottom:8px">'+t.title+'</div>'
+ +'<input id="owen-lic-key" placeholder="'+t.ph+'" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #444;background:#0d0f12;color:#eee;margin-bottom:8px">'
+ +'<button id="owen-lic-go" style="width:100%;padding:10px;border:0;border-radius:8px;background:#f5b301;color:#111;font-weight:700;cursor:pointer">'+t.go+'</button>'
+ +'<div id="owen-lic-msg" role="alert" aria-live="polite" style="display:none;font-size:13px;margin-top:8px;line-height:1.5;padding:8px 10px;border-radius:8px"></div>'
+ +'<div id="owen-lic-note" style="font-size:12px;color:#999;margin-top:8px;line-height:1.5">'+t.note+'</div>'
+ +'<div style="font-size:13px;margin-top:10px;line-height:1.7"><a href="https://www.creem.io/payment/prod_4F0a1jQTNGzNWfizwsEBbI" style="color:#f5b301" id="owen-lic-all1">All-Access $9/mo</a> · <a href="https://www.creem.io/payment/prod_73GTDryhU6ryzxfOlLhmpV" style="color:#f5b301" id="owen-lic-all2">$59/yr (save 45%)</a> · <a href="https://www.creem.io/payment/prod_3FWbH055wnyqDKElbLJrw3" style="color:#f5b301" id="owen-lic-all3">Lifetime $149</a></div></div>';
+ document.body.appendChild(wrap);
+ function relabel(){var tt=T[lang()];
+   wrap.querySelector("#owen-lic-btn").textContent=s?tt.active:tt.btn;
+   wrap.querySelector("#owen-lic-title").textContent=tt.title;
+   wrap.querySelector("#owen-lic-key").placeholder=tt.ph;
+   wrap.querySelector("#owen-lic-go").textContent=tt.go;
+   wrap.querySelector("#owen-lic-note").textContent=tt.note;
+   wrap.querySelector("#owen-lic-tip-title").textContent=tt.tipTitle;
+   wrap.querySelector("#owen-lic-tip-body").textContent=tt.tip;
+   wrap.querySelector("#owen-lic-tip-btn").setAttribute("aria-label",lang()==="zh"?"Pro 激活说明":"How Pro activation works");
+   var zh=lang()==="zh";
+   wrap.querySelector("#owen-lic-all1").textContent=zh?"All-Access $9/月":"All-Access $9/mo";
+   wrap.querySelector("#owen-lic-all2").textContent=zh?"$59/年（省 45%）":"$59/yr (save 45%)";
+   wrap.querySelector("#owen-lic-all3").textContent=zh?"终身 $149":"Lifetime $149";}
+ relabel();
+ if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(relabel);
+ var panel=wrap.querySelector("#owen-lic-panel"),msg=wrap.querySelector("#owen-lic-msg"),input=wrap.querySelector("#owen-lic-key");
+ var lastMsg=null;
+ function showMsg(key,kind){lastMsg={key:key,kind:kind};var tt=T[lang()];
+   msg.textContent=tt[key]||tt.bad;msg.style.display="block";
+   if(kind==="ok"){msg.style.background="rgba(46,160,67,.18)";msg.style.color="#7ee787";msg.style.border="1px solid #2ea043";}
+   else if(kind==="info"){msg.style.background="rgba(245,179,1,.15)";msg.style.color="#ffd75e";msg.style.border="1px solid #f5b301";}
+   else{msg.style.background="rgba(248,81,73,.18)";msg.style.color="#ffa198";msg.style.border="1px solid #f85149";}}
+ if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(function(){if(lastMsg)showMsg(lastMsg.key,lastMsg.kind);});
+ if(s)input.value=s.key||"";
+ var tip=wrap.querySelector("#owen-lic-tip");
+ wrap.querySelector("#owen-lic-btn").onclick=function(){tip.style.display="none";panel.style.display=panel.style.display==="none"?"block":"none";};
+ wrap.querySelector("#owen-lic-tip-btn").onclick=function(){panel.style.display="none";tip.style.display=tip.style.display==="none"?"block":"none";};
+ wrap.querySelector("#owen-lic-go").onclick=async function(){
+   var key=input.value.trim();
+   if(!key){showMsg("empty","err");input.focus();return;}
+   showMsg("checking","info");
+   try{var r=await activate(key);
+     if(r.ok){showMsg(r.all?"okAll":"ok","ok");setTimeout(function(){location.reload()},900);}
+     else showMsg(T[lang()][r.err]?r.err:"bad","err");
+   }catch(e){showMsg("net","err");}};
+ // silent revalidate saved key (revoke/expire), keep flags on network failure
+ if(s&&s.key){call("validate",{key:s.key}).then(function(v){
+   if(v.status===200&&v.data){var d=decide(v.data);
+     if(d.ok)apply(s.key,v.data,d);
+     else{ALLFLAGS.forEach(function(f){localStorage.removeItem("owen-pro-"+f)});localStorage.removeItem("owen-pro-all");localStorage.removeItem("owen-license");}}
+ }).catch(function(){});}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
+})();
+</script>
+<!-- /OWEN-LICENSE-V1 -->
+</body></html>
