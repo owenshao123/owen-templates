@@ -88,6 +88,16 @@
   .foot{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between}
   @media (max-width:640px){ nav a{margin-left:12px;font-size:.88rem} nav a:first-child{margin-left:0} .hero{padding:52px 0 46px} section{padding:46px 0} .card{padding:20px} }
 </style>
+<style id="mob-fix-v1">/* MOB-FIX-V1 */
+html,body{overflow-x:clip}
+img,canvas,video,svg{max-width:100%}
+pre,table{max-width:100%}
+@media(max-width:640px){
+ input,select,textarea{font-size:16px!important}
+ button,.btn,a.btn{min-height:40px}
+ #preview{overflow-wrap:anywhere}
+}
+</style>
 </head>
 <body>
 
