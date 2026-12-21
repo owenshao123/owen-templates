@@ -40,7 +40,7 @@ pre,table{max-width:100%}
 <p class="sub" data-en="OpenAI Whisper running 100% in your browser. Meetings, interviews, podcasts, voice notes — audio never leaves your device." data-zh="OpenAI Whisper 在浏览器本地运行。会议、访谈、播客、语音备忘——音频不上传。">OpenAI Whisper running 100% in your browser. Meetings, interviews, podcasts, voice notes — audio never leaves your device.</p>
 <span class="pill" data-en="🔒 No upload" data-zh="🔒 不上传">🔒 No upload</span><span class="pill">Whisper</span><span class="pill" data-en="English + Chinese + 90 languages" data-zh="中文+英文+90种语言">English + Chinese + 90 languages</span></header>
 
-<div id="gate"><span id="gateTxt"></span><button onclick="upgrade()" data-en="Go Pro — $9/mo, all tools" data-zh="升级专业版 $29">Go Pro — $9/mo, all tools</button></div>
+<div id="gate"><span id="gateTxt"></span><button onclick="upgrade()" data-en="Go Pro — $9/mo, all tools" data-zh="升级 All-Access $9/月 · 全部工具">Go Pro — $9/mo, all tools</button></div>
 
 <div class="card">
 <div class="drop" id="drop"><div style="font-size:40px">🎧</div><p data-en="Drop an audio/video file here or click to choose" data-zh="拖入音频/视频文件，或点击选择">Drop an audio/video file here or click to choose</p><p class="muted">MP3 · WAV · M4A · OGG · MP4 · WebM</p></div>
@@ -67,7 +67,7 @@ pre,table{max-width:100%}
 
 <div class="card"><h2 data-en="Pricing" data-zh="定价">Pricing</h2><div class="price">
 <div class="plan"><h3 data-en="Free" data-zh="免费版">Free</h3><div class="amt">$0</div><ul class="muted"><li data-en="3 files / day, up to 10 min each" data-zh="每天3个文件，每个≤10分钟">3 files / day, up to 10 min each</li><li data-en="Copy & .txt export" data-zh="复制/.txt 导出">Copy &amp; .txt export</li><li data-en="Timestamps on screen" data-zh="页面时间戳">Timestamps on screen</li></ul></div>
-<div class="plan pro"><h3 data-en="Pro" data-zh="专业版">Pro</h3><div class="amt">$29 <small class="muted" data-en="one-time" data-zh="买断">one-time</small></div><ul class="muted"><li data-en="Unlimited files & length" data-zh="不限文件数与时长">Unlimited files &amp; length</li><li data-en=".srt subtitle export" data-zh=".srt 字幕导出">.srt subtitle export</li><li data-en="Base model recommended for accuracy" data-zh="可用 Base 模型提精度">Base model recommended for accuracy</li></ul>
+<div class="plan pro"><h3 data-en="All-Access ⭐" data-zh="All-Access 全部工具 ⭐">All-Access ⭐</h3><div class="amt">$9 <small>/mo · $59/yr · $149 lifetime</small></div><ul class="muted"><li data-en="Unlimited files & length" data-zh="不限文件数与时长">Unlimited files &amp; length</li><li data-en=".srt subtitle export" data-zh=".srt 字幕导出">.srt subtitle export</li><li data-en="Base model recommended for accuracy" data-zh="可用 Base 模型提精度">Base model recommended for accuracy</li></ul>
 <button onclick="upgrade()" data-en="Get Pro" data-zh="购买专业版">Get Pro</button></div></div>
 <p class="muted" data-en="Powered by open-source Whisper (MIT) via Transformers.js (Apache-2.0). License key is emailed after checkout." data-zh="基于开源 Whisper（MIT）+ Transformers.js（Apache-2.0）。付款后授权码将发送至邮箱。">Powered by open-source Whisper (MIT) via Transformers.js (Apache-2.0). License key is emailed after checkout.</p>
 <div class="row"><input id="lic" placeholder="License key" data-ph-en="License key" data-ph-zh="授权码" style="flex:1;padding:10px;border-radius:10px;background:#0f1115;color:#e8eaf0;border:1px solid #3a4454"><button class="ghost" onclick="activate()" data-en="Activate" data-zh="激活">Activate</button><span class="muted" id="licMsg"></span></div>
@@ -76,7 +76,7 @@ pre,table{max-width:100%}
 </div>
 <script>
 // i18n + gate in a classic script so the language toggle works even if the model CDN is unreachable.
-var CFG={tool:"transcriber",creem:"https://www.creem.io/payment/prod_6SWrxrb2qKm5XByI1PG1QC",freePerDay:3,freeMaxSec:600};
+var CFG={tool:"transcriber",creem:"https://www.creem.io/payment/prod_4F0a1jQTNGzNWfizwsEBbI",freePerDay:3,freeMaxSec:600};
 var lang=localStorage.getItem("owen-lang")||"en"; // EN default
 if(lang==="cn")lang="zh"; if(lang!=="zh")lang="en"; // accept legacy 'cn' from other tools
 var __status=null,__meta=null,__copied=false,__licState=null;window.__segs=[];
@@ -210,7 +210,7 @@ runBtn.onclick=async function(){
 
 
 
-<!-- OWEN-LICENSE-V1 -->
+<p class="owen-single-link" style="text-align:center;font-size:12px;opacity:.65;margin:14px auto">Prefer just this one? <a href="https://www.creem.io/payment/prod_6SWrxrb2qKm5XByI1PG1QC" style="color:inherit;text-decoration:underline">Single-tool Pro $29 one-time</a> · 只想要这个？<a href="https://www.creem.io/payment/prod_6SWrxrb2qKm5XByI1PG1QC" style="color:inherit;text-decoration:underline">单工具 Pro $29 一次付费</a></p><!-- OWEN-LICENSE-V1 -->
 <script>
 (function(){
 var PRODUCTS={

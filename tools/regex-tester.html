@@ -324,7 +324,7 @@ pre,table{max-width:100%}
     </div>
     <div class="price-card pro-card">
       <h3 data-i18n="proName">Pro</h3>
-      <div class="price">$9 <small data-i18n="proOnce">one-time · no subscription</small></div>
+      <div class="price">$9 <small>/mo · $59/yr · $149 lifetime</small></div>
       <ul>
         <li data-i18n="pro1">Everything in Free</li>
         <li data-i18n="pro2">Unlimited matches displayed &amp; highlighted</li>
@@ -342,7 +342,7 @@ pre,table{max-width:100%}
   <p class="lead"></p>
   <details><summary data-i18n="faq1q">Is my text uploaded anywhere?</summary><p data-i18n="faq1a">No. This tool is a single self-contained page with no external scripts, fonts or APIs. Your pattern and test text are processed only by your own browser and never leave your device.</p></details>
   <details><summary data-i18n="faq2q">Which regex flavor is used for testing?</summary><p data-i18n="faq2a">JavaScript (ECMAScript) RegExp, including named groups (?&lt;name&gt;…), lookbehind, and the g i m s u y flags. The generated Python and Go snippets translate flags and replacement references for you, and note anything that has no direct equivalent (such as the sticky y flag).</p></details>
-  <details><summary data-i18n="faq3q">What exactly does Pro unlock?</summary><p data-i18n="faq3a">Free shows the first 20 matches, lets you preview (but not copy) the replace result, and includes 3 snippet copies per day. Pro ($9 one-time) removes all three limits: unlimited matches, copyable replace-all results, and unlimited snippet copies.</p></details>
+  <details><summary data-i18n="faq3q">What exactly does Pro unlock?</summary><p data-i18n="faq3a">Free shows the first 20 matches, lets you preview (but not copy) the replace result, and includes 3 snippet copies per day. Pro (All-Access $9/mo) removes all three limits: unlimited matches, copyable replace-all results, and unlimited snippet copies.</p></details>
   <details><summary data-i18n="faq4q">Why does a pattern sometimes match nothing / an empty string?</summary><p data-i18n="faq4a">Patterns that can match zero characters (like a* or \b) produce empty matches — these are shown in the list with their index and a thin highlight marker. Without the g flag only the first match is reported, exactly like String.replace and RegExp.exec.</p></details>
 </section>
 
@@ -366,7 +366,7 @@ pre,table{max-width:100%}
 <script>
 "use strict";
 /* ================= Config ================= */
-const CREEM_URL = 'https://www.creem.io/payment/prod_32bc1SB7XhhOjNhIU3XRvK'; /* parent replaces with the real Creem checkout URL */
+const CREEM_URL = 'https://www.creem.io/payment/prod_4F0a1jQTNGzNWfizwsEBbI'; /* parent replaces with the real Creem checkout URL */
 const FREE_MATCH_LIMIT = 20;
 const FREE_SNIPPET_COPIES_PER_DAY = 3;
 const MAX_MATCHES = 50000; /* safety cap against pathological patterns */
@@ -403,7 +403,7 @@ en:{
   free1:"Live regex testing with highlighted matches",free2:"First 20 matches shown with groups & named groups",
   free3:"Replace preview with $1 / $<name> support",free4:"Common-pattern library & token explanations",
   free5:"3 code-snippet copies per day",free6:"Copying the full replace result",
-  freeBtn:"You're on Free",proOnce:"one-time · no subscription",
+  freeBtn:"You're on Free",proOnce:"/mo · $59/yr · $149 lifetime",
   pro1:"Everything in Free",pro2:"Unlimited matches displayed & highlighted",pro3:"Copy the full replace-all result",
   pro4:"Unlimited JS / Python / Go snippet copies",pro5:"Unlocks instantly in this browser after checkout",
   proActiveBtn:"★ Pro active — thank you!",
@@ -411,7 +411,7 @@ en:{
   faqTitle:"FAQ",
   faq1q:"Is my text uploaded anywhere?",faq1a:"No. This tool is a single self-contained page with no external scripts, fonts or APIs. Your pattern and test text are processed only by your own browser and never leave your device.",
   faq2q:"Which regex flavor is used for testing?",faq2a:"JavaScript (ECMAScript) RegExp, including named groups (?<name>…), lookbehind, and the g i m s u y flags. The generated Python and Go snippets translate flags and replacement references for you, and note anything that has no direct equivalent (such as the sticky y flag).",
-  faq3q:"What exactly does Pro unlock?",faq3a:"Free shows the first 20 matches, lets you preview (but not copy) the replace result, and includes 3 snippet copies per day. Pro ($9 one-time) removes all three limits: unlimited matches, copyable replace-all results, and unlimited snippet copies.",
+  faq3q:"What exactly does Pro unlock?",faq3a:"Free shows the first 20 matches, lets you preview (but not copy) the replace result, and includes 3 snippet copies per day. Pro (All-Access $9/mo) removes all three limits: unlimited matches, copyable replace-all results, and unlimited snippet copies.",
   faq4q:"Why does a pattern sometimes match an empty string?",faq4a:"Patterns that can match zero characters (like a* or \\b) produce empty matches — these are shown in the list with their index and a thin highlight marker. Without the g flag only the first match is reported, exactly like String.replace and RegExp.exec.",
   footerNote:"Runs 100% locally in your browser — your patterns and text never leave this device.",
   invalidRegex:"Invalid regular expression: ",enterPattern:"Enter a pattern to start matching.",
@@ -469,11 +469,11 @@ zh:{
   pro1:"包含免费版全部功能",pro2:"无限显示与高亮匹配结果",pro3:"复制完整的全部替换结果",
   pro4:"无限复制 JS / Python / Go 代码片段",pro5:"结账后在本浏览器立即解锁",
   proActiveBtn:"★ Pro 已激活 — 谢谢支持！",
-  upgradeBtn:"升级 Pro — $9",closeBtn:"关闭",
+  upgradeBtn:"升级 All-Access — $9/月",closeBtn:"关闭",
   faqTitle:"常见问题",
   faq1q:"我的文本会被上传吗？",faq1a:"不会。本工具是单个自包含页面，无任何外部脚本、字体或 API。你的模式与测试文本只在你自己的浏览器中处理，永不离开你的设备。",
   faq2q:"测试使用的是哪种正则方言？",faq2a:"JavaScript (ECMAScript) RegExp，支持命名组 (?<name>…)、后行断言以及 g i m s u y 标志。生成的 Python 与 Go 代码会自动转换标志和替换引用，并注明无直接对应项（如粘滞 y 标志）。",
-  faq3q:"Pro 具体解锁什么？",faq3a:"免费版显示前 20 个匹配、可预览但不可复制替换结果、每天可复制 3 次代码片段。Pro（$9 一次性）解除全部三项限制：无限匹配、可复制全部替换结果、无限代码片段复制。",
+  faq3q:"Pro 具体解锁什么？",faq3a:"免费版显示前 20 个匹配、可预览但不可复制替换结果、每天可复制 3 次代码片段。Pro（All-Access $9/月）解除全部三项限制：无限匹配、可复制全部替换结果、无限代码片段复制。",
   faq4q:"为什么有时会匹配到空字符串？",faq4a:"可以匹配零个字符的模式（如 a* 或 \\b）会产生空匹配——列表中会显示其位置，高亮区以细线标记。未开启 g 标志时只报告第一个匹配，与 String.replace 和 RegExp.exec 的行为一致。",
   footerNote:"100% 在你的浏览器本地运行——你的模式与文本永不离开本设备。",
   invalidRegex:"正则表达式无效：",enterPattern:"输入一个模式开始匹配。",
@@ -492,7 +492,7 @@ zh:{
   snippetLockedMsg:"今日免费代码片段复制已用完——Pro 可无限使用。",
   loadedPattern:function(name){return "已载入："+name;},
   truncated:"已在 50,000 个匹配处停止（安全上限）。",
-  proModalTitle:"升级 Pro — $9 一次性",
+  proModalTitle:"升级 All-Access — $9/月 一次性",
   checkoutSoonEn:"Pro checkout coming soon — email shaoouso@hotmail.com and we'll set you up.",
   checkoutSoonZh:"Pro 结账即将上线 — 请发邮件至 shaoouso@hotmail.com，我们会为你开通。",
   alreadyPro:"本浏览器已激活 Pro。尽情使用无限匹配、替换复制与代码片段吧！"
@@ -1225,7 +1225,7 @@ if (typeof module !== "undefined" && module.exports) {
 
 
 
-<!-- OWEN-LICENSE-V1 -->
+<p class="owen-single-link" style="text-align:center;font-size:12px;opacity:.65;margin:14px auto">Prefer just this one? <a href="https://www.creem.io/payment/prod_32bc1SB7XhhOjNhIU3XRvK" style="color:inherit;text-decoration:underline">Single-tool Pro $9 one-time</a> · 只想要这个？<a href="https://www.creem.io/payment/prod_32bc1SB7XhhOjNhIU3XRvK" style="color:inherit;text-decoration:underline">单工具 Pro $9 一次付费</a></p><!-- OWEN-LICENSE-V1 -->
 <script>
 (function(){
 var PRODUCTS={

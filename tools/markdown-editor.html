@@ -193,7 +193,7 @@ pre,table{max-width:100%}
     </div>
     <div class="card pro-card">
       <h3>⭐ Pro</h3>
-      <div class="price">$9 <small data-i18n="once">one-time, forever</small></div>
+      <div class="price">$9 <small>/mo · $59/yr · $149 lifetime</small></div>
       <ul>
         <li data-i18n="p1">Everything in Free</li>
         <li data-i18n="p2">Copy rendered HTML to clipboard</li>
@@ -229,7 +229,7 @@ pre,table{max-width:100%}
 
 <script>
 'use strict';
-var CREEM_URL = 'https://www.creem.io/payment/prod_4ipdhbUOdQrDtWUPKYy9uA';
+var CREEM_URL = 'https://www.creem.io/payment/prod_4F0a1jQTNGzNWfizwsEBbI';
 var PRO_KEY = 'owen-pro-markdown';
 var LANG_KEY = 'owen-lang';
 var DOC_KEY = 'owen-md-doc';
@@ -375,8 +375,8 @@ function parseMarkdown(md){
 // PARSER_END
 
 var I18N = {
-  en:{title:'Markdown Editor with Live Preview',sub:'Write Markdown on the left, see it rendered instantly on the right. Tables, task lists, code blocks and more — everything runs 100% locally in your browser. Nothing is uploaded.',b1:'100% local & private',b2:'Autosaves as you type',b3:'No sign-up',b4:'Tables · Tasks · Code',tLink:'Link',tImage:'Image',tList:'List',tTask:'Task',tTable:'Table',tQuote:'Quote',tplPick:'📄 Insert template…',tplBlog:'Blog post',tplMeeting:'Meeting notes',import:'⬆ Import .md',dlMd:'⬇ Download .md',copyHtml:'Copy HTML 🔒 Pro',exportHtml:'Export HTML 🔒 Pro',print:'🖨 Print / PDF',sample:'Reset sample',preview:'Preview',words:'words',chars:'characters',lines:'lines',read:'min read',freeT:'Free',f1:'Edit & live preview, unlimited',f2:'Download .md, import .md, print / PDF',f3:'Autosave in your browser',f4:'Templates: 3 inserts per day',f5:'Copy HTML / Export styled HTML',current:'Current plan',once:'one-time, forever',p1:'Everything in Free',p2:'Copy rendered HTML to clipboard',p3:'Export a standalone styled HTML file',p4:'Unlimited template inserts',p5:'Support an indie maker 🙏',upgrade:'Go Pro — $9/mo, all tools',howT:'How it works',how:'Type Markdown and watch the preview update instantly. Your document autosaves to this browser only (localStorage) — close the tab and come back, it will still be here. Use Import to open an existing .md file, Download .md to save your work, and Print / PDF for a clean paper copy. Pro adds one-click HTML copy and standalone HTML export.',syntaxT:'Supported syntax',syntax:'Headings, bold / italic / strikethrough, inline code and fenced code blocks, links, images, bullet / numbered / task lists, blockquotes, horizontal rules, tables, and line breaks. Raw HTML in your document is escaped, never executed.',foot:'Your text never leaves this device.',close:'Got it',saved:'✓ Saved locally',proOn:'⭐ Pro unlocked',freePlan:'Free plan',copied:'HTML copied to clipboard ✓',exported:'HTML file downloaded ✓',imported:'File imported ✓',tplLimitT:'Daily template limit reached',tplLimit:'Free plan includes 3 template inserts per day. Upgrade to Pro ($9 one-time) for unlimited templates, HTML copy and HTML export.',soonT:'Pro is coming soon',soon:'Online checkout is not open yet. To get Pro ($9 one-time) or ask a question, email shaoouso@hotmail.com and we will set you up.',tplLeft:function(n){return 'Templates left today: '+n;},confirmReset:'Replace the current document with the sample?',docTitle:'Free Online Markdown Editor with Live Preview — Owen Templates',langLabel:'Language',heading1:'Heading 1',heading2:'Heading 2',boldT:'Bold',italicT:'Italic',strikeT:'Strikethrough',inlineCodeT:'Inline code',codeBlockT:'Code block',orderedT:'Numbered list',hrT:'Horizontal rule',templatesLabel:'Templates',editorLabel:'Markdown editor',editorPh:'Start writing Markdown…',phHeading:'Heading',phBold:'bold text',phItalic:'italic text',phStrike:'struck text',phCode:'code',phCodeComment:'// your code here',phLink:'link text',phAlt:'Alt text',phList:'List item',phTask:'Task',phQuote:'Quote',colA:'Column A',colB:'Column B',colC:'Column C',cell:'Cell',docFallback:'Document',exportFooter:'Created with Owen Templates Markdown Editor · owentemplates.com'},
-  zh:{title:'Markdown 编辑器 · 实时预览',sub:'左边写 Markdown，右边即时渲染。支持表格、任务列表、代码块等——全部在你的浏览器本地运行，不上传任何内容。',b1:'100% 本地 · 隐私安全',b2:'输入即自动保存',b3:'无需注册',b4:'表格 · 任务 · 代码',tLink:'链接',tImage:'图片',tList:'列表',tTask:'任务',tTable:'表格',tQuote:'引用',tplPick:'📄 插入模板…',tplBlog:'博客文章',tplMeeting:'会议纪要',import:'⬆ 导入 .md',dlMd:'⬇ 下载 .md',copyHtml:'复制 HTML 🔒 Pro',exportHtml:'导出 HTML 🔒 Pro',print:'🖨 打印 / PDF',sample:'恢复示例',preview:'预览',words:'词',chars:'字符',lines:'行',read:'分钟阅读',freeT:'免费版',f1:'编辑与实时预览，不限量',f2:'下载 .md、导入 .md、打印 / PDF',f3:'浏览器本地自动保存',f4:'模板：每天可插入 3 次',f5:'复制 HTML / 导出带样式 HTML',current:'当前方案',once:'一次性付费，永久使用',p1:'包含免费版全部功能',p2:'一键复制渲染后的 HTML',p3:'导出独立带样式的 HTML 文件',p4:'模板不限次插入',p5:'支持独立开发者 🙏',upgrade:'升级 Pro — $9',howT:'使用说明',how:'输入 Markdown，右侧即时更新预览。文档只自动保存在本浏览器（localStorage）中——关掉标签页再回来，内容还在。用「导入」打开已有 .md 文件，用「下载 .md」保存成果，用「打印 / PDF」得到干净的纸面版。Pro 增加一键复制 HTML 与独立 HTML 导出。',syntaxT:'支持的语法',syntax:'标题、加粗 / 斜体 / 删除线、行内代码与代码块、链接、图片、无序 / 有序 / 任务列表、引用、分隔线、表格与换行。文档中的原始 HTML 会被转义，永不执行。',foot:'你的文本不会离开这台设备。',close:'知道了',saved:'✓ 已本地保存',proOn:'⭐ Pro 已解锁',freePlan:'免费版',copied:'HTML 已复制到剪贴板 ✓',exported:'HTML 文件已下载 ✓',imported:'文件导入成功 ✓',tplLimitT:'今日模板次数已用完',tplLimit:'免费版每天可插入 3 次模板。升级 Pro（$9 一次性）即可不限次使用模板，并解锁复制 HTML 与导出 HTML。',soonT:'Pro 即将上线',soon:'在线支付尚未开通。如需购买 Pro（$9 一次性）或有任何问题，请发邮件到 shaoouso@hotmail.com，我们会为你开通。',tplLeft:function(n){return '今日剩余模板次数：'+n;},confirmReset:'用示例文档替换当前内容吗？',docTitle:'免费在线 Markdown 编辑器 · 实时预览 — Owen Templates',langLabel:'语言',heading1:'一级标题',heading2:'二级标题',boldT:'加粗',italicT:'斜体',strikeT:'删除线',inlineCodeT:'行内代码',codeBlockT:'代码块',orderedT:'有序列表',hrT:'分隔线',templatesLabel:'模板',editorLabel:'Markdown 编辑器',editorPh:'开始写 Markdown…',phHeading:'标题',phBold:'加粗文字',phItalic:'斜体文字',phStrike:'删除线文字',phCode:'代码',phCodeComment:'// 在这里写代码',phLink:'链接文字',phAlt:'图片说明',phList:'列表项',phTask:'任务',phQuote:'引用文字',colA:'列 A',colB:'列 B',colC:'列 C',cell:'单元格',docFallback:'文档',exportFooter:'由 Owen Templates Markdown 编辑器创建 · owentemplates.com'}
+  en:{title:'Markdown Editor with Live Preview',sub:'Write Markdown on the left, see it rendered instantly on the right. Tables, task lists, code blocks and more — everything runs 100% locally in your browser. Nothing is uploaded.',b1:'100% local & private',b2:'Autosaves as you type',b3:'No sign-up',b4:'Tables · Tasks · Code',tLink:'Link',tImage:'Image',tList:'List',tTask:'Task',tTable:'Table',tQuote:'Quote',tplPick:'📄 Insert template…',tplBlog:'Blog post',tplMeeting:'Meeting notes',import:'⬆ Import .md',dlMd:'⬇ Download .md',copyHtml:'Copy HTML 🔒 Pro',exportHtml:'Export HTML 🔒 Pro',print:'🖨 Print / PDF',sample:'Reset sample',preview:'Preview',words:'words',chars:'characters',lines:'lines',read:'min read',freeT:'Free',f1:'Edit & live preview, unlimited',f2:'Download .md, import .md, print / PDF',f3:'Autosave in your browser',f4:'Templates: 3 inserts per day',f5:'Copy HTML / Export styled HTML',current:'Current plan',once:'/mo · $59/yr · $149 lifetime',p1:'Everything in Free',p2:'Copy rendered HTML to clipboard',p3:'Export a standalone styled HTML file',p4:'Unlimited template inserts',p5:'Support an indie maker 🙏',upgrade:'Go Pro — $9/mo, all tools',howT:'How it works',how:'Type Markdown and watch the preview update instantly. Your document autosaves to this browser only (localStorage) — close the tab and come back, it will still be here. Use Import to open an existing .md file, Download .md to save your work, and Print / PDF for a clean paper copy. Pro adds one-click HTML copy and standalone HTML export.',syntaxT:'Supported syntax',syntax:'Headings, bold / italic / strikethrough, inline code and fenced code blocks, links, images, bullet / numbered / task lists, blockquotes, horizontal rules, tables, and line breaks. Raw HTML in your document is escaped, never executed.',foot:'Your text never leaves this device.',close:'Got it',saved:'✓ Saved locally',proOn:'⭐ Pro unlocked',freePlan:'Free plan',copied:'HTML copied to clipboard ✓',exported:'HTML file downloaded ✓',imported:'File imported ✓',tplLimitT:'Daily template limit reached',tplLimit:'Free plan includes 3 template inserts per day. Upgrade to Pro (All-Access $9/mo) for unlimited templates, HTML copy and HTML export.',soonT:'Pro is coming soon',soon:'Online checkout is not open yet. To get Pro (All-Access $9/mo) or ask a question, email shaoouso@hotmail.com and we will set you up.',tplLeft:function(n){return 'Templates left today: '+n;},confirmReset:'Replace the current document with the sample?',docTitle:'Free Online Markdown Editor with Live Preview — Owen Templates',langLabel:'Language',heading1:'Heading 1',heading2:'Heading 2',boldT:'Bold',italicT:'Italic',strikeT:'Strikethrough',inlineCodeT:'Inline code',codeBlockT:'Code block',orderedT:'Numbered list',hrT:'Horizontal rule',templatesLabel:'Templates',editorLabel:'Markdown editor',editorPh:'Start writing Markdown…',phHeading:'Heading',phBold:'bold text',phItalic:'italic text',phStrike:'struck text',phCode:'code',phCodeComment:'// your code here',phLink:'link text',phAlt:'Alt text',phList:'List item',phTask:'Task',phQuote:'Quote',colA:'Column A',colB:'Column B',colC:'Column C',cell:'Cell',docFallback:'Document',exportFooter:'Created with Owen Templates Markdown Editor · owentemplates.com'},
+  zh:{title:'Markdown 编辑器 · 实时预览',sub:'左边写 Markdown，右边即时渲染。支持表格、任务列表、代码块等——全部在你的浏览器本地运行，不上传任何内容。',b1:'100% 本地 · 隐私安全',b2:'输入即自动保存',b3:'无需注册',b4:'表格 · 任务 · 代码',tLink:'链接',tImage:'图片',tList:'列表',tTask:'任务',tTable:'表格',tQuote:'引用',tplPick:'📄 插入模板…',tplBlog:'博客文章',tplMeeting:'会议纪要',import:'⬆ 导入 .md',dlMd:'⬇ 下载 .md',copyHtml:'复制 HTML 🔒 Pro',exportHtml:'导出 HTML 🔒 Pro',print:'🖨 打印 / PDF',sample:'恢复示例',preview:'预览',words:'词',chars:'字符',lines:'行',read:'分钟阅读',freeT:'免费版',f1:'编辑与实时预览，不限量',f2:'下载 .md、导入 .md、打印 / PDF',f3:'浏览器本地自动保存',f4:'模板：每天可插入 3 次',f5:'复制 HTML / 导出带样式 HTML',current:'当前方案',once:'一次性付费，永久使用',p1:'包含免费版全部功能',p2:'一键复制渲染后的 HTML',p3:'导出独立带样式的 HTML 文件',p4:'模板不限次插入',p5:'支持独立开发者 🙏',upgrade:'升级 All-Access — $9/月',howT:'使用说明',how:'输入 Markdown，右侧即时更新预览。文档只自动保存在本浏览器（localStorage）中——关掉标签页再回来，内容还在。用「导入」打开已有 .md 文件，用「下载 .md」保存成果，用「打印 / PDF」得到干净的纸面版。Pro 增加一键复制 HTML 与独立 HTML 导出。',syntaxT:'支持的语法',syntax:'标题、加粗 / 斜体 / 删除线、行内代码与代码块、链接、图片、无序 / 有序 / 任务列表、引用、分隔线、表格与换行。文档中的原始 HTML 会被转义，永不执行。',foot:'你的文本不会离开这台设备。',close:'知道了',saved:'✓ 已本地保存',proOn:'⭐ Pro 已解锁',freePlan:'免费版',copied:'HTML 已复制到剪贴板 ✓',exported:'HTML 文件已下载 ✓',imported:'文件导入成功 ✓',tplLimitT:'今日模板次数已用完',tplLimit:'免费版每天可插入 3 次模板。升级 Pro（All-Access $9/月）即可不限次使用模板，并解锁复制 HTML 与导出 HTML。',soonT:'Pro 即将上线',soon:'在线支付尚未开通。如需购买 Pro（All-Access $9/月）或有任何问题，请发邮件到 shaoouso@hotmail.com，我们会为你开通。',tplLeft:function(n){return '今日剩余模板次数：'+n;},confirmReset:'用示例文档替换当前内容吗？',docTitle:'免费在线 Markdown 编辑器 · 实时预览 — Owen Templates',langLabel:'语言',heading1:'一级标题',heading2:'二级标题',boldT:'加粗',italicT:'斜体',strikeT:'删除线',inlineCodeT:'行内代码',codeBlockT:'代码块',orderedT:'有序列表',hrT:'分隔线',templatesLabel:'模板',editorLabel:'Markdown 编辑器',editorPh:'开始写 Markdown…',phHeading:'标题',phBold:'加粗文字',phItalic:'斜体文字',phStrike:'删除线文字',phCode:'代码',phCodeComment:'// 在这里写代码',phLink:'链接文字',phAlt:'图片说明',phList:'列表项',phTask:'任务',phQuote:'引用文字',colA:'列 A',colB:'列 B',colC:'列 C',cell:'单元格',docFallback:'文档',exportFooter:'由 Owen Templates Markdown 编辑器创建 · owentemplates.com'}
 };
 var lang = 'en';
 try{ lang = localStorage.getItem(LANG_KEY) || 'en'; }catch(e){}
@@ -520,113 +520,7 @@ function standaloneHtml(){
   'table{border-collapse:collapse}th,td{border:1px solid #d1d5db;padding:8px 13px}th{background:#f8fafc}' +
   'img{max-width:100%}hr{border:0;border-top:2px solid #e5e7eb}a{color:#0284c7}li.task{list-style:none;margin-left:-1.4em}' +
   '\n</style>\n</head>\n<body>\n' + parseMarkdown(editor.value) +
-  '\n<footer style="margin-top:40px;color:#94a3b8;font-size:13px">' + escapeHtml(t('exportFooter')) + '</footer>\n
-
-
-<!-- OWEN-LICENSE-V1 -->
-<script>
-(function(){
-var PRODUCTS={
- "prod_6YnjyjZFBGTQJDSEBRn0Ii":["formula"],"prod_5lFIOSyErHzhwLc4TBkCIv":["invoice"],
- "prod_Spzo5bhuzYvw0fKuDQ1Dr":["ats"],"prod_3C0L2W3BKIayXZ7QX8mqjU":["hook"],
- "prod_3zA6Pv5dEo5G3vNfSHzK7v":["profit"],"prod_5gvqOGOgF0jy4v5wk1KXsM":["contract"],
- "prod_KZf9YH6G4lotLCpmvp7Vc":["pdf-toolkit"],"prod_25K9WfoHVstWW9vrPavxXP":["image-toolkit"],
- "prod_4M0HlOmhflD9rRRwiAd0s7":["qr-generator"],"prod_3OOlv805xgMXN4RWl4Fbh4":["ocr"],
- "prod_6SWrxrb2qKm5XByI1PG1QC":["transcriber"],
- "prod_2BWGYRp79rvx9DD84KYHig":["ai-summarizer","ai-sentiment","ai-bg-remover","ai"],
- "prod_4AhTkPxXRTwTRw2Eulu12f":["json"],"prod_32bc1SB7XhhOjNhIU3XRvK":["regex"],
- "prod_4ipdhbUOdQrDtWUPKYy9uA":["markdown"],"prod_5LZHGLr6YM3B5uex9PMVH3":["color"]};
-var ALL="prod_4epyNJIgx1ZEc1IHJKR8mX";
-var ALLS=[ALL,"prod_4F0a1jQTNGzNWfizwsEBbI","prod_73GTDryhU6ryzxfOlLhmpV","prod_3FWbH055wnyqDKElbLJrw3"];
-var ALLFLAGS=["formula","invoice","ats","hook","profit","contract","pdf-toolkit","image-toolkit","qr-generator","ocr","transcriber","ai-summarizer","ai-sentiment","ai-bg-remover","ai","json","regex","markdown","color"];
-function decide(r){ // pure: license response -> {ok,flags,reason}
- if(!r||typeof r!=="object")return{ok:false,reason:"bad"};
- if(r.status==="expired")return{ok:false,reason:"expired"};
- if(r.status==="disabled")return{ok:false,reason:"disabled"};
- if(r.status!=="active"&&r.status!=="inactive")return{ok:false,reason:"status"};
- if(r.expires_at&&Date.parse(r.expires_at)<Date.now())return{ok:false,reason:"expired"};
- if(ALLS.indexOf(r.product_id)>=0)return{ok:true,flags:ALLFLAGS.slice(),all:true};
- var f=PRODUCTS[r.product_id]; if(!f)return{ok:false,reason:"product"};
- return{ok:true,flags:f.slice()};}
-window.__owenLicense={decide:decide,PRODUCTS:PRODUCTS,ALL:ALL,ALLS:ALLS};
-function lang(){return localStorage.getItem("owen-lang")==="zh"?"zh":"en";}
-var T={en:{btn:"Activate Pro",title:"Activate Pro license",ph:"Paste license key from your Creem receipt email",go:"Activate",checking:"Checking…",ok:"Pro activated on this device 🎉 Reloading…",okAll:"All-Access activated — every tool unlocked 🎉 Reloading…",active:"Pro active ✓",bad:"Key not recognized. Check for typos, or activation may not be enabled yet — email shaoouso@hotmail.com with your receipt and we'll sort it out.",expired:"This license has expired.",disabled:"This license is disabled. Email shaoouso@hotmail.com.",product:"This key is for a different product.",net:"Network error — please retry.",empty:"Please paste your license key.",tipTitle:"How Pro stays unlocked",tip:"After payment, Creem emails you a license key. Paste it here once — it is stored in this browser, so Pro stays unlocked next time you open the site, even after closing the browser. New device/browser or cleared data? Paste the same key again (up to 3 devices). Monthly ($9) and yearly ($59) plans auto-renew; if you cancel, Pro lasts until the end of the paid period, then free quotas return. Lifetime ($149) and single-tool Pro never expire.",note:"No account needed: your key is stored in this browser. On a new device, just paste the same key again (up to 3 devices)."},
-zh:{btn:"激活 Pro",title:"激活 Pro 授权",ph:"粘贴 Creem 收据邮件里的 license key",go:"激活",checking:"验证中…",ok:"Pro 已在本设备激活 🎉 刷新中…",okAll:"All-Access 已激活，全部工具解锁 🎉 刷新中…",active:"Pro 已激活 ✓",bad:"无法识别该 key。请检查拼写，或激活功能尚未开启——把收据发到 shaoouso@hotmail.com 我们帮你处理。",expired:"该授权已过期。",disabled:"该授权已被禁用，请联系 shaoouso@hotmail.com。",product:"该 key 属于其他产品。",net:"网络错误，请重试。",empty:"请先粘贴 license key。",tipTitle:"付费后如何保持 Pro",tip:"付款后 Creem 会邮件发 license key。在这里粘贴一次即可——key 保存在本浏览器，下次打开网站（哪怕关过浏览器）自动保持 Pro。换设备/浏览器或清除了数据，重新粘贴同一个 key 即可（最多 3 台）。月付（$9）与年付（$59）自动续费；取消后 Pro 保持到已付周期结束，之后回到免费额度。终身版（$149）与单工具 Pro 永不过期。",note:"无需账号：key 保存在本浏览器。换设备时粘贴同一个 key 即可（最多3台）。"}};
-function saved(){try{return JSON.parse(localStorage.getItem("owen-license")||"null")}catch(e){return null}}
-function apply(key,r,d){localStorage.setItem("owen-license",JSON.stringify({key:key,product_id:r.product_id,status:r.status,expires_at:r.expires_at||null,ts:Date.now()}));
- d.flags.forEach(function(f){localStorage.setItem("owen-pro-"+f,"1")});
- if(d.all)localStorage.setItem("owen-pro-all","1");}
-async function call(path,body){var res=await fetch("https://api.creem.io/v1/client/licenses/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
- var data=null;try{data=await res.json()}catch(e){}
- return{status:res.status,data:data};}
-async function activate(key){
- var v=await call("validate",{key:key});
- if(v.status===404)return{err:"bad"};
- if(v.status!==200||!v.data)return{err:"net"};
- var r=v.data;
- if(r.status==="inactive"){var a=await call("activate",{key:key,instance_name:"owentemplates.com"});
-   if(a.status===200&&a.data)r=a.data; else if(a.status===404)return{err:"bad"};}
- var d=decide(r); if(!d.ok)return{err:d.reason};
- apply(key,r,d); return{ok:true,all:!!d.all};}
-function build(){
- var s=saved(),t=T[lang()];
- var wrap=document.createElement("div");wrap.className="owen-ui";
- wrap.innerHTML='<div style="position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:8px;align-items:center"><button id="owen-lic-tip-btn" aria-label="How Pro activation works" title="!" style="width:22px;height:22px;padding:0;border-radius:50%;background:rgba(22,24,29,.85);color:#f5b301;border:1px solid rgba(245,179,1,.55);font-size:13px;line-height:1;cursor:pointer;opacity:.85">i</button><button id="owen-lic-btn" style="background:#f5b301;color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)">'+(s?t.active:t.btn)+'</button></div>'
- +'<div id="owen-lic-tip" role="tooltip" style="display:none;position:fixed;right:16px;bottom:64px;z-index:10000;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #f5b301;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif;font-size:13px;line-height:1.6"><div id="owen-lic-tip-title" style="font-weight:700;margin-bottom:6px;color:#f5b301">'+t.tipTitle+'</div><div id="owen-lic-tip-body">'+t.tip+'</div></div>'
- +'<div id="owen-lic-panel" style="display:none;position:fixed;right:16px;bottom:64px;z-index:9999;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #333;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif">'
- +'<div id="owen-lic-title" style="font-weight:700;margin-bottom:8px">'+t.title+'</div>'
- +'<input id="owen-lic-key" placeholder="'+t.ph+'" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #444;background:#0d0f12;color:#eee;margin-bottom:8px">'
- +'<button id="owen-lic-go" style="width:100%;padding:10px;border:0;border-radius:8px;background:#f5b301;color:#111;font-weight:700;cursor:pointer">'+t.go+'</button>'
- +'<div id="owen-lic-msg" role="alert" aria-live="polite" style="display:none;font-size:13px;margin-top:8px;line-height:1.5;padding:8px 10px;border-radius:8px"></div>'
- +'<div id="owen-lic-note" style="font-size:12px;color:#999;margin-top:8px;line-height:1.5">'+t.note+'</div>'
- +'<div style="font-size:13px;margin-top:10px;line-height:1.7"><a href="https://www.creem.io/payment/prod_4F0a1jQTNGzNWfizwsEBbI" style="color:#f5b301" id="owen-lic-all1">All-Access $9/mo</a> · <a href="https://www.creem.io/payment/prod_73GTDryhU6ryzxfOlLhmpV" style="color:#f5b301" id="owen-lic-all2">$59/yr (save 45%)</a> · <a href="https://www.creem.io/payment/prod_3FWbH055wnyqDKElbLJrw3" style="color:#f5b301" id="owen-lic-all3">Lifetime $149</a></div></div>';
- document.body.appendChild(wrap);
- function relabel(){var tt=T[lang()];
-   wrap.querySelector("#owen-lic-btn").textContent=s?tt.active:tt.btn;
-   wrap.querySelector("#owen-lic-title").textContent=tt.title;
-   wrap.querySelector("#owen-lic-key").placeholder=tt.ph;
-   wrap.querySelector("#owen-lic-go").textContent=tt.go;
-   wrap.querySelector("#owen-lic-note").textContent=tt.note;
-   wrap.querySelector("#owen-lic-tip-title").textContent=tt.tipTitle;
-   wrap.querySelector("#owen-lic-tip-body").textContent=tt.tip;
-   wrap.querySelector("#owen-lic-tip-btn").setAttribute("aria-label",lang()==="zh"?"Pro 激活说明":"How Pro activation works");
-   var zh=lang()==="zh";
-   wrap.querySelector("#owen-lic-all1").textContent=zh?"All-Access $9/月":"All-Access $9/mo";
-   wrap.querySelector("#owen-lic-all2").textContent=zh?"$59/年（省 45%）":"$59/yr (save 45%)";
-   wrap.querySelector("#owen-lic-all3").textContent=zh?"终身 $149":"Lifetime $149";}
- relabel();
- if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(relabel);
- var panel=wrap.querySelector("#owen-lic-panel"),msg=wrap.querySelector("#owen-lic-msg"),input=wrap.querySelector("#owen-lic-key");
- var lastMsg=null;
- function showMsg(key,kind){lastMsg={key:key,kind:kind};var tt=T[lang()];
-   msg.textContent=tt[key]||tt.bad;msg.style.display="block";
-   if(kind==="ok"){msg.style.background="rgba(46,160,67,.18)";msg.style.color="#7ee787";msg.style.border="1px solid #2ea043";}
-   else if(kind==="info"){msg.style.background="rgba(245,179,1,.15)";msg.style.color="#ffd75e";msg.style.border="1px solid #f5b301";}
-   else{msg.style.background="rgba(248,81,73,.18)";msg.style.color="#ffa198";msg.style.border="1px solid #f85149";}}
- if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(function(){if(lastMsg)showMsg(lastMsg.key,lastMsg.kind);});
- if(s)input.value=s.key||"";
- var tip=wrap.querySelector("#owen-lic-tip");
- wrap.querySelector("#owen-lic-btn").onclick=function(){tip.style.display="none";panel.style.display=panel.style.display==="none"?"block":"none";};
- wrap.querySelector("#owen-lic-tip-btn").onclick=function(){panel.style.display="none";tip.style.display=tip.style.display==="none"?"block":"none";};
- wrap.querySelector("#owen-lic-go").onclick=async function(){
-   var key=input.value.trim();
-   if(!key){showMsg("empty","err");input.focus();return;}
-   showMsg("checking","info");
-   try{var r=await activate(key);
-     if(r.ok){showMsg(r.all?"okAll":"ok","ok");setTimeout(function(){location.reload()},900);}
-     else showMsg(T[lang()][r.err]?r.err:"bad","err");
-   }catch(e){showMsg("net","err");}};
- // silent revalidate saved key (revoke/expire), keep flags on network failure
- if(s&&s.key){call("validate",{key:s.key}).then(function(v){
-   if(v.status===200&&v.data){var d=decide(v.data);
-     if(d.ok)apply(s.key,v.data,d);
-     else{ALLFLAGS.forEach(function(f){localStorage.removeItem("owen-pro-"+f)});localStorage.removeItem("owen-pro-all");localStorage.removeItem("owen-license");}}
- }).catch(function(){});}}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
-})();
-</script>
-<!-- /OWEN-LICENSE-V1 -->
-</body>\n</html>';
+  '\n<footer style="margin-top:40px;color:#94a3b8;font-size:13px">' + escapeHtml(t('exportFooter')) + '</footer>\n</body>\n</html>';
 }
 
 // toolbar inserts
@@ -787,5 +681,108 @@ editor.value = (savedDoc !== null && savedDoc !== '') ? savedDoc : SAMPLES[lang]
 applyLang();
 render();
 </script>
+<p class="owen-single-link" style="text-align:center;font-size:12px;opacity:.65;margin:14px auto">Prefer just this one? <a href="https://www.creem.io/payment/prod_4ipdhbUOdQrDtWUPKYy9uA" style="color:inherit;text-decoration:underline">Single-tool Pro $9 one-time</a> · 只想要这个？<a href="https://www.creem.io/payment/prod_4ipdhbUOdQrDtWUPKYy9uA" style="color:inherit;text-decoration:underline">单工具 Pro $9 一次付费</a></p>
+<script>
+(function(){
+var PRODUCTS={
+ "prod_6YnjyjZFBGTQJDSEBRn0Ii":["formula"],"prod_5lFIOSyErHzhwLc4TBkCIv":["invoice"],
+ "prod_Spzo5bhuzYvw0fKuDQ1Dr":["ats"],"prod_3C0L2W3BKIayXZ7QX8mqjU":["hook"],
+ "prod_3zA6Pv5dEo5G3vNfSHzK7v":["profit"],"prod_5gvqOGOgF0jy4v5wk1KXsM":["contract"],
+ "prod_KZf9YH6G4lotLCpmvp7Vc":["pdf-toolkit"],"prod_25K9WfoHVstWW9vrPavxXP":["image-toolkit"],
+ "prod_4M0HlOmhflD9rRRwiAd0s7":["qr-generator"],"prod_3OOlv805xgMXN4RWl4Fbh4":["ocr"],
+ "prod_6SWrxrb2qKm5XByI1PG1QC":["transcriber"],
+ "prod_2BWGYRp79rvx9DD84KYHig":["ai-summarizer","ai-sentiment","ai-bg-remover","ai"],
+ "prod_4AhTkPxXRTwTRw2Eulu12f":["json"],"prod_32bc1SB7XhhOjNhIU3XRvK":["regex"],
+ "prod_4ipdhbUOdQrDtWUPKYy9uA":["markdown"],"prod_5LZHGLr6YM3B5uex9PMVH3":["color"]};
+var ALL="prod_4epyNJIgx1ZEc1IHJKR8mX";
+var ALLS=[ALL,"prod_4F0a1jQTNGzNWfizwsEBbI","prod_73GTDryhU6ryzxfOlLhmpV","prod_3FWbH055wnyqDKElbLJrw3"];
+var ALLFLAGS=["formula","invoice","ats","hook","profit","contract","pdf-toolkit","image-toolkit","qr-generator","ocr","transcriber","ai-summarizer","ai-sentiment","ai-bg-remover","ai","json","regex","markdown","color"];
+function decide(r){ // pure: license response -> {ok,flags,reason}
+ if(!r||typeof r!=="object")return{ok:false,reason:"bad"};
+ if(r.status==="expired")return{ok:false,reason:"expired"};
+ if(r.status==="disabled")return{ok:false,reason:"disabled"};
+ if(r.status!=="active"&&r.status!=="inactive")return{ok:false,reason:"status"};
+ if(r.expires_at&&Date.parse(r.expires_at)<Date.now())return{ok:false,reason:"expired"};
+ if(ALLS.indexOf(r.product_id)>=0)return{ok:true,flags:ALLFLAGS.slice(),all:true};
+ var f=PRODUCTS[r.product_id]; if(!f)return{ok:false,reason:"product"};
+ return{ok:true,flags:f.slice()};}
+window.__owenLicense={decide:decide,PRODUCTS:PRODUCTS,ALL:ALL,ALLS:ALLS};
+function lang(){return localStorage.getItem("owen-lang")==="zh"?"zh":"en";}
+var T={en:{btn:"Activate Pro",title:"Activate Pro license",ph:"Paste license key from your Creem receipt email",go:"Activate",checking:"Checking…",ok:"Pro activated on this device 🎉 Reloading…",okAll:"All-Access activated — every tool unlocked 🎉 Reloading…",active:"Pro active ✓",bad:"Key not recognized. Check for typos, or activation may not be enabled yet — email shaoouso@hotmail.com with your receipt and we'll sort it out.",expired:"This license has expired.",disabled:"This license is disabled. Email shaoouso@hotmail.com.",product:"This key is for a different product.",net:"Network error — please retry.",empty:"Please paste your license key.",tipTitle:"How Pro stays unlocked",tip:"After payment, Creem emails you a license key. Paste it here once — it is stored in this browser, so Pro stays unlocked next time you open the site, even after closing the browser. New device/browser or cleared data? Paste the same key again (up to 3 devices). Monthly ($9) and yearly ($59) plans auto-renew; if you cancel, Pro lasts until the end of the paid period, then free quotas return. Lifetime ($149) and single-tool Pro never expire.",note:"No account needed: your key is stored in this browser. On a new device, just paste the same key again (up to 3 devices)."},
+zh:{btn:"激活 Pro",title:"激活 Pro 授权",ph:"粘贴 Creem 收据邮件里的 license key",go:"激活",checking:"验证中…",ok:"Pro 已在本设备激活 🎉 刷新中…",okAll:"All-Access 已激活，全部工具解锁 🎉 刷新中…",active:"Pro 已激活 ✓",bad:"无法识别该 key。请检查拼写，或激活功能尚未开启——把收据发到 shaoouso@hotmail.com 我们帮你处理。",expired:"该授权已过期。",disabled:"该授权已被禁用，请联系 shaoouso@hotmail.com。",product:"该 key 属于其他产品。",net:"网络错误，请重试。",empty:"请先粘贴 license key。",tipTitle:"付费后如何保持 Pro",tip:"付款后 Creem 会邮件发 license key。在这里粘贴一次即可——key 保存在本浏览器，下次打开网站（哪怕关过浏览器）自动保持 Pro。换设备/浏览器或清除了数据，重新粘贴同一个 key 即可（最多 3 台）。月付（$9）与年付（$59）自动续费；取消后 Pro 保持到已付周期结束，之后回到免费额度。终身版（$149）与单工具 Pro 永不过期。",note:"无需账号：key 保存在本浏览器。换设备时粘贴同一个 key 即可（最多3台）。"}};
+function saved(){try{return JSON.parse(localStorage.getItem("owen-license")||"null")}catch(e){return null}}
+function apply(key,r,d){localStorage.setItem("owen-license",JSON.stringify({key:key,product_id:r.product_id,status:r.status,expires_at:r.expires_at||null,ts:Date.now()}));
+ d.flags.forEach(function(f){localStorage.setItem("owen-pro-"+f,"1")});
+ if(d.all)localStorage.setItem("owen-pro-all","1");}
+async function call(path,body){var res=await fetch("https://api.creem.io/v1/client/licenses/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ var data=null;try{data=await res.json()}catch(e){}
+ return{status:res.status,data:data};}
+async function activate(key){
+ var v=await call("validate",{key:key});
+ if(v.status===404)return{err:"bad"};
+ if(v.status!==200||!v.data)return{err:"net"};
+ var r=v.data;
+ if(r.status==="inactive"){var a=await call("activate",{key:key,instance_name:"owentemplates.com"});
+   if(a.status===200&&a.data)r=a.data; else if(a.status===404)return{err:"bad"};}
+ var d=decide(r); if(!d.ok)return{err:d.reason};
+ apply(key,r,d); return{ok:true,all:!!d.all};}
+function build(){
+ var s=saved(),t=T[lang()];
+ var wrap=document.createElement("div");wrap.className="owen-ui";
+ wrap.innerHTML='<div style="position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:8px;align-items:center"><button id="owen-lic-tip-btn" aria-label="How Pro activation works" title="!" style="width:22px;height:22px;padding:0;border-radius:50%;background:rgba(22,24,29,.85);color:#f5b301;border:1px solid rgba(245,179,1,.55);font-size:13px;line-height:1;cursor:pointer;opacity:.85">i</button><button id="owen-lic-btn" style="background:#f5b301;color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)">'+(s?t.active:t.btn)+'</button></div>'
+ +'<div id="owen-lic-tip" role="tooltip" style="display:none;position:fixed;right:16px;bottom:64px;z-index:10000;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #f5b301;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif;font-size:13px;line-height:1.6"><div id="owen-lic-tip-title" style="font-weight:700;margin-bottom:6px;color:#f5b301">'+t.tipTitle+'</div><div id="owen-lic-tip-body">'+t.tip+'</div></div>'
+ +'<div id="owen-lic-panel" style="display:none;position:fixed;right:16px;bottom:64px;z-index:9999;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #333;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif">'
+ +'<div id="owen-lic-title" style="font-weight:700;margin-bottom:8px">'+t.title+'</div>'
+ +'<input id="owen-lic-key" placeholder="'+t.ph+'" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #444;background:#0d0f12;color:#eee;margin-bottom:8px">'
+ +'<button id="owen-lic-go" style="width:100%;padding:10px;border:0;border-radius:8px;background:#f5b301;color:#111;font-weight:700;cursor:pointer">'+t.go+'</button>'
+ +'<div id="owen-lic-msg" role="alert" aria-live="polite" style="display:none;font-size:13px;margin-top:8px;line-height:1.5;padding:8px 10px;border-radius:8px"></div>'
+ +'<div id="owen-lic-note" style="font-size:12px;color:#999;margin-top:8px;line-height:1.5">'+t.note+'</div>'
+ +'<div style="font-size:13px;margin-top:10px;line-height:1.7"><a href="https://www.creem.io/payment/prod_4F0a1jQTNGzNWfizwsEBbI" style="color:#f5b301" id="owen-lic-all1">All-Access $9/mo</a> · <a href="https://www.creem.io/payment/prod_73GTDryhU6ryzxfOlLhmpV" style="color:#f5b301" id="owen-lic-all2">$59/yr (save 45%)</a> · <a href="https://www.creem.io/payment/prod_3FWbH055wnyqDKElbLJrw3" style="color:#f5b301" id="owen-lic-all3">Lifetime $149</a></div></div>';
+ document.body.appendChild(wrap);
+ function relabel(){var tt=T[lang()];
+   wrap.querySelector("#owen-lic-btn").textContent=s?tt.active:tt.btn;
+   wrap.querySelector("#owen-lic-title").textContent=tt.title;
+   wrap.querySelector("#owen-lic-key").placeholder=tt.ph;
+   wrap.querySelector("#owen-lic-go").textContent=tt.go;
+   wrap.querySelector("#owen-lic-note").textContent=tt.note;
+   wrap.querySelector("#owen-lic-tip-title").textContent=tt.tipTitle;
+   wrap.querySelector("#owen-lic-tip-body").textContent=tt.tip;
+   wrap.querySelector("#owen-lic-tip-btn").setAttribute("aria-label",lang()==="zh"?"Pro 激活说明":"How Pro activation works");
+   var zh=lang()==="zh";
+   wrap.querySelector("#owen-lic-all1").textContent=zh?"All-Access $9/月":"All-Access $9/mo";
+   wrap.querySelector("#owen-lic-all2").textContent=zh?"$59/年（省 45%）":"$59/yr (save 45%)";
+   wrap.querySelector("#owen-lic-all3").textContent=zh?"终身 $149":"Lifetime $149";}
+ relabel();
+ if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(relabel);
+ var panel=wrap.querySelector("#owen-lic-panel"),msg=wrap.querySelector("#owen-lic-msg"),input=wrap.querySelector("#owen-lic-key");
+ var lastMsg=null;
+ function showMsg(key,kind){lastMsg={key:key,kind:kind};var tt=T[lang()];
+   msg.textContent=tt[key]||tt.bad;msg.style.display="block";
+   if(kind==="ok"){msg.style.background="rgba(46,160,67,.18)";msg.style.color="#7ee787";msg.style.border="1px solid #2ea043";}
+   else if(kind==="info"){msg.style.background="rgba(245,179,1,.15)";msg.style.color="#ffd75e";msg.style.border="1px solid #f5b301";}
+   else{msg.style.background="rgba(248,81,73,.18)";msg.style.color="#ffa198";msg.style.border="1px solid #f85149";}}
+ if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(function(){if(lastMsg)showMsg(lastMsg.key,lastMsg.kind);});
+ if(s)input.value=s.key||"";
+ var tip=wrap.querySelector("#owen-lic-tip");
+ wrap.querySelector("#owen-lic-btn").onclick=function(){tip.style.display="none";panel.style.display=panel.style.display==="none"?"block":"none";};
+ wrap.querySelector("#owen-lic-tip-btn").onclick=function(){panel.style.display="none";tip.style.display=tip.style.display==="none"?"block":"none";};
+ wrap.querySelector("#owen-lic-go").onclick=async function(){
+   var key=input.value.trim();
+   if(!key){showMsg("empty","err");input.focus();return;}
+   showMsg("checking","info");
+   try{var r=await activate(key);
+     if(r.ok){showMsg(r.all?"okAll":"ok","ok");setTimeout(function(){location.reload()},900);}
+     else showMsg(T[lang()][r.err]?r.err:"bad","err");
+   }catch(e){showMsg("net","err");}};
+ // silent revalidate saved key (revoke/expire), keep flags on network failure
+ if(s&&s.key){call("validate",{key:s.key}).then(function(v){
+   if(v.status===200&&v.data){var d=decide(v.data);
+     if(d.ok)apply(s.key,v.data,d);
+     else{ALLFLAGS.forEach(function(f){localStorage.removeItem("owen-pro-"+f)});localStorage.removeItem("owen-pro-all");localStorage.removeItem("owen-license");}}
+ }).catch(function(){});}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
+})();
+</script>
+<!-- /OWEN-LICENSE-V1 -->
 </body>
 </html>

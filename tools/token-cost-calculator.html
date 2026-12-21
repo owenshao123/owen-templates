@@ -88,8 +88,8 @@ function isPro(){return localStorage.getItem("owen-pro-all")==="1"||localStorage
 function today(){return new Date().toISOString().slice(0,10);}
 function usedToday(){return parseInt(localStorage.getItem("owen-use-"+SLUG+"-"+today())||"0",10)||0;}
 function bumpUse(){localStorage.setItem("owen-use-"+SLUG+"-"+today(),String(usedToday()+1));renderQuota();}
-var QT={en:{pro:"Pro active — unlimited ✓",left:function(n){return "Free plan: "+n+" of "+FREE+" uses left today"},up:"Upgrade: Pro from $9/mo — all tools one-time",all:"All-Access $59/yr",over:"Daily free limit reached. Upgrade to Pro for unlimited use, or come back tomorrow."},
-zh:{pro:"Pro 已激活 — 无限使用 ✓",left:function(n){return "免费版：今日还剩 "+n+" / "+FREE+" 次"},up:"升级：AI 工具 Pro $19 一次付费",all:"All-Access $59/年",over:"今日免费次数已用完。升级 Pro 无限使用，或明天再来。"}};
+var QT={en:{pro:"Pro active — unlimited ✓",left:function(n){return "Free plan: "+n+" of "+FREE+" uses left today"},up:"Upgrade: All-Access $9/mo · $59/yr · $149 — all tools",all:"All-Access $59/yr",over:"Daily free limit reached. Upgrade to Pro for unlimited use, or come back tomorrow."},
+zh:{pro:"Pro 已激活 — 无限使用 ✓",left:function(n){return "免费版：今日还剩 "+n+" / "+FREE+" 次"},up:"升级：All-Access $9/月 · $59/年 · $149终身（全部工具）",all:"All-Access $59/年",over:"今日免费次数已用完。升级 Pro 无限使用，或明天再来。"}};
 function renderQuota(){var q=document.getElementById("quota");if(!q)return;var t=QT[lang()];
  if(isPro()){q.innerHTML="<span class='ok'>"+t.pro+"</span>";}
  else{q.innerHTML="<span>"+t.left(Math.max(0,FREE-usedToday()))+"</span><span><a href='https://www.creem.io/payment/prod_2BWGYRp79rvx9DD84KYHig'>"+t.up+"</a> · <a href='https://www.creem.io/payment/prod_73GTDryhU6ryzxfOlLhmpV'>"+t.all+"</a></span>";}}
@@ -128,7 +128,7 @@ document.getElementById("csv").onclick=function(){if(!isPro()){var e=document.ge
 
 
 
-<!-- OWEN-LICENSE-V1 -->
+<p class="owen-single-link" style="text-align:center;font-size:12px;opacity:.65;margin:14px auto">Prefer just this one? <a href="https://www.creem.io/payment/prod_2BWGYRp79rvx9DD84KYHig" style="color:inherit;text-decoration:underline">AI Tools Pro $19 one-time</a> · 只想要这个？<a href="https://www.creem.io/payment/prod_2BWGYRp79rvx9DD84KYHig" style="color:inherit;text-decoration:underline">AI 工具包 $19 一次付费</a></p><!-- OWEN-LICENSE-V1 -->
 <script>
 (function(){
 var PRODUCTS={

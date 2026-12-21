@@ -180,7 +180,7 @@ pre,table{max-width:100%}
     </div>
     <div class="plan pro">
       <h3><span data-i18n="proName">Pro</span> <span class="pro-pill">PRO</span></h3>
-      <div class="amt">$9 <small data-i18n="oneTime">one-time</small></div>
+      <div class="amt">$9 <small>/mo · $59/yr · $149 lifetime</small></div>
       <ul>
         <li data-i18n="pro1">Everything in Free, unlimited</li>
         <li data-i18n="pro2">Unlimited JSON diff</li>
@@ -208,7 +208,7 @@ pre,table{max-width:100%}
   <div class="modal-box">
     <div style="font-size:40px">💎</div>
     <h3 data-i18n="modalTitle">You've used today's free Pro uses</h3>
-    <p class="muted" data-i18n="modalBody">JSON diff, CSV conversion and downloads are limited to 3 free uses per day. Upgrade to Pro for unlimited use — $9 one-time, no subscription.</p>
+    <p class="muted" data-i18n="modalBody">JSON diff, CSV conversion and downloads are limited to 3 free uses per day. Upgrade to Pro for unlimited use — All-Access $9/mo · $59/yr · $149 lifetime.</p>
     <div class="row" style="justify-content:center">
       <button class="btn" id="btnModalUpgrade" type="button" data-i18n="upgrade">Go Pro — $9/mo, all tools</button>
       <button class="ghost" id="btnModalClose" type="button" data-i18n="later">Maybe later</button>
@@ -424,7 +424,7 @@ faq2q:"What JSON works best for JSON → CSV?",faq2a:'An array of objects, e.g. 
 faq3q:"How does CSV → JSON guess types?",faq3a:"Cells like 42, 3.14, true, false and null become real JSON values; everything else stays a string. Dot headers like address.city rebuild nested objects.",
 faq4q:"What counts toward the free 3/day?",faq4a:"Each successful diff, CSV conversion or file download. Format, validate, minify, sort and copy are always unlimited.",
 footer:"Owen Templates · owentemplates.com · Support:",modalTitle:"You've used today's free Pro uses",
-modalBody:"JSON diff, CSV conversion and downloads are limited to 3 free uses per day. Upgrade to Pro for unlimited use — $9 one-time, no subscription.",later:"Maybe later",
+modalBody:"JSON diff, CSV conversion and downloads are limited to 3 free uses per day. Upgrade to Pro for unlimited use — All-Access $9/mo · $59/yr · $149 lifetime.",later:"Maybe later",
 valid:"✅ Valid JSON",invalid:"❌ Invalid JSON",atLine:"at line",column:"column",formatted:"✅ Formatted",minified:"✅ Minified",sorted:"✅ Keys sorted recursively",
 copied:"📋 Copied to clipboard",copyFail:"Copy failed — select the text and copy manually",nothing:"Nothing to copy or download yet",
 downloaded:"⬇ Download started",loaded:"📂 Loaded file: ",cleared:"Cleared. Paste JSON or load the sample.",
@@ -446,13 +446,13 @@ csvTitle:"🔁 JSON ⇄ CSV",csvHint:"JSON → CSV 使用上方主输入框的 J
 csvInputLabel:"CSV 输入（用于 CSV → JSON）",csvOutputLabel:"转换输出",csvPh:"姓名,年龄\n小明,36",json2csv:"JSON → CSV",csv2json:"CSV → JSON",csvSample:"CSV 示例",
 priceTitle:"💎 定价",priceHint:"免费开始。一次升级，终身使用——无订阅。",freeName:"免费版",
 free1:"格式化、校验、压缩不限次",free2:"键排序与文档统计",free3:"每天 3 次：对比、CSV 转换与下载",free4:"100% 本地运行——无需注册",
-oneTime:"一次性买断",pro1:"免费版全部功能，不限次",pro2:"JSON 对比不限次",pro3:"JSON ⇄ CSV 转换与下载不限次",pro4:"本工具终身更新",upgrade:"升级 Pro — $9",
+oneTime:"一次性买断",pro1:"免费版全部功能，不限次",pro2:"JSON 对比不限次",pro3:"JSON ⇄ CSV 转换与下载不限次",pro4:"本工具终身更新",upgrade:"升级 All-Access — $9/月",
 faqTitle:"❓ 常见问题",faq1q:"我的 JSON 会被上传吗？",faq1a:"不会。全部在本页用 JavaScript 本地运行，关掉标签页数据即消失。",
 faq2q:"什么样的 JSON 最适合转 CSV？",faq2a:'对象数组，如 [{"name":"Ada","age":36}]。嵌套对象展平为点号键（address.city）；嵌套数组以 JSON 文本保留在单元格中。',
 faq3q:"CSV → JSON 如何推断类型？",faq3a:"42、3.14、true、false、null 这类单元格会变成真正的 JSON 值，其余保持字符串。address.city 这类点号表头会重建嵌套对象。",
 faq4q:"什么会计入免费的每天 3 次？",faq4a:"每次成功的对比、CSV 转换或文件下载。格式化、校验、压缩、排序、复制永远不限次。",
 footer:"Owen Templates · owentemplates.com · 支持邮箱：",modalTitle:"今日免费 Pro 次数已用完",
-modalBody:"JSON 对比、CSV 转换与下载免费版每天限 3 次。升级 Pro 不限次使用——$9 一次性买断，无订阅。",later:"稍后再说",
+modalBody:"JSON 对比、CSV 转换与下载免费版每天限 3 次。升级 Pro 不限次使用——All-Access $9/月 · $59/年 · $149终身。",later:"稍后再说",
 valid:"✅ JSON 有效",invalid:"❌ JSON 无效",atLine:"位于第",column:"行，第",formatted:"✅ 已格式化",minified:"✅ 已压缩",sorted:"✅ 已递归排序所有键",
 copied:"📋 已复制到剪贴板",copyFail:"复制失败——请手动选中文本复制",nothing:"暂无可复制或下载的内容",
 downloaded:"⬇ 已开始下载",loaded:"📂 已加载文件：",cleared:"已清空。粘贴 JSON 或加载示例。",
@@ -753,7 +753,7 @@ loadSample();
 
 
 
-<!-- OWEN-LICENSE-V1 -->
+<p class="owen-single-link" style="text-align:center;font-size:12px;opacity:.65;margin:14px auto">Prefer just this one? <a href="https://www.creem.io/payment/prod_4AhTkPxXRTwTRw2Eulu12f" style="color:inherit;text-decoration:underline">Single-tool Pro $9 one-time</a> · 只想要这个？<a href="https://www.creem.io/payment/prod_4AhTkPxXRTwTRw2Eulu12f" style="color:inherit;text-decoration:underline">单工具 Pro $9 一次付费</a></p><!-- OWEN-LICENSE-V1 -->
 <script>
 (function(){
 var PRODUCTS={
