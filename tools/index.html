@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>店算盘 · 电商利润看板 — 上传订单CSV，立刻看清真实利润</title>
+<meta name="description" content="淘宝/拼多多/Shopify卖家利润分析工具：上传订单CSV，本地计算净利润、ROI、退款率、SKU排行。数据不上传服务器。Pro $39 一次性买断。">
+<style>
+:root{--bg:#0f1420;--card:#171e2e;--card2:#1d2740;--line:#2a3552;--text:#e8ecf6;--muted:#93a0bd;--accent:#ffb020;--green:#2ecc8f;--red:#ff5c6c;--blue:#4da3ff;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(15,20,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-size:20px;font-weight:800}.logo span{color:var(--accent)}
+.nav nav a{color:var(--muted);margin-left:22px;font-size:14px}.nav nav a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--accent);color:#1a1200;font-weight:700;padding:11px 22px;border-radius:10px;border:none;cursor:pointer;font-size:15px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.small{padding:7px 14px;font-size:13px}
+.hero{padding:64px 0 40px;text-align:center}
+.hero h1{font-size:40px;line-height:1.25;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);max-width:680px;margin:18px auto 26px;font-size:17px}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.badge{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--muted)}
+section{padding:44px 0}
+h2{font-size:26px;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.feature h3{font-size:17px;margin-bottom:8px}.feature p{color:var(--muted);font-size:14px}
+#app{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:30px;text-align:center;color:var(--muted);transition:.15s;cursor:pointer}
+.drop.over{border-color:var(--accent);color:var(--text);background:var(--card2)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;align-items:center}
+.toolbar label{font-size:13px;color:var(--muted)}
+select,input[type=number],input[type=text],textarea{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 10px;font-size:14px}
+input[type=number]{width:76px}
+textarea{width:100%;min-height:90px;font-family:monospace;font-size:12px}
+details{margin:12px 0;color:var(--muted);font-size:14px}
+summary{cursor:pointer;color:var(--text)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.kpi .label{font-size:13px;color:var(--muted)}
+.kpi .value{font-size:26px;font-weight:800;margin:4px 0}
+.kpi .hint{font-size:12px;color:var(--muted)}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.charts{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin:14px 0}
+.panel{background:var(--card2);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.panel h3{font-size:15px;margin-bottom:10px}
+canvas{width:100%;height:260px;display:block}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600;cursor:pointer;user-select:none}
+th:first-child,td:first-child{text-align:left}
+.tablewrap{overflow-x:auto}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:70px}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--green)}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--accent);position:relative}
+.plan .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#1a1200;font-size:12px;font-weight:700;padding:2px 12px;border-radius:999px}
+.plan h3{font-size:17px}.price{font-size:36px;font-weight:800;margin:10px 0}.price small{font-size:14px;color:var(--muted);font-weight:400}
+.plan ul{list-style:none;color:var(--muted);font-size:14px;flex:1}
+.plan li{padding:5px 0}.plan li::before{content:"✓ ";color:var(--green)}
+.plan .btn{margin-top:18px;text-align:center}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:860px){.grid3,.pricing{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}.hero h1{font-size:29px}.nav nav{display:none}}
+</style>
+<style id="mob-fix-v1">/* MOB-FIX-V1 */
+html,body{overflow-x:clip}
+img,canvas,video,svg{max-width:100%}
+pre,table{max-width:100%}
+@media(max-width:640px){
+ input,select,textarea{font-size:16px!important}
+ button,.btn,a.btn{min-height:40px}
+ #preview{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">店<span>算盘</span></div>
+  <nav><a href="#app-section">利润看板</a><a href="#features">功能</a><a href="#pricing">定价</a><a href="#faq">常见问题</a></nav>
+  <a class="btn small" href="#app-section">免费试用</a>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>卖了多少不重要，<br><em>赚了多少</em>才重要</h1>
+    <p>上传淘宝 / 拼多多 / Shopify 导出的订单 CSV，立刻算清净利润、广告 ROI、退款率和每个 SKU 的真实盈利。全部在浏览器本地计算，订单数据不上传任何服务器。</p>
+    <a class="btn" href="#app-section">上传订单，免费算一次</a>
+    <a class="btn ghost" href="#pricing">Pro $39 买断</a>
+    <div class="badges"><span class="badge">🔒 本地计算 · 数据不出电脑</span><span class="badge">淘宝 / 拼多多 / Shopify 列名自动识别</span><span class="badge">无需注册即可试用</span></div>
+  </div>
+
+  <section id="app-section">
+    <h2>利润看板</h2>
+    <p class="sub">先点「载入示例数据」看效果，或直接拖入你自己的订单 CSV。</p>
+    <div id="app">
+      <div class="drop" id="drop">
+        <div style="font-size:30px">📄</div>
+        <div><b>拖拽 CSV 到这里</b>，或点击选择文件</div>
+        <div style="font-size:13px">支持中文/英文列名：日期、平台、SKU/商品名称、数量、实付金额、成本、运费、广告费、平台佣金、退款金额、状态</div>
+        <input type="file" id="file" accept=".csv,text/csv" hidden>
+      </div>
+      <div class="toolbar">
+        <button class="btn small" id="sampleBtn">载入示例数据</button>
+        <button class="btn small ghost" id="downloadSample">下载示例CSV</button>
+        <label>平台 <select id="platformFilter"><option value="">全部平台</option></select></label>
+        <label>搜索SKU <input type="text" id="skuSearch" placeholder="商品关键词"></label>
+        <button class="btn small ghost" id="exportBtn">导出SKU利润表</button>
+        <span id="fileInfo" style="color:var(--muted);font-size:13px"></span>
+      </div>
+      <details>
+        <summary>成本缺失时怎么算？（可调假设）</summary>
+        <div class="toolbar">
+          <label>默认产品成本率 <input type="number" id="costRate" value="45" min="0" max="100"> %（无成本列时按实付金额估算）</label>
+          <label>默认运费/单 ¥<input type="number" id="shipDefault" value="6" min="0"></label>
+          <label>默认平台佣金率 <input type="number" id="feeRate" value="5" min="0" max="100"> %</label>
+          <label>期间总广告费 ¥<input type="number" id="adTotal" value="0" min="0">（无广告费列时按销售额分摊）</label>
+        </div>
+      </details>
+      <details>
+        <summary>没有文件？直接粘贴 CSV 文本</summary>
+        <textarea id="pasteBox" placeholder="日期,平台,SKU,数量,实付金额,成本,运费,广告费,平台佣金,退款金额,状态&#10;2026-12-01,淘宝,保温杯500ml,1,59.9,22,6,8,3,0,已完成"></textarea>
+        <div class="toolbar"><button class="btn small" id="pasteBtn">解析粘贴内容</button></div>
+      </details>
+
+      <div class="kpis" id="kpis"></div>
+      <div class="charts">
+        <div class="panel"><h3>每日净收入 vs 净利润</h3><canvas id="dailyChart" width="760" height="260"></canvas></div>
+        <div class="panel"><h3>各平台净利润</h3><canvas id="platformChart" width="380" height="260"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3>SKU 利润排行（点击表头排序）</h3>
+        <div class="tablewrap"><table id="skuTable"></table></div>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <h3>平台汇总</h3>
+        <div class="tablewrap"><table id="platformTable"></table></div>
+      </div>
+      <p class="note">口径说明：净利润 = 实付金额 − 退款 − 产品成本 − 运费 − 广告费 − 平台佣金。全额退款订单视为退货，产品成本不计入亏损（运费/佣金仍计）。ROI = 净利润 ÷ 总成本（产品+运费+广告+佣金）；广告回报 = 净收入 ÷ 广告费。缺失成本按上方假设估算，结果仅供经营参考，不构成财务/税务意见。</p>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>为什么卖家需要它</h2>
+    <p class="sub">平台后台只给你 GMV，利润要自己拼 Excel。店算盘把这件事变成拖一下文件。</p>
+    <div class="grid3">
+      <div class="feature"><h3>💰 真实利润</h3><p>扣掉退款、成本、运费、广告、佣金后的净利润和利润率，按天、按平台、按 SKU 拆开看。哪个品在亏钱卖，一眼定位。</p></div>
+      <div class="feature"><h3>📈 广告 ROI</h3><p>广告费分摊到订单和 SKU，算清每块广告费换回多少净收入。直通车/多多搜索该加价还是该停，用数据说话。</p></div>
+      <div class="feature"><h3>↩️ 退款分析</h3><p>退款率、退款金额按 SKU 排行。高退款品往往是描述不符或质量问题，提前发现少亏一个月。</p></div>
+      <div class="feature"><h3>🔒 数据不出电脑</h3><p>所有计算在浏览器本地完成，订单、成本这些核心经营数据不经过任何服务器。关掉页面即无痕迹。</p></div>
+      <div class="feature"><h3>🧩 列名自动识别</h3><p>淘宝、拼多多、Shopify 导出文件的中文/英文列名自动匹配，不用改表头、不用写公式。</p></div>
+      <div class="feature"><h3>📤 一键导出</h3><p>SKU 利润表导出为 CSV，给合伙人看、给会计对账、自己留档都方便。</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>定价</h2>
+    <p class="sub">一杯奶茶钱，换每个月清清楚楚的利润账。随时取消。</p>
+    <div class="pricing">
+      <div class="plan">
+        <h3>免费版</h3><div class="price">¥0</div>
+        <ul><li>每月分析 200 单</li><li>利润 / ROI / 退款总览</li><li>SKU 排行（前 10）</li><li>本地计算，数据不上传</li></ul>
+        <a class="btn ghost" href="#app-section">立即试用</a>
+      </div>
+      <div class="plan hot"><span class="tag">卖家首选</span>
+        <h3>专业版</h3><div class="price">$39<small> 一次性买断</small></div>
+        <ul><li>订单量不限</li><li>多平台 / 多店铺对比</li><li>SKU 利润表导出</li><li>成本假设自定义与保存</li><li>历史月份趋势对比</li><li>优先客服支持</li></ul>
+        <a class="btn" href="https://www.creem.io/payment/prod_3zA6Pv5dEo5G3vNfSHzK7v">$39 解锁专业版</a>
+      </div>
+      <div class="plan">
+        <h3>团队版</h3><div class="price">规划中</div>
+        <ul><li>专业版全部功能</li><li>5 个子账号</li><li>多店铺汇总报表</li><li>专属对接支持</li></ul>
+        <a class="btn ghost" href="mailto:shaoouso@hotmail.com?subject=%E5%BA%97%E7%AE%97%E7%9B%98%E5%9B%A2%E9%98%9F%E7%89%88%E8%AE%A2%E9%98%85">联系开通</a>
+      </div>
+    </div>
+    <p class="note">支付方式：支付宝 / 微信。订阅后 7 天内不满意可全额退款。发票可开电子普通发票。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <details><summary>订单数据会被上传吗？</summary><p>不会。解析和计算全部在你的浏览器里完成，页面不向服务器发送订单内容。你可以断网使用本页验证。</p></details>
+    <details><summary>CSV 从哪里导出？</summary><p>淘宝：千牛卖家中心 → 交易 → 已卖出的宝贝 → 批量导出；拼多多：商家后台 → 订单管理 → 导出；Shopify：Orders → Export。导出的文件直接拖进来即可，列名会自动识别。</p></details>
+    <details><summary>我的导出文件里没有成本列，怎么办？</summary><p>在看板上方设置默认产品成本率（比如实付金额的 45%），工具会按比例估算；运费、佣金、广告费同理可设默认值。想要精确利润，建议在 CSV 里加一列成本。</p></details>
+    <details><summary>退款订单怎么算？</summary><p>退款金额从收入中扣除；全额退款视为退货入库，产品成本不计亏损，但已发生的运费和佣金仍计入。状态列含「退款/退货」且无退款金额时，按全额退款处理。</p></details>
+  </section>
+</div>
+<footer>店算盘 · 电商利润看板 — 本地计算，数据不出电脑 · 支持：shaoouso@hotmail.com</footer>
+
+<script>
+"use strict";
+/* ---------- 纯逻辑层（可独立测试） ---------- */
+var HEADER_ALIASES = {
+  date:["date","order_date","created_at","日期","下单时间","订单时间","成交时间","付款时间"],
+  orderId:["order_id","orderid","订单号","订单编号","name"],
+  platform:["platform","channel","平台","店铺","店铺名称","渠道"],
+  sku:["sku","product","product_name","item","商品名称","商品","宝贝标题","产品名称","货号","规格"],
+  qty:["qty","quantity","数量","件数","购买数量"],
+  revenue:["revenue","total","amount","paid","实付金额","订单金额","成交金额","买家实付","支付金额","total_price"],
+  unitCost:["unit_cost","单件成本","成本价","进价"],
+  cost:["cost","total_cost","成本","成本总额","产品成本","货品成本"],
+  shipping:["shipping","freight","运费","快递费","物流费"],
+  adSpend:["ad_spend","adspend","广告费","推广费","直通车费用"],
+  fee:["fee","platform_fee","commission","平台佣金","佣金","服务费","扣点"],
+  refund:["refund","refund_amount","退款金额","退款","退货金额"],
+  status:["status","状态","订单状态","交易状态","financial_status"]
+};
+function parseCSV(text){
+  if(text.charCodeAt(0)===0xFEFF) text=text.slice(1);
+  var rows=[],row=[],field="",inQ=false,i,c;
+  for(i=0;i<text.length;i++){c=text[i];
+    if(inQ){ if(c==='"'){ if(text[i+1]==='"'){field+='"';i++;} else inQ=false; } else field+=c; }
+    else if(c==='"') inQ=true;
+    else if(c===','){row.push(field);field="";}
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n')i++; row.push(field);field=""; if(row.length>1||row[0].trim()!=="")rows.push(row); row=[]; }
+    else field+=c;
+  }
+  row.push(field); if(row.length>1||row[0].trim()!=="")rows.push(row);
+  if(!rows.length) return {headers:[],records:[]};
+  var headers=rows[0].map(function(h){return h.trim();});
+  var records=rows.slice(1).map(function(r){var o={};headers.forEach(function(h,idx){o[h]=(r[idx]!==undefined?r[idx]:"").trim();});return o;});
+  return {headers:headers,records:records};
+}
+function num(v){ if(v===undefined||v===null||v==="")return null; var n=parseFloat(String(v).replace(/[¥￥$,\s%]/g,"")); return isNaN(n)?null:n; }
+function pick(rec,aliases){
+  var keys=Object.keys(rec);
+  for(var a=0;a<aliases.length;a++){
+    for(var k=0;k<keys.length;k++){
+      if(keys[k].toLowerCase()===aliases[a].toLowerCase()) return rec[keys[k]];
+    }
+  }
+  return undefined;
+}
+function normalizeRows(records){
+  return records.map(function(rec){
+    var qty=num(pick(rec,HEADER_ALIASES.qty)); if(qty===null||qty<=0)qty=1;
+    var revenue=num(pick(rec,HEADER_ALIASES.revenue)); if(revenue===null)revenue=0;
+    var unitCost=num(pick(rec,HEADER_ALIASES.unitCost));
+    var cost=num(pick(rec,HEADER_ALIASES.cost));
+    if(cost===null&&unitCost!==null)cost=unitCost*qty;
+    var refund=num(pick(rec,HEADER_ALIASES.refund));
+    var status=String(pick(rec,HEADER_ALIASES.status)||"");
+    if((refund===null||refund===0)&&/退款|退货|refund/i.test(status))refund=revenue;
+    if(refund===null)refund=0;
+    var dateRaw=String(pick(rec,HEADER_ALIASES.date)||"").slice(0,10);
+    return {
+      date:/^\d{4}-\d{2}-\d{2}$/.test(dateRaw)?dateRaw:"未知日期",
+      orderId:String(pick(rec,HEADER_ALIASES.orderId)||""),
+      platform:String(pick(rec,HEADER_ALIASES.platform)||"未标注平台")||"未标注平台",
+      sku:String(pick(rec,HEADER_ALIASES.sku)||"未命名商品")||"未命名商品",
+      qty:qty,revenue:revenue,cost:cost,
+      shipping:num(pick(rec,HEADER_ALIASES.shipping)),
+      adSpend:num(pick(rec,HEADER_ALIASES.adSpend)),
+      fee:num(pick(rec,HEADER_ALIASES.fee)),
+      refund:refund,status:status
+    };
+  }).filter(function(r){return r.revenue>0||r.refund>0;});
+}
+function computeMetrics(rows,settings){
+  settings=settings||{};
+  var costRate=(settings.costRate!==undefined?settings.costRate:45)/100;
+  var shipDefault=settings.shipDefault!==undefined?settings.shipDefault:6;
+  var feeRate=(settings.feeRate!==undefined?settings.feeRate:5)/100;
+  var adTotal=settings.adTotal||0;
+  var totalRevenue=rows.reduce(function(s,r){return s+r.revenue;},0);
+  var enriched=rows.map(function(r){
+    var cost=r.cost!==null?r.cost:r.revenue*costRate;
+    var shipping=r.shipping!==null?r.shipping:shipDefault;
+    var fee=r.fee!==null?r.fee:r.revenue*feeRate;
+    var ad=r.adSpend!==null?r.adSpend:(adTotal>0&&totalRevenue>0?adTotal*r.revenue/totalRevenue:0);
+    var fullRefund=r.revenue>0&&r.refund>=r.revenue*0.99;
+    var effCost=fullRefund?0:cost;
+    var netRevenue=r.revenue-r.refund;
+    var totalCost=effCost+shipping+ad+fee;
+    var profit=netRevenue-totalCost;
+    return {date:r.date,platform:r.platform,sku:r.sku,qty:r.qty,revenue:r.revenue,refund:r.refund,
+      netRevenue:netRevenue,cost:effCost,shipping:shipping,adSpend:ad,fee:fee,totalCost:totalCost,profit:profit};
+  });
+  function agg(list){
+    var a={orders:list.length,qty:0,revenue:0,refund:0,netRevenue:0,cost:0,shipping:0,adSpend:0,fee:0,totalCost:0,profit:0,refundOrders:0};
+    list.forEach(function(r){a.qty+=r.qty;a.revenue+=r.revenue;a.refund+=r.refund;a.netRevenue+=r.netRevenue;a.cost+=r.cost;
+      a.shipping+=r.shipping;a.adSpend+=r.adSpend;a.fee+=r.fee;a.totalCost+=r.totalCost;a.profit+=r.profit;
+      if(r.refund>0)a.refundOrders++;});
+    a.margin=a.netRevenue>0?a.profit/a.netRevenue:0;
+    a.roi=a.totalCost>0?a.profit/a.totalCost:0;
+    a.adReturn=a.adSpend>0?a.netRevenue/a.adSpend:0;
+    a.refundRate=a.revenue>0?a.refund/a.revenue:0;
+    a.aov=a.orders>0?a.revenue/a.orders:0;
+    return a;
+  }
+  function groupBy(key){
+    var map={};
+    enriched.forEach(function(r){(map[r[key]]=map[r[key]]||[]).push(r);});
+    return Object.keys(map).map(function(k){var a=agg(map[k]);a.name=k;return a;});
+  }
+  var skus=groupBy("sku").sort(function(a,b){return b.profit-a.profit;});
+  var platforms=groupBy("platform").sort(function(a,b){return b.profit-a.profit;});
+  var daily=groupBy("date").sort(function(a,b){return a.name<b.name?-1:1;});
+  return {total:agg(enriched),skus:skus,platforms:platforms,daily:daily,rows:enriched};
+}
+function sampleCSV(){
+  var lines=["日期,平台,SKU,数量,实付金额,成本,运费,广告费,平台佣金,退款金额,状态"];
+  var products=[
+    ["淘宝","保温杯500ml",59.9,22],["淘宝","折叠收纳箱",39.9,16],["淘宝","蓝牙耳机Pro",129,68],
+    ["拼多多","保温杯500ml",49.9,22],["拼多多","一次性洗脸巾3包",19.9,8],["拼多多","折叠收纳箱",34.9,16],
+    ["Shopify","Insulated Bottle 500ml",89,30],["Shopify","Wireless Earbuds Pro",159,72]
+  ];
+  var seed=42; function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+  for(var d=1;d<=14;d++){
+    var date="2026-12-"+(d<10?"0"+d:d);
+    var n=6+Math.floor(rnd()*8);
+    for(var i=0;i<n;i++){
+      var p=products[Math.floor(rnd()*products.length)];
+      var qty=rnd()<0.2?2:1;
+      var revenue=(p[2]*qty).toFixed(2), cost=(p[3]*qty).toFixed(2);
+      var ad=(revenue*(0.05+rnd()*0.15)).toFixed(2);
+      var fee=(revenue*0.05).toFixed(2);
+      var refunded=rnd()<0.09;
+      lines.push([date,p[0],p[1],qty,revenue,cost,6,ad,fee,refunded?revenue:0,refunded?"已退款":"已完成"].join(","));
+    }
+  }
+  return lines.join("\n");
+}
+/* ---------- 界面层 ---------- */
+var state={rows:[],metrics:null,sortKey:"profit",sortDir:-1};
+function uiLang(){return localStorage.getItem("owen-lang")==="zh"?"zh":"en";}
+function fmt(n){return "¥"+n.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function pct(n){return (n*100).toFixed(1)+"%";}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function settings(){
+  return {costRate:parseFloat(document.getElementById("costRate").value)||0,
+    shipDefault:parseFloat(document.getElementById("shipDefault").value)||0,
+    feeRate:parseFloat(document.getElementById("feeRate").value)||0,
+    adTotal:parseFloat(document.getElementById("adTotal").value)||0};
+}
+function filteredRows(){
+  var pf=document.getElementById("platformFilter").value;
+  var q=document.getElementById("skuSearch").value.trim().toLowerCase();
+  return state.rows.filter(function(r){
+    return (!pf||r.platform===pf)&&(!q||r.sku.toLowerCase().indexOf(q)>=0);
+  });
+}
+function render(){
+  var m=computeMetrics(filteredRows(),settings());
+  state.metrics=m;
+  var t=m.total;
+  var kpis=[
+    ["净利润",fmt(t.profit),"利润率 "+pct(t.margin),t.profit>=0?"pos":"neg"],
+    ["净收入",fmt(t.netRevenue),"实付 "+fmt(t.revenue)+" · "+t.orders+" 单",""],
+    ["ROI（利润/总成本）",pct(t.roi),"总成本 "+fmt(t.totalCost),t.roi>=0?"pos":"neg"],
+    ["广告回报",t.adSpend>0?t.adReturn.toFixed(2)+"x":"—","广告费 "+fmt(t.adSpend),""],
+    ["退款率",pct(t.refundRate),"退款 "+fmt(t.refund)+" · "+t.refundOrders+" 单",t.refundRate>0.15?"neg":""],
+    ["客单价",fmt(t.aov),"共售 "+t.qty+" 件",""],
+    ["产品成本",fmt(t.cost),"占净收入 "+(t.netRevenue?pct(t.cost/t.netRevenue):"—"),""],
+    ["运费+佣金",fmt(t.shipping+t.fee),"运费 "+fmt(t.shipping)+" · 佣金 "+fmt(t.fee),""]
+  ];
+  document.getElementById("kpis").innerHTML=kpis.map(function(k){
+    return '<div class="kpi"><div class="label">'+k[0]+'</div><div class="value '+k[3]+'">'+k[1]+'</div><div class="hint">'+k[2]+'</div></div>';
+  }).join("");
+  drawDaily(m.daily); drawPlatforms(m.platforms);
+  renderSkuTable(m.skus); renderPlatformTable(m.platforms);
+}
+function renderSkuTable(skus){
+  var sorted=skus.slice().sort(function(a,b){
+    var x=a[state.sortKey],y=b[state.sortKey];
+    if(typeof x==="string")return state.sortDir*x.localeCompare(y);
+    return state.sortDir*(x-y);
+  });
+  var maxProfit=Math.max.apply(null,sorted.map(function(s){return Math.abs(s.profit);}).concat([1]));
+  var head=[["name","SKU"],["orders","订单"],["qty","件数"],["netRevenue","净收入"],["profit","净利润"],["margin","利润率"],["roi","ROI"],["refundRate","退款率"],["adSpend","广告费"]];
+  var html="<tr>"+head.map(function(h){return '<th data-key="'+h[0]+'">'+h[1]+(state.sortKey===h[0]?(state.sortDir<0?" ↓":" ↑"):"")+"</th>";}).join("")+"<th>利润规模</th></tr>";
+  html+=sorted.map(function(s){
+    return "<tr><td data-no-i18n>"+esc(s.name)+"</td><td>"+s.orders+"</td><td>"+s.qty+"</td><td>"+fmt(s.netRevenue)+
+      '</td><td class="'+(s.profit>=0?"pos":"neg")+'">'+fmt(s.profit)+"</td><td>"+pct(s.margin)+"</td><td>"+pct(s.roi)+
+      '</td><td class="'+(s.refundRate>0.15?"neg":"")+'">'+pct(s.refundRate)+"</td><td>"+fmt(s.adSpend)+
+      '</td><td><div class="bar"><i style="width:'+Math.round(Math.abs(s.profit)/maxProfit*100)+'%;background:'+(s.profit>=0?"var(--green)":"var(--red)")+'"></i></div></td></tr>';
+  }).join("")||'<tr><td colspan="10" style="text-align:center;color:var(--muted)">暂无数据 — 载入示例或上传 CSV</td></tr>';
+  var table=document.getElementById("skuTable");
+  table.innerHTML=html;
+  Array.prototype.forEach.call(table.querySelectorAll("th[data-key]"),function(th){
+    th.addEventListener("click",function(){
+      var k=th.getAttribute("data-key");
+      if(state.sortKey===k)state.sortDir*=-1; else{state.sortKey=k;state.sortDir=-1;}
+      render();
+    });
+  });
+}
+function renderPlatformTable(platforms){
+  var html="<tr><th>平台</th><th>订单</th><th>净收入</th><th>净利润</th><th>利润率</th><th>ROI</th><th>退款率</th><th>广告回报</th></tr>";
+  html+=platforms.map(function(p){
+    return "<tr><td>"+esc(p.name)+"</td><td>"+p.orders+"</td><td>"+fmt(p.netRevenue)+
+      '</td><td class="'+(p.profit>=0?"pos":"neg")+'">'+fmt(p.profit)+"</td><td>"+pct(p.margin)+"</td><td>"+pct(p.roi)+
+      "</td><td>"+pct(p.refundRate)+"</td><td>"+(p.adSpend>0?p.adReturn.toFixed(2)+"x":"—")+"</td></tr>";
+  }).join("")||'<tr><td colspan="8" style="text-align:center;color:var(--muted)">暂无数据</td></tr>';
+  document.getElementById("platformTable").innerHTML=html;
+}
+function setupCanvas(id){
+  var c=document.getElementById(id),ctx=c.getContext("2d");
+  var w=c.clientWidth||c.width,h=260,dpr=window.devicePixelRatio||1;
+  c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);
+  return {ctx:ctx,w:w,h:h};
+}
+function drawDaily(daily){
+  var s=setupCanvas("dailyChart"),ctx=s.ctx,pad={l:56,r:10,t:16,b:30};
+  ctx.clearRect(0,0,s.w,s.h);ctx.font="11px sans-serif";
+  if(!daily.length){ctx.fillStyle="#93a0bd";ctx.fillText(uiLang()==="zh"?"暂无数据":"No data",pad.l,40);return;}
+  var max=Math.max.apply(null,daily.map(function(d){return Math.max(d.netRevenue,d.profit);}).concat([1]));
+  var min=Math.min.apply(null,daily.map(function(d){return Math.min(0,d.profit);}).concat([0]));
+  var iw=s.w-pad.l-pad.r,ih=s.h-pad.t-pad.b;
+  function Y(v){return pad.t+ih*(max-v)/(max-min||1);}
+  ctx.strokeStyle="#2a3552";ctx.fillStyle="#93a0bd";
+  [max,0,min].forEach(function(v){ctx.beginPath();ctx.moveTo(pad.l,Y(v));ctx.lineTo(s.w-pad.r,Y(v));ctx.stroke();ctx.fillText("¥"+Math.round(v),6,Y(v)+4);});
+  var bw=Math.max(3,iw/daily.length*0.55);
+  daily.forEach(function(d,i){
+    var x=pad.l+iw*(i+0.5)/daily.length;
+    ctx.fillStyle="#4da3ff";ctx.fillRect(x-bw/2,Y(Math.max(d.netRevenue,0)),bw,Math.max(1,Y(0)-Y(Math.max(d.netRevenue,0))));
+    if(i%Math.ceil(daily.length/7)===0){ctx.fillStyle="#93a0bd";ctx.fillText(d.name.slice(5),x-14,s.h-10);}
+  });
+  ctx.strokeStyle="#2ecc8f";ctx.lineWidth=2;ctx.beginPath();
+  daily.forEach(function(d,i){var x=pad.l+iw*(i+0.5)/daily.length;i?ctx.lineTo(x,Y(d.profit)):ctx.moveTo(x,Y(d.profit));});
+  ctx.stroke();
+  ctx.fillStyle="#4da3ff";ctx.fillText(uiLang()==="zh"?"■ 净收入":"■ Net revenue",pad.l,12);
+  ctx.fillStyle="#2ecc8f";ctx.fillText(uiLang()==="zh"?"— 净利润":"— Net profit",pad.l+(uiLang()==="zh"?70:105),12);
+}
+function drawPlatforms(platforms){
+  var s=setupCanvas("platformChart"),ctx=s.ctx;
+  ctx.clearRect(0,0,s.w,s.h);ctx.font="12px sans-serif";
+  if(!platforms.length){ctx.fillStyle="#93a0bd";ctx.fillText(uiLang()==="zh"?"暂无数据":"No data",16,40);return;}
+  var max=Math.max.apply(null,platforms.map(function(p){return Math.abs(p.profit);}).concat([1]));
+  var rowH=Math.min(56,(s.h-20)/platforms.length);
+  platforms.forEach(function(p,i){
+    var y=18+i*rowH;
+    ctx.fillStyle="#e8ecf6";ctx.fillText(uiLang()==="zh"?p.name:({"淘宝":"Taobao","拼多多":"Pinduoduo"}[p.name]||p.name),0,y+14);
+    ctx.fillStyle=p.profit>=0?"#2ecc8f":"#ff5c6c";
+    ctx.fillRect(0,y+20,Math.max(2,Math.abs(p.profit)/max*(s.w-110)),14);
+    ctx.fillStyle="#93a0bd";ctx.fillText(fmt(p.profit),Math.abs(p.profit)/max*(s.w-110)+8,y+32);
+  });
+}
+function loadText(text,label){
+  var parsed=parseCSV(text);
+  state.rows=normalizeRows(parsed.records);
+  var platforms=[];state.rows.forEach(function(r){if(platforms.indexOf(r.platform)<0)platforms.push(r.platform);});
+  var sel=document.getElementById("platformFilter");
+  sel.innerHTML='<option value="">全部平台</option>'+platforms.map(function(p){return '<option value="'+esc(p)+'">'+esc(p)+"</option>";}).join("");
+  document.getElementById("fileInfo").textContent=label+" · 识别 "+state.rows.length+" 笔有效订单";
+  render();
+}
+function download(name,content){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+content],{type:"text/csv;charset=utf-8"}));
+  a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);
+}
+function init(){
+  var drop=document.getElementById("drop"),file=document.getElementById("file");
+  drop.addEventListener("click",function(){file.click();});
+  ["dragover","dragenter"].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add("over");});});
+  ["dragleave","drop"].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove("over");});});
+  drop.addEventListener("drop",function(ev){
+    var f=ev.dataTransfer.files[0];if(!f)return;
+    f.text().then(function(t){loadText(t,f.name);});
+  });
+  file.addEventListener("change",function(){
+    var f=file.files[0];if(!f)return;
+    f.text().then(function(t){loadText(t,f.name);});
+  });
+  document.getElementById("sampleBtn").addEventListener("click",function(){loadText(sampleCSV(),"示例数据（14天模拟订单）");});
+  document.getElementById("downloadSample").addEventListener("click",function(){download("sample-orders.csv",sampleCSV());});
+  document.getElementById("pasteBtn").addEventListener("click",function(){loadText(document.getElementById("pasteBox").value,"粘贴内容");});
+  document.getElementById("exportBtn").addEventListener("click",function(){
+    if(!state.metrics)return;
+    var lines=[uiLang()==="zh"?"SKU,订单,件数,净收入,净利润,利润率,ROI,退款率,广告费":"SKU,Orders,Qty,Net revenue,Net profit,Margin,ROI,Refund rate,Ad spend"];
+    state.metrics.skus.forEach(function(s){
+      lines.push([JSON.stringify(s.name),s.orders,s.qty,s.netRevenue.toFixed(2),s.profit.toFixed(2),
+        pct(s.margin),pct(s.roi),pct(s.refundRate),s.adSpend.toFixed(2)].join(","));
+    });
+    download("sku-profit.csv",lines.join("\n"));
+  });
+  ["platformFilter","skuSearch","costRate","shipDefault","feeRate","adTotal"].forEach(function(id){
+    document.getElementById(id).addEventListener("input",render);
+    document.getElementById(id).addEventListener("change",render);
+  });
+  window.addEventListener("resize",function(){if(state.metrics){drawDaily(state.metrics.daily);drawPlatforms(state.metrics.platforms);}});
+  loadText(sampleCSV(),"示例数据（14天模拟订单）");
+}
+if(typeof document!=="undefined"&&document.addEventListener)document.addEventListener("DOMContentLoaded",init);
+</script>
+
+
+
+
+<!-- OWEN-I18N-GATE v1 -->
+<script>window.__OWEN_CFG__={"tool": "profit", "src": "zh", "gate": true, "creem": "https://www.creem.io/payment/prod_3zA6Pv5dEo5G3vNfSHzK7v", "dict": {"店算盘 · 电商利润看板 — 上传订单CSV，立刻看清真实利润": "Profit Dashboard — upload order CSV, see real profit", "利润看板": "Dashboard", "功能": "Features", "定价": "Pricing", "常见问题": "FAQ", "免费试用": "Free trial", "卖了多少不重要，": "Sales don't matter, ", "赚了多少": "profit", "才重要": " does", "上传淘宝 / 拼多多 / Shopify 导出的订单 CSV，立刻算清净利润、广告 ROI、退款率和每个 SKU 的真实盈利。全部在浏览器本地计算，订单数据不上传任何服务器。": "Upload Taobao / Pinduoduo / Shopify order CSV: net profit, ad ROI, refund rate and per-SKU profit. All local — data never leaves your computer.", "上传订单，免费算一次": "Upload orders — free", "Pro $39 买断": "Pro $39 one-time", "🔒 本地计算 · 数据不出电脑": "🔒 Local compute · data stays here", "淘宝 / 拼多多 / Shopify 列名自动识别": "Auto-detects Taobao/PDD/Shopify columns", "无需注册即可试用": "No sign-up", "先点「载入示例数据」看效果，或直接拖入你自己的订单 CSV。": "Try sample data first, or drop your own order CSV.", "拖拽 CSV 到这里": "Drop CSV here", "，或点击选择文件": ", or click to choose", "支持中文/英文列名：日期、平台、SKU/商品名称、数量、实付金额、成本、运费、广告费、平台佣金、退款金额、状态": "Chinese/English columns: date, platform, SKU, qty, paid, cost, shipping, ads, commission, refund, status", "载入示例数据": "Load sample data", "下载示例CSV": "Download sample CSV", "平台": "Platform", "全部平台": "All platforms", "搜索SKU": "Search SKU", "导出SKU利润表": "Export SKU profit 🔒 Pro", "商品关键词": "Product keyword", "成本缺失时怎么算？（可调假设）": "Missing costs? Adjust assumptions", "默认产品成本率": "Default cost rate", "%（无成本列时按实付金额估算）": "% (of paid amount if no cost column)", "默认运费/单 ¥": "Default shipping/order ¥", "默认平台佣金率": "Default commission rate", "期间总广告费 ¥": "Total ad spend ¥", "（无广告费列时按销售额分摊）": "(allocated by sales if no ad column)", "没有文件？直接粘贴 CSV 文本": "No file? Paste CSV text", "解析粘贴内容": "Parse pasted CSV", "每日净收入 vs 净利润": "Daily net revenue vs profit", "各平台净利润": "Profit by platform", "SKU 利润排行（点击表头排序）": "SKU profit ranking (click to sort)", "平台汇总": "Platform summary", "口径说明：净利润 = 实付金额 − 退款 − 产品成本 − 运费 − 广告费 − 平台佣金。全额退款订单视为退货，产品成本不计入亏损（运费/佣金仍计）。ROI = 净利润 ÷ 总成本（产品+运费+广告+佣金）；广告回报 = 净收入 ÷ 广告费。缺失成本按上方假设估算，结果仅供经营参考，不构成财务/税务意见。": "Net profit = paid − refunds − cost − shipping − ads − commission. Full refunds = returns (cost excluded). Estimates only, not financial/tax advice.", "为什么卖家需要它": "Why sellers need it", "平台后台只给你 GMV，利润要自己拼 Excel。店算盘把这件事变成拖一下文件。": "Platforms show GMV; profit meant Excel. Here it's one file drop.", "💰 真实利润": "💰 Real profit", "扣掉退款、成本、运费、广告、佣金后的净利润和利润率，按天、按平台、按 SKU 拆开看。哪个品在亏钱卖，一眼定位。": "Net profit after refunds/costs/ads/fees, by day, platform and SKU.", "📈 广告 ROI": "📈 Ad ROI", "广告费分摊到订单和 SKU，算清每块广告费换回多少净收入。直通车/多多搜索该加价还是该停，用数据说话。": "Ad spend allocated to orders/SKUs to see true return.", "↩️ 退款分析": "↩️ Refund analysis", "退款率、退款金额按 SKU 排行。高退款品往往是描述不符或质量问题，提前发现少亏一个月。": "Refund rate/amount by SKU to spot problem products early.", "🔒 数据不出电脑": "🔒 Data stays local", "所有计算在浏览器本地完成，订单、成本这些核心经营数据不经过任何服务器。关掉页面即无痕迹。": "All compute is local; order/cost data never hits a server.", "🧩 列名自动识别": "🧩 Auto column mapping", "淘宝、拼多多、Shopify 导出文件的中文/英文列名自动匹配，不用改表头、不用写公式。": "Chinese/English export columns matched automatically.", "📤 一键导出": "📤 One-click export", "SKU 利润表导出为 CSV，给合伙人看、给会计对账、自己留档都方便。": "Export SKU profit CSV for partners/accountants.", "一杯奶茶钱，换每个月清清楚楚的利润账。随时取消。": "A milk-tea price for clear monthly profit. Cancel anytime.", "免费版": "Free", "每月分析 200 单": "200 orders / month", "利润 / ROI / 退款总览": "Profit / ROI / refund overview", "SKU 排行（前 10）": "SKU ranking (top 10)", "本地计算，数据不上传": "Local, no upload", "立即试用": "Try now", "卖家首选": "Seller pick", "专业版": "Pro", "一次性买断": "one-time", "订单量不限": "Unlimited orders", "多平台 / 多店铺对比": "Multi-platform/shop compare", "SKU 利润表导出": "SKU profit export", "成本假设自定义与保存": "Saved cost assumptions", "历史月份趋势对比": "Month-over-month trends", "优先客服支持": "Priority support", "$39 解锁专业版": "Unlock Pro $39", "团队版": "Team", "/月": "/mo", "专业版全部功能": "All Pro features", "5 个子账号": "5 sub-accounts", "多店铺汇总报表": "Multi-shop reports", "专属对接支持": "Dedicated support", "联系开通": "Contact us", "支付方式：支付宝 / 微信。订阅后 7 天内不满意可全额退款。发票可开电子普通发票。": "Alipay / WeChat. 7-day refund. E-invoice available.", "订单数据会被上传吗？": "Is order data uploaded?", "不会。解析和计算全部在你的浏览器里完成，页面不向服务器发送订单内容。你可以断网使用本页验证。": "No. Everything runs in your browser; try it offline.", "CSV 从哪里导出？": "Where to export CSV?", "淘宝：千牛卖家中心 → 交易 → 已卖出的宝贝 → 批量导出；拼多多：商家后台 → 订单管理 → 导出；Shopify：Orders → Export。导出的文件直接拖进来即可，列名会自动识别。": "Taobao Qianniu → orders export; Pinduoduo backend → export; Shopify Orders → Export. Drop the file in.", "我的导出文件里没有成本列，怎么办？": "No cost column?", "在看板上方设置默认产品成本率（比如实付金额的 45%），工具会按比例估算；运费、佣金、广告费同理可设默认值。想要精确利润，建议在 CSV 里加一列成本。": "Set a default cost rate (e.g. 45% of paid). For exact profit, add a cost column.", "退款订单怎么算？": "How are refunds counted?", "退款金额从收入中扣除；全额退款视为退货入库，产品成本不计亏损，但已发生的运费和佣金仍计入。状态列含「退款/退货」且无退款金额时，按全额退款处理。": "Refunds deducted; full refund = return (cost excluded, shipping/fees counted).", "店算盘 · 电商利润看板 — 本地计算，数据不出电脑 · 支持：shaoouso@hotmail.com": "Profit Dashboard · local only · shaoouso@hotmail.com", "净利润": "Net profit", "净收入": "Net revenue", "广告回报": "Ad return", "退款率": "Refund rate", "客单价": "Avg order", "产品成本": "Product cost", "运费+佣金": "Shipping+fees", "利润率": "Margin", "总成本": "Total cost", "广告费": "Ad spend", "退款": "Refund", "店": "Profit ", "算盘": "Dashboard", "规划中": "Planned", "订单": "Orders", "件数": "Qty", "利润规模": "Profit scale", "暂无数据": "No data", "暂无数据 — 载入示例或上传 CSV": "No data — load sample or upload CSV", "ROI（利润/总成本）": "ROI (profit / total cost)", "实付": "Paid", " 单": " orders", "共售": "Sold", " 件": " items", "占净收入": "of net revenue", "运费": "Shipping", "佣金": "Fees", "示例数据（14天模拟订单）": "Sample data (14 days)", "粘贴内容": "Pasted CSV", " · 识别 ": " · ", " 笔有效订单": " valid orders", "免费版只分析前 200 单（共 ": "Free: first 200 of ", " 单），升级不限量": " orders; upgrade for unlimited", "淘宝": "Taobao", "拼多多": "Pinduoduo", "未标注平台": "Unlabelled platform", "未命名商品": "Unnamed product", "未知日期": "Unknown date", "日期,平台,SKU,数量,实付金额,成本,运费,广告费,平台佣金,退款金额,状态 2026-12-01,淘宝,保温杯500ml,1,59.9,22,6,8,3,0,已完成": "date,platform,SKU,qty,paid,cost,shipping,ads,commission,refund,status\n2026-12-01,Taobao,Insulated Bottle 500ml,1,59.9,22,6,8,3,0,completed", "淘宝/拼多多/Shopify卖家利润分析工具：上传订单CSV，本地计算净利润、ROI、退款率、SKU排行。数据不上传服务器。Pro $39 一次性买断。": "Profit analytics for Taobao/Pinduoduo/Shopify sellers: upload order CSV, compute net profit, ROI, refund rate and SKU ranking locally. No upload. Pro $39 one-time."}, "freeZh": "免费版：每月分析 200 单 · SKU 前 10 · 导出为专业版", "freeEn": "Free: 200 orders/month · top 10 SKUs · export is Pro", "priceZh": "$39 买断", "priceEn": "$39 one-time"};</script>
+<script>
+(function(){
+"use strict";
+var CFG=window.__OWEN_CFG__;
+var CREEM_URL=CFG.creem; /* TODO: replace CREEM_URL_* placeholder with real Creem product URL */
+var lang=localStorage.getItem("owen-lang")==="zh"?"zh":"en";
+var langCallbacks=[];
+var applying=false;
+function isPro(){return localStorage.getItem("owen-pro-"+CFG.tool)==="1";}
+function periodKey(p){var d=new Date();return p==="day"?d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate():d.getFullYear()+"-"+(d.getMonth()+1);}
+function used(p){return parseInt(localStorage.getItem("owen-use-"+CFG.tool+"-"+periodKey(p))||"0",10)||0;}
+function setUsed(p,n){localStorage.setItem("owen-use-"+CFG.tool+"-"+periodKey(p),String(n));refresh();}
+function tr(s){
+  if(lang===CFG.src)return s;
+  var key=s.replace(/\s+/g," ").trim();
+  if(CFG.dict[key])return CFG.dict[key];
+  var out=s,keys=Object.keys(CFG.dict).sort(function(a,b){return b.length-a.length;});
+  for(var i=0;i<keys.length;i++){if(keys[i].length>=2&&out.indexOf(keys[i])>=0)out=out.split(keys[i]).join(CFG.dict[keys[i]]);}
+  return out;
+}
+var REV={};
+Object.keys(CFG.dict).forEach(function(k){var v=CFG.dict[k];
+  if(v&&v.trim()&&v!==k&&(!REV[v]||k.length>REV[v].length))REV[v]=k;});
+function origOf(s){
+  var t=s.trim();
+  if(REV[t]){var m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+REV[t]+m[3];}
+  return s;
+}
+function excluded(el){return !el||/^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName)||(el.closest&&el.closest(".owen-ui,[data-no-i18n]"));}
+function translateNode(n){
+  if(n.__orig===undefined)n.__orig=origOf(n.nodeValue);
+  var m=n.__orig.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  var out=m[1]+tr(m[2])+m[3];
+  n.__applied=out;
+  if(n.nodeValue!==out)n.nodeValue=out;
+}
+function walk(root){
+  if(root.nodeType===3){if(!excluded(root.parentElement)&&root.nodeValue.trim())translateNode(root);return;}
+  if(excluded(root))return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(excluded(n.parentElement))return NodeFilter.FILTER_REJECT;
+    return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(translateNode);
+  var phEls=[];
+  if(root.getAttribute&&root.getAttribute("placeholder")!==null)phEls.push(root);
+  if(root.querySelectorAll)phEls=phEls.concat(Array.prototype.slice.call(root.querySelectorAll("[placeholder]")));
+  phEls.forEach(function(el){
+    if(el.closest&&el.closest(".owen-ui,[data-no-i18n]"))return;
+    if(el.dataset.owenPh===undefined)el.dataset.owenPh=origOf(el.getAttribute("placeholder"));
+    el.setAttribute("placeholder",tr(el.dataset.owenPh));
+  });
+}
+function applyLang(){
+  applying=true;
+  document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+  if(document.__origTitle===undefined)document.__origTitle=origOf(document.title);
+  document.title=tr(document.__origTitle);
+  var meta=document.querySelector('meta[name="description"]');
+  if(meta){if(meta.__orig===undefined)meta.__orig=origOf(meta.getAttribute("content")||"");
+    meta.setAttribute("content",tr(meta.__orig));}
+  walk(document.body);
+  document.querySelectorAll(".owen-locknote").forEach(renderLockNote);
+  document.querySelectorAll(".owen-lang button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===lang);});
+  refresh();applying=false;
+}
+function notifyLang(){langCallbacks.slice().forEach(function(cb){try{cb(lang);}catch(e){}});}
+function setLang(l){lang=l==="zh"?"zh":"en";localStorage.setItem("owen-lang",lang);applyLang();
+  if(CFG.onLang&&window[CFG.onLang])window[CFG.onLang](lang);
+  notifyLang();}
+function upgrade(){
+  if(CREEM_URL&&CREEM_URL.indexOf("CREEM_URL_")!==0){location.href=CREEM_URL;return;}
+  alert(lang==="zh"?"付费开通即将上线（Creem 结算）。先邮件预订：shaoouso@hotmail.com":"Paid checkout is opening soon (Creem). Pre-order by email: shaoouso@hotmail.com");
+}
+var usageText="",usageFn=null;
+function refresh(){
+  var b=document.getElementById("owenGate");if(!b)return;
+  var free=lang==="zh"?CFG.freeZh:CFG.freeEn, price=lang==="zh"?CFG.priceZh:CFG.priceEn;
+  if(usageFn)usageText=usageFn();
+  b.querySelector(".owen-free").textContent=(isPro()?(lang==="zh"?"✅ 专业版已解锁":"✅ Pro unlocked"):free)+(usageText?" · "+usageText:"");
+  var u=b.querySelector(".owen-up");u.textContent=(lang==="zh"?"升级专业版 ":"Upgrade to Pro ")+price;u.style.display=isPro()?"none":"";
+}
+function showGate(msg){
+  var b=document.getElementById("owenGate");
+  if(b){b.classList.add("hit");b.scrollIntoView({behavior:"smooth",block:"center"});
+    if(msg)b.querySelector(".owen-free").textContent=msg;}
+}
+function init(){
+  var st=document.createElement("style");
+  st.textContent=".owen-lang{position:fixed;top:10px;right:12px;z-index:9999;display:flex;background:rgba(15,23,42,.92);border:1px solid #475569;border-radius:999px;padding:3px;gap:2px}"
+  +".owen-lang button{border:0;background:transparent;color:#cbd5e1;padding:5px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px}"
+  +".owen-lang button.on{background:#f59e0b;color:#111827}"
+  +"#owenGate{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1080px;margin:14px auto;padding:12px 16px;border:1px solid #f59e0b;border-radius:12px;background:rgba(245,158,11,.12);font-size:14px}"
+  +"#owenGate.hit{outline:3px solid #f59e0b}"
+  +"#owenGate .owen-up{background:#f59e0b;color:#111827;border:0;font-weight:800;padding:9px 16px;border-radius:9px;cursor:pointer}"
+  +".owen-lock{filter:blur(5px);pointer-events:none;user-select:none}"
+  +".owen-locknote{border:1px dashed #f59e0b;border-radius:10px;padding:12px;margin:10px 0;text-align:center}";
+  document.head.appendChild(st);
+  var bar=document.createElement("div");bar.className="owen-lang owen-ui";
+  bar.innerHTML='<button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">EN</button>';
+  bar.addEventListener("click",function(e){if(e.target.dataset.lang)setLang(e.target.dataset.lang);});
+  document.body.appendChild(bar);
+  if(CFG.gate){
+    var g=document.createElement("div");g.id="owenGate";g.className="owen-ui";
+    g.innerHTML='<span class="owen-free"></span><button type="button" class="owen-up"></button>';
+    g.querySelector(".owen-up").onclick=upgrade;
+    var anchor=document.querySelector("main")||document.querySelector("header");
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(g,anchor.nextSibling);else document.body.insertBefore(g,document.body.firstChild);
+    /* wire existing pricing buttons */
+    document.querySelectorAll("button,a").forEach(function(el){
+      if(el.closest(".owen-ui"))return;
+      var t=el.textContent||"";
+      if(/解锁专业版|订阅专业版|升级 Pro|Upgrade to Pro|联系开通|邮件预订/.test(t)){el.onclick=function(e){e.preventDefault();upgrade();};}
+    });
+  }
+  new MutationObserver(function(muts){
+    if(applying)return;
+    applying=true;
+    muts.forEach(function(m){
+      if(m.type==="characterData"){
+        var n=m.target;
+        if(!excluded(n.parentElement)&&n.nodeValue!==n.__applied){
+          n.__orig=n.nodeValue;translateNode(n);}
+        return;
+      }
+      m.addedNodes.forEach(function(n){
+        if(n.nodeType===1)walk(n);
+        else if(n.nodeType===3)walk(n);
+      });
+    });
+    applying=false;
+  }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  applyLang();
+  if(CFG.onLang&&window[CFG.onLang])window[CFG.onLang](lang);
+  notifyLang();
+}
+function renderLockNote(d){
+  d.innerHTML="<b>🔒 "+(lang==="zh"?d.__zh:d.__en)+"</b> ";
+  var b=document.createElement("button");b.className="owen-up";b.textContent=(lang==="zh"?"升级解锁 ":"Unlock ")+(lang==="zh"?CFG.priceZh:CFG.priceEn);
+  b.style.cssText="background:#f59e0b;color:#111827;border:0;font-weight:800;padding:7px 14px;border-radius:8px;cursor:pointer";
+  b.onclick=upgrade;d.appendChild(b);
+}
+window.OwenGate={lang:function(){return lang;},setLang:setLang,tr:tr,isPro:isPro,used:used,setUsed:setUsed,upgrade:upgrade,
+  onLangChange:function(cb){langCallbacks.push(cb);},
+  showGate:showGate,setUsage:function(t){if(typeof t==="function"){usageFn=t;usageText=t();}else{usageFn=null;usageText=t;}refresh();},refresh:refresh,
+  lockNote:function(zh,en){var d=document.createElement("div");d.className="owen-locknote owen-ui";
+    d.__zh=zh;d.__en=en;renderLockNote(d);return d;}};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<script>
+(function(){function ready(){if(!window.OwenGate||typeof loadText!=="function")return setTimeout(ready,50);
+var G=OwenGate,LIMIT=200;
+function usage(){G.setUsage(function(){var n=(typeof state!=="undefined"&&state.rows)?state.rows.length:0;
+  return G.lang()==="zh"?("当前 "+n+"/"+LIMIT+" 单（免费版）"):("Now "+n+"/"+LIMIT+" orders (free)");});}
+G.onLangChange(function(){usage();if(typeof render==="function")render();});
+var origLoad=loadText;
+loadText=function(text,label){origLoad(text,label);
+  if(!G.isPro()&&typeof state!=="undefined"&&state.rows.length>LIMIT){
+    var total=state.rows.length;state.rows=state.rows.slice(0,LIMIT);
+    var fi=document.getElementById("fileInfo");
+    if(fi)fi.textContent+=" · "+(G.lang()==="zh"?("免费版只分析前 200 单（共 "+total+" 单），升级不限量"):("Free: first 200 of "+total+" orders; upgrade for unlimited"));
+    if(typeof render==="function")render();
+    G.showGate(G.lang()==="zh"?"🔒 免费版每月 200 单，超出部分未计入。升级专业版不限订单量。":"🔒 Free: 200 orders/month. Extra orders excluded; upgrade for unlimited.");
+  }usage();};
+var origRender=(typeof render==="function")?render:null;
+if(origRender){render=function(){origRender();
+  if(!G.isPro()){var rows=document.querySelectorAll("#skuTable tbody tr");
+    rows.forEach(function(r,i){if(i>=10)r.style.display="none";});
+    var t=document.getElementById("skuTable");
+    if(t&&rows.length>10&&!document.getElementById("owenSkuLock")){
+      var n=G.lockNote("免费版 SKU 排行只显示前 10，共 "+rows.length+" 个 SKU","Free shows top 10 SKUs of "+rows.length);
+      n.id="owenSkuLock";t.parentNode.appendChild(n);}}
+  usage();};}
+document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("#exportBtn")&&!G.isPro()){
+    e.preventDefault();e.stopPropagation();
+    G.showGate(G.lang()==="zh"?"🔒 SKU 利润表导出是专业版功能。":"🔒 SKU profit export is Pro.");}},true);
+usage();}ready();})();
+</script>
+<!-- /OWEN-I18N-GATE -->
+
+
+
+
+<!-- OWEN-LICENSE-V1 -->
+<script>
+(function(){
+var PRODUCTS={
+ "prod_6YnjyjZFBGTQJDSEBRn0Ii":["formula"],"prod_5lFIOSyErHzhwLc4TBkCIv":["invoice"],
+ "prod_Spzo5bhuzYvw0fKuDQ1Dr":["ats"],"prod_3C0L2W3BKIayXZ7QX8mqjU":["hook"],
+ "prod_3zA6Pv5dEo5G3vNfSHzK7v":["profit"],"prod_5gvqOGOgF0jy4v5wk1KXsM":["contract"],
+ "prod_KZf9YH6G4lotLCpmvp7Vc":["pdf-toolkit"],"prod_25K9WfoHVstWW9vrPavxXP":["image-toolkit"],
+ "prod_4M0HlOmhflD9rRRwiAd0s7":["qr-generator"],"prod_3OOlv805xgMXN4RWl4Fbh4":["ocr"],
+ "prod_6SWrxrb2qKm5XByI1PG1QC":["transcriber"],
+ "prod_2BWGYRp79rvx9DD84KYHig":["ai-summarizer","ai-sentiment","ai-bg-remover","ai"],
+ "prod_4AhTkPxXRTwTRw2Eulu12f":["json"],"prod_32bc1SB7XhhOjNhIU3XRvK":["regex"],
+ "prod_4ipdhbUOdQrDtWUPKYy9uA":["markdown"],"prod_5LZHGLr6YM3B5uex9PMVH3":["color"]};
+var ALL="prod_4epyNJIgx1ZEc1IHJKR8mX";
+var ALLS=[ALL,"prod_4F0a1jQTNGzNWfizwsEBbI","prod_73GTDryhU6ryzxfOlLhmpV","prod_3FWbH055wnyqDKElbLJrw3"];
+var ALLFLAGS=["formula","invoice","ats","hook","profit","contract","pdf-toolkit","image-toolkit","qr-generator","ocr","transcriber","ai-summarizer","ai-sentiment","ai-bg-remover","ai","json","regex","markdown","color"];
+function decide(r){ // pure: license response -> {ok,flags,reason}
+ if(!r||typeof r!=="object")return{ok:false,reason:"bad"};
+ if(r.status==="expired")return{ok:false,reason:"expired"};
+ if(r.status==="disabled")return{ok:false,reason:"disabled"};
+ if(r.status!=="active"&&r.status!=="inactive")return{ok:false,reason:"status"};
+ if(r.expires_at&&Date.parse(r.expires_at)<Date.now())return{ok:false,reason:"expired"};
+ if(ALLS.indexOf(r.product_id)>=0)return{ok:true,flags:ALLFLAGS.slice(),all:true};
+ var f=PRODUCTS[r.product_id]; if(!f)return{ok:false,reason:"product"};
+ return{ok:true,flags:f.slice()};}
+window.__owenLicense={decide:decide,PRODUCTS:PRODUCTS,ALL:ALL,ALLS:ALLS};
+function lang(){return localStorage.getItem("owen-lang")==="zh"?"zh":"en";}
+var T={en:{btn:"Activate Pro",title:"Activate Pro license",ph:"Paste license key from your Creem receipt email",go:"Activate",checking:"Checking…",ok:"Pro activated on this device 🎉 Reloading…",okAll:"All-Access activated — every tool unlocked 🎉 Reloading…",active:"Pro active ✓",bad:"Key not recognized. Check for typos, or activation may not be enabled yet — email shaoouso@hotmail.com with your receipt and we'll sort it out.",expired:"This license has expired.",disabled:"This license is disabled. Email shaoouso@hotmail.com.",product:"This key is for a different product.",net:"Network error — please retry.",empty:"Please paste your license key.",note:"No account needed: your key is stored in this browser. On a new device, just paste the same key again (up to 3 devices)."},
+zh:{btn:"激活 Pro",title:"激活 Pro 授权",ph:"粘贴 Creem 收据邮件里的 license key",go:"激活",checking:"验证中…",ok:"Pro 已在本设备激活 🎉 刷新中…",okAll:"All-Access 已激活，全部工具解锁 🎉 刷新中…",active:"Pro 已激活 ✓",bad:"无法识别该 key。请检查拼写，或激活功能尚未开启——把收据发到 shaoouso@hotmail.com 我们帮你处理。",expired:"该授权已过期。",disabled:"该授权已被禁用，请联系 shaoouso@hotmail.com。",product:"该 key 属于其他产品。",net:"网络错误，请重试。",empty:"请先粘贴 license key。",note:"无需账号：key 保存在本浏览器。换设备时粘贴同一个 key 即可（最多3台）。"}};
+function saved(){try{return JSON.parse(localStorage.getItem("owen-license")||"null")}catch(e){return null}}
+function apply(key,r,d){localStorage.setItem("owen-license",JSON.stringify({key:key,product_id:r.product_id,status:r.status,expires_at:r.expires_at||null,ts:Date.now()}));
+ d.flags.forEach(function(f){localStorage.setItem("owen-pro-"+f,"1")});
+ if(d.all)localStorage.setItem("owen-pro-all","1");}
+async function call(path,body){var res=await fetch("https://api.creem.io/v1/client/licenses/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ var data=null;try{data=await res.json()}catch(e){}
+ return{status:res.status,data:data};}
+async function activate(key){
+ var v=await call("validate",{key:key});
+ if(v.status===404)return{err:"bad"};
+ if(v.status!==200||!v.data)return{err:"net"};
+ var r=v.data;
+ if(r.status==="inactive"){var a=await call("activate",{key:key,instance_name:"owentemplates.com"});
+   if(a.status===200&&a.data)r=a.data; else if(a.status===404)return{err:"bad"};}
+ var d=decide(r); if(!d.ok)return{err:d.reason};
+ apply(key,r,d); return{ok:true,all:!!d.all};}
+function build(){
+ var s=saved(),t=T[lang()];
+ var wrap=document.createElement("div");wrap.className="owen-ui";
+ wrap.innerHTML='<button id="owen-lic-btn" style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#f5b301;color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)">'+(s?t.active:t.btn)+'</button>'
+ +'<div id="owen-lic-panel" style="display:none;position:fixed;right:16px;bottom:64px;z-index:9999;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #333;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif">'
+ +'<div id="owen-lic-title" style="font-weight:700;margin-bottom:8px">'+t.title+'</div>'
+ +'<input id="owen-lic-key" placeholder="'+t.ph+'" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #444;background:#0d0f12;color:#eee;margin-bottom:8px">'
+ +'<button id="owen-lic-go" style="width:100%;padding:10px;border:0;border-radius:8px;background:#f5b301;color:#111;font-weight:700;cursor:pointer">'+t.go+'</button>'
+ +'<div id="owen-lic-msg" style="font-size:13px;margin-top:8px;line-height:1.5"></div>'
+ +'<div id="owen-lic-note" style="font-size:12px;color:#999;margin-top:8px;line-height:1.5">'+t.note+'</div>'
+ +'<div style="font-size:13px;margin-top:10px;line-height:1.7"><a href="https://www.creem.io/payment/prod_4F0a1jQTNGzNWfizwsEBbI" style="color:#f5b301" id="owen-lic-all1">All-Access $9/mo</a> · <a href="https://www.creem.io/payment/prod_73GTDryhU6ryzxfOlLhmpV" style="color:#f5b301" id="owen-lic-all2">$59/yr (save 45%)</a> · <a href="https://www.creem.io/payment/prod_3FWbH055wnyqDKElbLJrw3" style="color:#f5b301" id="owen-lic-all3">Lifetime $149</a></div></div>';
+ document.body.appendChild(wrap);
+ function relabel(){var tt=T[lang()];
+   wrap.querySelector("#owen-lic-btn").textContent=s?tt.active:tt.btn;
+   wrap.querySelector("#owen-lic-title").textContent=tt.title;
+   wrap.querySelector("#owen-lic-key").placeholder=tt.ph;
+   wrap.querySelector("#owen-lic-go").textContent=tt.go;
+   wrap.querySelector("#owen-lic-note").textContent=tt.note;
+   var zh=lang()==="zh";
+   wrap.querySelector("#owen-lic-all1").textContent=zh?"All-Access $9/月":"All-Access $9/mo";
+   wrap.querySelector("#owen-lic-all2").textContent=zh?"$59/年（省 45%）":"$59/yr (save 45%)";
+   wrap.querySelector("#owen-lic-all3").textContent=zh?"终身 $149":"Lifetime $149";}
+ relabel();
+ if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(relabel);
+ var panel=wrap.querySelector("#owen-lic-panel"),msg=wrap.querySelector("#owen-lic-msg"),input=wrap.querySelector("#owen-lic-key");
+ if(s)input.value=s.key||"";
+ wrap.querySelector("#owen-lic-btn").onclick=function(){panel.style.display=panel.style.display==="none"?"block":"none";};
+ wrap.querySelector("#owen-lic-go").onclick=async function(){
+   var key=input.value.trim(),tt=T[lang()];
+   if(!key){msg.textContent=tt.empty;return;}
+   msg.textContent=tt.checking;
+   try{var r=await activate(key);
+     if(r.ok){msg.textContent=r.all?tt.okAll:tt.ok;setTimeout(function(){location.reload()},900);}
+     else msg.textContent=tt[r.err]||tt.bad;
+   }catch(e){msg.textContent=tt.net;}};
+ // silent revalidate saved key (revoke/expire), keep flags on network failure
+ if(s&&s.key){call("validate",{key:s.key}).then(function(v){
+   if(v.status===200&&v.data){var d=decide(v.data);
+     if(d.ok)apply(s.key,v.data,d);
+     else{ALLFLAGS.forEach(function(f){localStorage.removeItem("owen-pro-"+f)});localStorage.removeItem("owen-pro-all");localStorage.removeItem("owen-license");}}
+ }).catch(function(){});}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
+})();
+</script>
+<!-- /OWEN-LICENSE-V1 -->
+</body>
+</html>
