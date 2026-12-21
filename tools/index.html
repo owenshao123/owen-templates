@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Image Prompt Builder — Free, Private, Runs in Your Browser | Owen Templates</title>
+<meta name="description" content="Build professional prompts for Midjourney, Stable Diffusion and DALL·E: subject, style, lighting, camera, composition, negative prompt. Local and free.">
+<link rel="canonical" href="https://owentemplates.com/tools/image-prompt-builder.html">
+<style>
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:#0f1220;color:#eef;line-height:1.6}
+.wrap{max-width:960px;margin:auto;padding:20px}
+header{text-align:center;padding:34px 0 4px}h1{font-size:clamp(26px,5vw,36px);margin:0 0 8px}
+.sub{color:#aab;max-width:700px;margin:0 auto}
+.badge{display:inline-block;background:#1e2a1e;color:#7ee2a0;border:1px solid #2c5c3a;padding:4px 12px;border-radius:999px;font-size:13px;margin:10px 3px 0}
+.card{background:#171b30;border:1px solid #262c4d;border-radius:16px;padding:20px;margin:16px 0}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px;color:#cdd3ff}
+textarea,input[type=text],input[type=number],select{width:100%;background:#0f1220;color:#eef;border:1px solid #333a63;border-radius:12px;padding:12px 14px;font-size:15px}
+textarea{resize:vertical;min-height:120px}
+button{background:#6c5cff;color:#fff;border:0;padding:12px 22px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+button:hover{background:#7d6fff}button.ghost{background:transparent;border:1px solid #6c5cff;color:#bdb4ff;padding:9px 16px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.out{white-space:pre-wrap;word-break:break-word;background:#0f1220;border:1px solid #262c4d;border-radius:12px;padding:16px;line-height:1.7;min-height:60px}
+.warn{background:#2a2113;border-left:4px solid #ffb020;padding:10px 14px;border-radius:8px;font-size:14px;margin:12px 0}
+.err{background:rgba(248,81,73,.15);border:1px solid #f85149;color:#ffa198;padding:10px 14px;border-radius:8px;margin:12px 0;display:none}
+.ok{color:#7ee787}.muted{color:#99a;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #262c4d;text-align:left}
+.bar{height:10px;background:#262c4d;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#f5b301}
+.score{font-size:44px;font-weight:800}
+.chip{display:inline-block;border:1px solid #333a63;border-radius:999px;padding:5px 12px;margin:3px;cursor:pointer;font-size:13px;background:#0f1220;color:#cdd3ff}
+.chip.on{background:#6c5cff;color:#fff;border-color:#6c5cff}
+#quota{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#171b30;border:1px solid #f5b301;border-radius:12px;padding:12px 16px;margin:16px 0;font-size:14px}
+#quota a{color:#f5b301;font-weight:700}
+.langbar{position:fixed;top:10px;right:12px;z-index:9998;display:flex;background:rgba(15,23,42,.92);border:1px solid #475569;border-radius:999px;padding:3px;gap:2px}
+.langbar button{border:0;background:transparent;color:#cbd5e1;padding:5px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px;min-height:0}
+.langbar button.on{background:#f59e0b;color:#111827}
+footer{text-align:center;color:#889;padding:24px 0 90px;font-size:13px}footer a{color:#bdb4ff}
+@media(max-width:640px){input,select,textarea{font-size:16px}button{min-height:44px}.card{padding:16px}}
+</style></head>
+<body>
+<div class="langbar"><button type="button" data-lang="zh" onclick="setLang('zh')">中文</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button></div>
+<div class="wrap">
+<header><h1 data-en="AI Image Prompt Builder" data-zh="AI 绘图提示词生成器">AI Image Prompt Builder</h1>
+<p class="sub" data-en="Pick subject, style, lighting and camera — get ready-to-paste prompts for Midjourney, Stable Diffusion and DALL·E." data-zh="选主体、风格、光线、镜头——生成可直接粘贴到 Midjourney、Stable Diffusion、DALL·E 的提示词。">Pick subject, style, lighting and camera — get ready-to-paste prompts for Midjourney, Stable Diffusion and DALL·E.</p><span class="badge" data-en="Free · No sign-up" data-zh="免费 · 无需注册">Free · No sign-up</span><span class="badge" data-en="100% local · Nothing uploaded" data-zh="100% 本地 · 不上传">100% local · Nothing uploaded</span></header>
+<div class="card">
+<label data-en="Subject (what is in the image?)" data-zh="主体（画面里有什么？）">Subject</label>
+<textarea id="subject" rows="2" data-en-ph="a small robot barista in a cozy coffee shop" data-zh-ph="温馨咖啡馆里的小机器人咖啡师"></textarea>
+<div class="grid">
+<div><label data-en="Style" data-zh="风格">Style</label><select id="style"></select></div>
+<div><label data-en="Lighting" data-zh="光线">Lighting</label><select id="light"></select></div>
+<div><label data-en="Camera / shot" data-zh="镜头">Camera / shot</label><select id="camera"></select></div>
+<div><label data-en="Mood" data-zh="氛围">Mood</label><select id="mood"></select></div>
+<div><label data-en="Aspect ratio" data-zh="画面比例">Aspect ratio</label><select id="ar">
+<option>1:1</option><option>16:9</option><option>9:16</option><option>4:5</option><option>3:2</option><option>21:9</option></select></div>
+<div><label data-en="Detail level" data-zh="细节程度">Detail level</label><select id="detail">
+<option value="standard" data-en="Standard" data-zh="标准">Standard</option>
+<option value="high" data-en="High detail" data-zh="高细节">High detail</option>
+<option value="ultra" data-en="Ultra / 8K" data-zh="超精细 / 8K">Ultra / 8K</option></select></div>
+</div>
+<label data-en="Negative prompt (what to avoid)" data-zh="负面提示词（避免出现）">Negative prompt</label>
+<input type="text" id="neg" value="blurry, deformed hands, extra fingers, watermark, low quality">
+<div class="row"><button id="go" data-en="Build prompts" data-zh="生成提示词">Build prompts</button></div>
+<label>Midjourney</label><textarea id="mj" rows="3" readonly></textarea>
+<div class="row"><button class="ghost" onclick="copyText('mj',this)" data-en="Copy" data-zh="复制">Copy</button></div>
+<label>Stable Diffusion / Flux</label><textarea id="sd" rows="3" readonly></textarea>
+<div class="row"><button class="ghost" onclick="copyText('sd',this)" data-en="Copy" data-zh="复制">Copy</button></div>
+<label>DALL·E / ChatGPT</label><textarea id="dalle" rows="4" readonly></textarea>
+<div class="row"><button class="ghost" onclick="copyText('dalle',this)" data-en="Copy" data-zh="复制">Copy</button>
+<button class="ghost" id="dl" data-en="Download all (Pro)" data-zh="下载全部（Pro）">Download all (Pro)</button></div>
+<p class="muted" data-en="Free: 5 builds/day. Pro: unlimited + download. Prompts are assembled locally from professional modifiers — no AI API, nothing uploaded." data-zh="免费版：每天 5 次。Pro：无限次 + 下载。提示词由本地专业修饰词拼装——不调用 AI 接口，不上传。">Free: 5/day.</p>
+</div>
+<div id="quota"></div>
+<div class="err" id="gate-err" role="alert"></div>
+<footer><span data-en="Runs 100% in your browser — nothing is uploaded. Support:" data-zh="100% 浏览器本地运行 — 不上传任何内容。支持：">Runs 100% in your browser — nothing is uploaded. Support:</span>
+<a href="mailto:shaoouso@hotmail.com">shaoouso@hotmail.com</a> · <a href="/">Owen Templates</a></footer>
+</div>
+<script id="logic">
+
+var OPTS={
+style:[["photorealistic","Photorealistic","写实摄影"],["cinematic film still","Cinematic","电影感"],["anime, studio ghibli inspired","Anime","动漫"],["3d render, octane render","3D render","3D 渲染"],["watercolor painting","Watercolor","水彩"],["oil painting, classical","Oil painting","油画"],["minimalist flat illustration","Flat illustration","扁平插画"],["cyberpunk, neon","Cyberpunk","赛博朋克"],["pixel art","Pixel art","像素风"],["product photography, studio backdrop","Product photo","产品摄影"]],
+light:[["golden hour sunlight","Golden hour","黄金时刻"],["soft diffused daylight","Soft daylight","柔和日光"],["dramatic chiaroscuro lighting","Dramatic","戏剧性光影"],["neon glow","Neon glow","霓虹光"],["studio three-point lighting","Studio lighting","影棚布光"],["moonlight, moody","Moonlight","月光"],["bright airy natural light","Bright & airy","明亮通透"]],
+camera:[["close-up portrait, 85mm lens, shallow depth of field","Close-up 85mm","特写 85mm"],["wide establishing shot, 24mm lens","Wide 24mm","广角 24mm"],["aerial drone shot","Aerial / drone","航拍"],["macro photography","Macro","微距"],["eye-level medium shot, 50mm lens","Medium 50mm","中景 50mm"],["low angle heroic shot","Low angle","低角度仰拍"],["isometric view","Isometric","等距视角"]],
+mood:[["warm and cozy","Warm & cozy","温暖治愈"],["epic and majestic","Epic","史诗壮阔"],["calm and serene","Calm","宁静"],["playful and vibrant","Playful","活泼鲜艳"],["dark and mysterious","Dark","暗黑神秘"],["nostalgic, film grain","Nostalgic","怀旧胶片"]]};
+var DETAIL={standard:"",high:", highly detailed, sharp focus",ultra:", ultra detailed, 8K, intricate details, sharp focus, professional color grading"};
+function buildPrompts(o){
+ var core=[o.subject.trim(),o.style,o.light,o.camera,o.mood].filter(Boolean).join(", ")+DETAIL[o.detail];
+ return{mj:core+" --ar "+o.ar.replace(":"," : ").replace(/\s/g,"")+" --v 6.1 --style raw",
+   sd:core+"\nNegative: "+(o.neg||""),
+   dalle:"Create an image of "+o.subject.trim()+". Style: "+o.style+". Lighting: "+o.light+". Shot: "+o.camera+". Mood: "+o.mood+". Aspect ratio "+o.ar+"."+(o.neg?" Avoid: "+o.neg+".":"")};}
+globalThis.ToolLogic={OPTS:OPTS,buildPrompts:buildPrompts};
+
+</script>
+<script>
+window.__SLUG__="image-prompt-builder";window.__FREE__=5;
+
+var SLUG=window.__SLUG__, FREE=window.__FREE__;
+function lang(){return localStorage.getItem("owen-lang")==="zh"?"zh":"en";}
+function isPro(){return localStorage.getItem("owen-pro-all")==="1"||localStorage.getItem("owen-pro-ai")==="1"||localStorage.getItem("owen-pro-"+SLUG)==="1";}
+function today(){return new Date().toISOString().slice(0,10);}
+function usedToday(){return parseInt(localStorage.getItem("owen-use-"+SLUG+"-"+today())||"0",10)||0;}
+function bumpUse(){localStorage.setItem("owen-use-"+SLUG+"-"+today(),String(usedToday()+1));renderQuota();}
+var QT={en:{pro:"Pro active — unlimited ✓",left:function(n){return "Free plan: "+n+" of "+FREE+" uses left today"},up:"Upgrade: AI Tools Pro $19 one-time",all:"All-Access $59/yr",over:"Daily free limit reached. Upgrade to Pro for unlimited use, or come back tomorrow."},
+zh:{pro:"Pro 已激活 — 无限使用 ✓",left:function(n){return "免费版：今日还剩 "+n+" / "+FREE+" 次"},up:"升级：AI 工具 Pro $19 一次付费",all:"All-Access $59/年",over:"今日免费次数已用完。升级 Pro 无限使用，或明天再来。"}};
+function renderQuota(){var q=document.getElementById("quota");if(!q)return;var t=QT[lang()];
+ if(isPro()){q.innerHTML="<span class='ok'>"+t.pro+"</span>";}
+ else{q.innerHTML="<span>"+t.left(Math.max(0,FREE-usedToday()))+"</span><span><a href='https://www.creem.io/payment/prod_2BWGYRp79rvx9DD84KYHig'>"+t.up+"</a> · <a href='https://www.creem.io/payment/prod_73GTDryhU6ryzxfOlLhmpV'>"+t.all+"</a></span>";}}
+function gate(){if(isPro())return true;if(usedToday()>=FREE){var e=document.getElementById("gate-err");e.textContent=QT[lang()].over;e.style.display="block";e.scrollIntoView({behavior:"smooth",block:"center"});return false;}bumpUse();return true;}
+function applyLang(){var l=lang();document.documentElement.lang=l==="zh"?"zh-CN":"en";
+ document.querySelectorAll("[data-en]").forEach(function(el){el.textContent=l==="zh"?el.dataset.zh:el.dataset.en;});
+ document.querySelectorAll("[data-en-ph]").forEach(function(el){el.placeholder=l==="zh"?el.dataset.zhPh:el.dataset.enPh;});
+ document.querySelectorAll(".langbar button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l);});
+ renderQuota();if(window.onLang)window.onLang(l);}
+function setLang(l){localStorage.setItem("owen-lang",l);applyLang();}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function copyText(id,btn){var el=document.getElementById(id);var txt=el.value!==undefined&&el.tagName==="TEXTAREA"?el.value:el.textContent;
+ navigator.clipboard.writeText(txt).then(function(){var o=btn.textContent;btn.textContent=lang()==="zh"?"已复制 ✓":"Copied ✓";setTimeout(function(){btn.textContent=o;},1500);});}
+function download(name,text){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
+document.addEventListener("DOMContentLoaded",function(){applyLang();});
+
+
+function fill(id,key){var sel=document.getElementById(id);var cur=sel.value;
+ sel.innerHTML=ToolLogic.OPTS[key].map(function(o){return "<option value='"+esc(o[0])+"'>"+esc(lang()==="zh"?o[2]:o[1])+"</option>";}).join("");
+ if(cur)sel.value=cur;}
+window.onLang=function(){fill("style","style");fill("light","light");fill("camera","camera");fill("mood","mood");};
+document.getElementById("go").onclick=function(){var subj=document.getElementById("subject").value.trim();if(!subj)return;if(!gate())return;
+ var r=ToolLogic.buildPrompts({subject:subj,style:document.getElementById("style").value,light:document.getElementById("light").value,
+  camera:document.getElementById("camera").value,mood:document.getElementById("mood").value,ar:document.getElementById("ar").value,
+  detail:document.getElementById("detail").value,neg:document.getElementById("neg").value});
+ document.getElementById("mj").value=r.mj;document.getElementById("sd").value=r.sd;document.getElementById("dalle").value=r.dalle;};
+document.getElementById("dl").onclick=function(){if(!isPro()){var e=document.getElementById("gate-err");e.textContent=lang()==="zh"?"下载为 Pro 功能。":"Download is a Pro feature.";e.style.display="block";return;}
+ download("image-prompts.txt","Midjourney:\n"+document.getElementById("mj").value+"\n\nStable Diffusion:\n"+document.getElementById("sd").value+"\n\nDALL·E:\n"+document.getElementById("dalle").value);};
+
+</script>
+
+<!-- OWEN-LICENSE-V1 -->
+<script>
+(function(){
+var PRODUCTS={
+ "prod_6YnjyjZFBGTQJDSEBRn0Ii":["formula"],"prod_5lFIOSyErHzhwLc4TBkCIv":["invoice"],
+ "prod_Spzo5bhuzYvw0fKuDQ1Dr":["ats"],"prod_3C0L2W3BKIayXZ7QX8mqjU":["hook"],
+ "prod_3zA6Pv5dEo5G3vNfSHzK7v":["profit"],"prod_5gvqOGOgF0jy4v5wk1KXsM":["contract"],
+ "prod_KZf9YH6G4lotLCpmvp7Vc":["pdf-toolkit"],"prod_25K9WfoHVstWW9vrPavxXP":["image-toolkit"],
+ "prod_4M0HlOmhflD9rRRwiAd0s7":["qr-generator"],"prod_3OOlv805xgMXN4RWl4Fbh4":["ocr"],
+ "prod_6SWrxrb2qKm5XByI1PG1QC":["transcriber"],
+ "prod_2BWGYRp79rvx9DD84KYHig":["ai-summarizer","ai-sentiment","ai-bg-remover","ai"],
+ "prod_4AhTkPxXRTwTRw2Eulu12f":["json"],"prod_32bc1SB7XhhOjNhIU3XRvK":["regex"],
+ "prod_4ipdhbUOdQrDtWUPKYy9uA":["markdown"],"prod_5LZHGLr6YM3B5uex9PMVH3":["color"]};
+var ALL="prod_4epyNJIgx1ZEc1IHJKR8mX";
+var ALLS=[ALL,"prod_4F0a1jQTNGzNWfizwsEBbI","prod_73GTDryhU6ryzxfOlLhmpV","prod_3FWbH055wnyqDKElbLJrw3"];
+var ALLFLAGS=["formula","invoice","ats","hook","profit","contract","pdf-toolkit","image-toolkit","qr-generator","ocr","transcriber","ai-summarizer","ai-sentiment","ai-bg-remover","ai","json","regex","markdown","color"];
+function decide(r){ // pure: license response -> {ok,flags,reason}
+ if(!r||typeof r!=="object")return{ok:false,reason:"bad"};
+ if(r.status==="expired")return{ok:false,reason:"expired"};
+ if(r.status==="disabled")return{ok:false,reason:"disabled"};
+ if(r.status!=="active"&&r.status!=="inactive")return{ok:false,reason:"status"};
+ if(r.expires_at&&Date.parse(r.expires_at)<Date.now())return{ok:false,reason:"expired"};
+ if(ALLS.indexOf(r.product_id)>=0)return{ok:true,flags:ALLFLAGS.slice(),all:true};
+ var f=PRODUCTS[r.product_id]; if(!f)return{ok:false,reason:"product"};
+ return{ok:true,flags:f.slice()};}
+window.__owenLicense={decide:decide,PRODUCTS:PRODUCTS,ALL:ALL,ALLS:ALLS};
+function lang(){return localStorage.getItem("owen-lang")==="zh"?"zh":"en";}
+var T={en:{btn:"Activate Pro",title:"Activate Pro license",ph:"Paste license key from your Creem receipt email",go:"Activate",checking:"Checking…",ok:"Pro activated on this device 🎉 Reloading…",okAll:"All-Access activated — every tool unlocked 🎉 Reloading…",active:"Pro active ✓",bad:"Key not recognized. Check for typos, or activation may not be enabled yet — email shaoouso@hotmail.com with your receipt and we'll sort it out.",expired:"This license has expired.",disabled:"This license is disabled. Email shaoouso@hotmail.com.",product:"This key is for a different product.",net:"Network error — please retry.",empty:"Please paste your license key.",note:"No account needed: your key is stored in this browser. On a new device, just paste the same key again (up to 3 devices)."},
+zh:{btn:"激活 Pro",title:"激活 Pro 授权",ph:"粘贴 Creem 收据邮件里的 license key",go:"激活",checking:"验证中…",ok:"Pro 已在本设备激活 🎉 刷新中…",okAll:"All-Access 已激活，全部工具解锁 🎉 刷新中…",active:"Pro 已激活 ✓",bad:"无法识别该 key。请检查拼写，或激活功能尚未开启——把收据发到 shaoouso@hotmail.com 我们帮你处理。",expired:"该授权已过期。",disabled:"该授权已被禁用，请联系 shaoouso@hotmail.com。",product:"该 key 属于其他产品。",net:"网络错误，请重试。",empty:"请先粘贴 license key。",note:"无需账号：key 保存在本浏览器。换设备时粘贴同一个 key 即可（最多3台）。"}};
+function saved(){try{return JSON.parse(localStorage.getItem("owen-license")||"null")}catch(e){return null}}
+function apply(key,r,d){localStorage.setItem("owen-license",JSON.stringify({key:key,product_id:r.product_id,status:r.status,expires_at:r.expires_at||null,ts:Date.now()}));
+ d.flags.forEach(function(f){localStorage.setItem("owen-pro-"+f,"1")});
+ if(d.all)localStorage.setItem("owen-pro-all","1");}
+async function call(path,body){var res=await fetch("https://api.creem.io/v1/client/licenses/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ var data=null;try{data=await res.json()}catch(e){}
+ return{status:res.status,data:data};}
+async function activate(key){
+ var v=await call("validate",{key:key});
+ if(v.status===404)return{err:"bad"};
+ if(v.status!==200||!v.data)return{err:"net"};
+ var r=v.data;
+ if(r.status==="inactive"){var a=await call("activate",{key:key,instance_name:"owentemplates.com"});
+   if(a.status===200&&a.data)r=a.data; else if(a.status===404)return{err:"bad"};}
+ var d=decide(r); if(!d.ok)return{err:d.reason};
+ apply(key,r,d); return{ok:true,all:!!d.all};}
+function build(){
+ var s=saved(),t=T[lang()];
+ var wrap=document.createElement("div");wrap.className="owen-ui";
+ wrap.innerHTML='<button id="owen-lic-btn" style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#f5b301;color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)">'+(s?t.active:t.btn)+'</button>'
+ +'<div id="owen-lic-panel" style="display:none;position:fixed;right:16px;bottom:64px;z-index:9999;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #333;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif">'
+ +'<div id="owen-lic-title" style="font-weight:700;margin-bottom:8px">'+t.title+'</div>'
+ +'<input id="owen-lic-key" placeholder="'+t.ph+'" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #444;background:#0d0f12;color:#eee;margin-bottom:8px">'
+ +'<button id="owen-lic-go" style="width:100%;padding:10px;border:0;border-radius:8px;background:#f5b301;color:#111;font-weight:700;cursor:pointer">'+t.go+'</button>'
+ +'<div id="owen-lic-msg" role="alert" aria-live="polite" style="display:none;font-size:13px;margin-top:8px;line-height:1.5;padding:8px 10px;border-radius:8px"></div>'
+ +'<div id="owen-lic-note" style="font-size:12px;color:#999;margin-top:8px;line-height:1.5">'+t.note+'</div>'
+ +'<div style="font-size:13px;margin-top:10px;line-height:1.7"><a href="https://www.creem.io/payment/prod_4F0a1jQTNGzNWfizwsEBbI" style="color:#f5b301" id="owen-lic-all1">All-Access $9/mo</a> · <a href="https://www.creem.io/payment/prod_73GTDryhU6ryzxfOlLhmpV" style="color:#f5b301" id="owen-lic-all2">$59/yr (save 45%)</a> · <a href="https://www.creem.io/payment/prod_3FWbH055wnyqDKElbLJrw3" style="color:#f5b301" id="owen-lic-all3">Lifetime $149</a></div></div>';
+ document.body.appendChild(wrap);
+ function relabel(){var tt=T[lang()];
+   wrap.querySelector("#owen-lic-btn").textContent=s?tt.active:tt.btn;
+   wrap.querySelector("#owen-lic-title").textContent=tt.title;
+   wrap.querySelector("#owen-lic-key").placeholder=tt.ph;
+   wrap.querySelector("#owen-lic-go").textContent=tt.go;
+   wrap.querySelector("#owen-lic-note").textContent=tt.note;
+   var zh=lang()==="zh";
+   wrap.querySelector("#owen-lic-all1").textContent=zh?"All-Access $9/月":"All-Access $9/mo";
+   wrap.querySelector("#owen-lic-all2").textContent=zh?"$59/年（省 45%）":"$59/yr (save 45%)";
+   wrap.querySelector("#owen-lic-all3").textContent=zh?"终身 $149":"Lifetime $149";}
+ relabel();
+ if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(relabel);
+ var panel=wrap.querySelector("#owen-lic-panel"),msg=wrap.querySelector("#owen-lic-msg"),input=wrap.querySelector("#owen-lic-key");
+ var lastMsg=null;
+ function showMsg(key,kind){lastMsg={key:key,kind:kind};var tt=T[lang()];
+   msg.textContent=tt[key]||tt.bad;msg.style.display="block";
+   if(kind==="ok"){msg.style.background="rgba(46,160,67,.18)";msg.style.color="#7ee787";msg.style.border="1px solid #2ea043";}
+   else if(kind==="info"){msg.style.background="rgba(245,179,1,.15)";msg.style.color="#ffd75e";msg.style.border="1px solid #f5b301";}
+   else{msg.style.background="rgba(248,81,73,.18)";msg.style.color="#ffa198";msg.style.border="1px solid #f85149";}}
+ if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(function(){if(lastMsg)showMsg(lastMsg.key,lastMsg.kind);});
+ if(s)input.value=s.key||"";
+ wrap.querySelector("#owen-lic-btn").onclick=function(){panel.style.display=panel.style.display==="none"?"block":"none";};
+ wrap.querySelector("#owen-lic-go").onclick=async function(){
+   var key=input.value.trim();
+   if(!key){showMsg("empty","err");input.focus();return;}
+   showMsg("checking","info");
+   try{var r=await activate(key);
+     if(r.ok){showMsg(r.all?"okAll":"ok","ok");setTimeout(function(){location.reload()},900);}
+     else showMsg(T[lang()][r.err]?r.err:"bad","err");
+   }catch(e){showMsg("net","err");}};
+ // silent revalidate saved key (revoke/expire), keep flags on network failure
+ if(s&&s.key){call("validate",{key:s.key}).then(function(v){
+   if(v.status===200&&v.data){var d=decide(v.data);
+     if(d.ok)apply(s.key,v.data,d);
+     else{ALLFLAGS.forEach(function(f){localStorage.removeItem("owen-pro-"+f)});localStorage.removeItem("owen-pro-all");localStorage.removeItem("owen-license");}}
+ }).catch(function(){});}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
+})();
+</script>
+<!-- /OWEN-LICENSE-V1 -->
+
+</body></html>
