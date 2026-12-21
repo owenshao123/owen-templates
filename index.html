@@ -641,6 +641,7 @@ function ph(){hs.placeholder=localStorage.getItem("owen-lang")==="zh"?"搜索 25
 })();
 </script>
 
+
 <!-- OWEN-LICENSE-V1 -->
 <script>
 (function(){
@@ -689,7 +690,7 @@ async function activate(key){
 function build(){
  var s=saved(),t=T[lang()];
  var wrap=document.createElement("div");wrap.className="owen-ui";
- wrap.innerHTML='<div style="position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:8px;align-items:center"><button id="owen-lic-tip-btn" aria-label="How Pro activation works" title="!" style="width:36px;height:36px;border-radius:50%;background:#16181d;color:#f5b301;border:2px solid #f5b301;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)">!</button><button id="owen-lic-btn" style="background:#f5b301;color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)">'+(s?t.active:t.btn)+'</button></div>'
+ wrap.innerHTML='<div style="position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:8px;align-items:center"><button id="owen-lic-tip-btn" aria-label="How Pro activation works" title="!" style="width:22px;height:22px;padding:0;border-radius:50%;background:rgba(22,24,29,.85);color:#f5b301;border:1px solid rgba(245,179,1,.55);font-size:13px;line-height:1;cursor:pointer;opacity:.85">i</button><button id="owen-lic-btn" style="background:#f5b301;color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)">'+(s?t.active:t.btn)+'</button></div>'
  +'<div id="owen-lic-tip" role="tooltip" style="display:none;position:fixed;right:16px;bottom:64px;z-index:10000;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #f5b301;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif;font-size:13px;line-height:1.6"><div id="owen-lic-tip-title" style="font-weight:700;margin-bottom:6px;color:#f5b301">'+t.tipTitle+'</div><div id="owen-lic-tip-body">'+t.tip+'</div></div>'
  +'<div id="owen-lic-panel" style="display:none;position:fixed;right:16px;bottom:64px;z-index:9999;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #333;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif">'
  +'<div id="owen-lic-title" style="font-weight:700;margin-bottom:8px">'+t.title+'</div>'
