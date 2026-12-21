@@ -366,7 +366,7 @@
     </p>
   </section>
 
-  <footer>Bloom Sort playtest v0.2.0 · 20 levels · original artwork drawn in code<br>
+  <footer>Bloom Sort playtest v0.2.1 · 20 levels · original artwork drawn in code<br>
   Anonymous playtest — no account, no uploads, progress saved only on this device</footer>
 </div>
 
@@ -394,7 +394,7 @@
    Each vase is a string, bottom flower first, top flower last.
    Capacity is 4. Every level was verified solvable with a search solver. */
 var CAPACITY = 4;
-var GAME_VERSION = "v0.2.0"; /* frozen for gate-A recruitment; reported verbatim */
+var GAME_VERSION = "v0.2.1"; /* frozen for gate-A recruitment; reported verbatim */
 var LEVELS = [
   { name:"First Bouquet",  par:8,  vases:["RRPP","PPRR",""] },
   { name:"Sunny Mix",      par:12, vases:["PPYY","RPYY","RPRR","",""] },
@@ -483,6 +483,46 @@ try {
     }
   }
 } catch (e) { /* corrupted/unavailable storage: start fresh, still playable */ }
+/* A hand-edited, truncated or old-version save must never crash rendering:
+   coerce every field back to a sane type/range before first use. */
+function sanitizeSave(){
+  function num(v, dflt){ return (typeof v === "number" && isFinite(v)) ? v : dflt; }
+  function clampInt(v, lo, hi, dflt){
+    v = Math.floor(num(v, dflt));
+    return Math.max(lo, Math.min(hi, v));
+  }
+  if (!save || typeof save !== "object") save = {};
+  save.coins = Math.max(0, Math.floor(num(save.coins, 0)));
+  save.unlocked = clampInt(save.unlocked, 1, LEVELS.length, 1);
+  save.level = clampInt(save.level, 0, LEVELS.length - 1, 0);
+  if (!save.stars || typeof save.stars !== "object" || Array.isArray(save.stars)) save.stars = {};
+  Object.keys(save.stars).forEach(function(k){
+    var idx = Number(k);
+    if (!(idx >= 0 && idx < LEVELS.length && Math.floor(idx) === idx)) { delete save.stars[k]; return; }
+    save.stars[k] = clampInt(save.stars[k], 1, 3, 1);
+  });
+  var validIds = DECORATIONS.map(function(d){ return d.id; });
+  save.owned = Array.isArray(save.owned)
+    ? save.owned.filter(function(id, i, a){ return validIds.indexOf(id) !== -1 && a.indexOf(id) === i; })
+    : [];
+  if (typeof save.sound !== "boolean") save.sound = true;
+  if (!save.stats || typeof save.stats !== "object") save.stats = defaultStats();
+  var st = save.stats, dflt = defaultStats();
+  st.highestLevel = clampInt(st.highestLevel, 1, LEVELS.length, 1);
+  st.totalPlaySec = Math.max(0, num(st.totalPlaySec, 0));
+  st.sessions = Math.max(0, Math.floor(num(st.sessions, 0)));
+  st.lastActiveAt = Math.max(0, num(st.lastActiveAt, 0));
+  if (typeof st.source !== "string") st.source = "";
+  if (typeof st.sessionId !== "string") st.sessionId = "";
+  if (!st.survey || typeof st.survey !== "object") st.survey = dflt.survey;
+  st.survey.fun = clampInt(st.survey.fun, 0, 5, 0);
+  st.survey.again = clampInt(st.survey.again, 0, 5, 0);
+  if (typeof st.survey.comment !== "string") st.survey.comment = "";
+  if (st.survey.stranger !== "Y" && st.survey.stranger !== "N") st.survey.stranger = "";
+  st.survey.submitted = !!st.survey.submitted;
+  st.survey.skipped = !!st.survey.skipped;
+}
+sanitizeSave();
 function persist(){
   storage.set(SAVE_KEY, JSON.stringify(save));
 }
@@ -572,7 +612,10 @@ function totalStars(){
 
 /* ================= state ================= */
 var levelIndex = Math.min(save.level || 0, LEVELS.length - 1);
-var vases = [], moves = 0, selected = -1, history = [], won = false, lastMovedTo = -1;
+/* NOTE: never name this `history` — a top-level var collides with the
+   getter-only window.history and throws in strict mode in real browsers,
+   killing the whole script before first render (v0.2.0 bug). */
+var vases = [], moves = 0, selected = -1, moveHistory = [], won = false, lastMovedTo = -1;
 
 function $(id){ return document.getElementById(id); }
 function isComplete(v){
@@ -630,7 +673,7 @@ function render(){
   $("moves").textContent = moves;
   $("par").textContent = LEVELS[levelIndex].par;
   $("sorted").textContent = sortedCount() + "/" + colorCount();
-  $("undo-btn").disabled = history.length === 0;
+  $("undo-btn").disabled = moveHistory.length === 0;
   $("sound-btn").textContent = save.sound ? "🔊" : "🔇";
 
   var board = $("board"); board.innerHTML = "";
@@ -659,11 +702,12 @@ function toast(msg, warn){
 
 /* ================= gameplay ================= */
 function loadLevel(idx){
+  idx = Math.max(0, Math.min(LEVELS.length - 1, Math.floor(idx) || 0));
   levelIndex = idx; save.level = idx;
   if (idx + 1 > save.stats.highestLevel) save.stats.highestLevel = idx + 1;
   persist();
   vases = LEVELS[idx].vases.map(function(s){ return s.split(""); });
-  moves = 0; selected = -1; history = []; won = false;
+  moves = 0; selected = -1; moveHistory = []; won = false;
   $("overlay").classList.remove("show");
   toast("Tap a vase, then tap where the top flower should go.");
   render(); renderLevels();
@@ -691,7 +735,7 @@ function onVaseTap(idx, wrap){
       COLORS[flower].name + " or an empty vase.");
     return;
   }
-  history.push({ vases: vases.map(function(v){ return v.slice(); }), moves: moves });
+  moveHistory.push({ vases: vases.map(function(v){ return v.slice(); }), moves: moves });
   from.pop(); to.push(flower); moves++;
   lastMovedTo = idx; selected = -1;
   sfx("move", flower);
@@ -933,7 +977,7 @@ document.querySelectorAll("nav.tabs button").forEach(function(b){
   b.addEventListener("click", function(){ showView(b.getAttribute("data-view")); });
 });
 $("undo-btn").addEventListener("click", function(){
-  var prev = history.pop(); if (!prev) return;
+  var prev = moveHistory.pop(); if (!prev) return;
   vases = prev.vases; moves = prev.moves; selected = -1; won = false;
   sfx("undo"); toast("Undone."); render();
 });
@@ -996,10 +1040,10 @@ document.addEventListener("pointerdown", function unlockAudio(){
   document.removeEventListener("pointerdown", unlockAudio);
 });
 
-/* Play-time clock lifecycle. */
-initPlaytestMeta();
+/* Play-time clock lifecycle. Meta/clock failures must not block play. */
+try { initPlaytestMeta(); } catch (e) {}
 segmentStart = document.hidden ? null : Date.now();
-persist();
+try { persist(); } catch (e) {}
 document.addEventListener("visibilitychange", function(){
   if (document.hidden) { bankPlayTime(); segmentStart = null; }
   else if (segmentStart === null) { segmentStart = Date.now(); }
@@ -1015,8 +1059,19 @@ setInterval(function(){
   }
 }, 1000);
 
-loadLevel(levelIndex);
-renderShop();
+try {
+  loadLevel(levelIndex);
+  renderShop();
+} catch (e) {
+  /* Last-resort fallback: wipe to a fresh save and render level 1 rather
+     than leaving an empty board. */
+  try {
+    save = { coins:0, unlocked:1, stars:{}, owned:[], sound:true, level:0, stats:defaultStats() };
+    sanitizeSave();
+    loadLevel(0);
+    renderShop();
+  } catch (e2) {}
+}
 </script>
 </body>
 </html>
