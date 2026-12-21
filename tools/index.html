@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Online Markdown Editor with Live Preview — Owen Templates</title>
+<meta name="description" content="Write Markdown with instant live preview, tables, task lists and code blocks. 100% local in your browser — autosave, import and download .md, export styled HTML, print to PDF. No sign-up, no uploads.">
+<meta name="keywords" content="markdown editor, online markdown editor, markdown live preview, markdown to html, README editor, Owen Templates">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://owentemplates.com/tools/markdown-editor.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Online Markdown Editor with Live Preview">
+<meta property="og:description" content="100% local Markdown editor: live preview, tables, task lists, autosave, .md import/download, HTML export and print to PDF.">
+<meta property="og:url" content="https://owentemplates.com/tools/markdown-editor.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Online Markdown Editor with Live Preview">
+<meta name="twitter:description" content="Write Markdown locally with instant preview. No uploads, no sign-up.">
+<style>
+:root{--bg:#0b0f17;--panel:#111827;--panel2:#0f172a;--line:#243044;--text:#e5edf7;--muted:#94a3b8;--accent:#38bdf8;--accent2:#818cf8;--good:#34d399;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1e3a5f55,transparent),radial-gradient(700px 400px at 0 0,#312e8155,transparent),var(--bg);color:var(--text)}
+a{color:var(--accent)}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:60;display:flex;background:#0f172acc;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px}
+.lang-toggle button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 60px}
+header.hero{padding:18px 130px 6px 0}
+.brand{font-weight:800;letter-spacing:.04em;color:var(--muted);font-size:13px;text-transform:uppercase}
+.brand b{color:var(--accent)}
+h1.title{font-size:clamp(28px,4.5vw,44px);margin:8px 0 8px;line-height:1.12}
+.sub{color:var(--muted);max-width:760px;line-height:1.65;margin:0}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+.badge{font-size:12.5px;color:#cbd5e1;border:1px solid var(--line);background:#11182799;padding:6px 11px;border-radius:999px}
+.badge .dot{color:var(--good)}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:var(--radius) var(--radius) 0 0;padding:10px 12px}
+.toolbar .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.btn{appearance:none;border:1px solid var(--line);background:#1a2436;color:var(--text);padding:7px 12px;border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:600;transition:.15s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#fff}
+.btn.pro{border-color:#7c6a2a;background:#2a2410;color:#fcd34d}
+.btn.small{padding:6px 9px;font-size:13px;min-width:34px}
+select.btn{max-width:190px}
+.panes{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius);overflow:hidden;background:var(--panel2);min-height:560px}
+.pane{display:flex;flex-direction:column;min-width:0}
+.pane+.pane{border-left:1px solid var(--line)}
+.pane-head{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#0d1422}
+#editor{flex:1;width:100%;border:0;outline:0;resize:vertical;min-height:520px;background:transparent;color:#e2e8f0;padding:18px;font:14.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:2}
+#preview{flex:1;overflow:auto;padding:8px 26px 26px;min-height:520px;max-height:78vh;line-height:1.7;word-wrap:break-word}
+.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px;padding:10px 4px}
+.stats b{color:var(--text)}
+#saved{color:var(--good)}
+/* preview typography */
+#preview h1{font-size:2em;border-bottom:1px solid var(--line);padding-bottom:.3em}
+#preview h2{font-size:1.55em;border-bottom:1px solid var(--line);padding-bottom:.25em;margin-top:1.4em}
+#preview h3{font-size:1.25em;margin-top:1.3em}
+#preview code{background:#1e293b;padding:.15em .4em;border-radius:6px;font-size:.88em;font-family:ui-monospace,Menlo,Consolas,monospace}
+#preview pre{background:#0a0f1c;border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto}
+#preview pre code{background:none;padding:0}
+#preview blockquote{border-left:4px solid var(--accent);margin:1em 0;padding:.2em 1em;color:#cbd5e1;background:#111c2e;border-radius:0 8px 8px 0}
+#preview table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto}
+#preview th,#preview td{border:1px solid var(--line);padding:8px 13px}
+#preview th{background:#16213a}
+#preview tr:nth-child(even) td{background:#101a2c}
+#preview img{max-width:100%;border-radius:8px}
+#preview hr{border:0;border-top:2px solid var(--line);margin:1.6em 0}
+#preview li.task{list-style:none;margin-left:-1.4em}
+#preview input[type=checkbox]{accent-color:var(--accent);margin-right:.45em;transform:scale(1.15)}
+#preview .indent-1{margin-left:1.6em}#preview .indent-2{margin-left:3.2em}#preview .indent-3{margin-left:4.8em}
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card.pro-card{border-color:#7c6a2a;background:linear-gradient(180deg,#1c1a10,#111827)}
+.card h3{margin:0 0 4px;font-size:20px}.price{font-size:34px;font-weight:800;margin:8px 0}
+.price small{font-size:14px;color:var(--muted);font-weight:500}
+.card ul{color:#cbd5e1;line-height:2;padding-left:20px;margin:10px 0 18px}
+.card .no{color:var(--muted);text-decoration:line-through}
+section.info{color:var(--muted);line-height:1.75;margin-top:26px}
+section.info h2{color:var(--text)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:40px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.modal-back{position:fixed;inset:0;background:#000a;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:80;padding:18px}
+.modal-back.open{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:440px;width:100%;padding:28px;text-align:center}
+.modal h3{margin:0 0 10px;font-size:22px}.modal p{color:var(--muted);line-height:1.7}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:#14532d;color:#dcfce7;padding:11px 20px;border-radius:999px;font-weight:600;transition:.3s;z-index:90;opacity:0}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:820px){.panes{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--line)}#editor{min-height:340px}#preview{min-height:340px;max-height:none}.pricing{grid-template-columns:1fr}header.hero{padding-right:0;padding-top:44px}}
+@media print{
+  body{background:#fff;color:#000}
+  .lang-toggle,.hero,.badges,.toolbar,.stats,.pricing,.info,footer,.pane-head,.toast,.modal-back{display:none!important}
+  .wrap{padding:0;max-width:none}.panes{display:block;border:0;min-height:0}
+  .pane:first-child{display:none}.pane+.pane{border:0}
+  #preview{overflow:visible;max-height:none;padding:0;color:#000}
+  #preview h1,#preview h2{border-color:#ccc}#preview code{background:#f1f5f9}
+  #preview pre{background:#f8fafc;border-color:#ddd}#preview blockquote{background:#f8fafc;color:#333}
+  #preview th{background:#f1f5f9}#preview th,#preview td{border-color:#ccc}#preview tr:nth-child(even) td{background:#fff}
+  #preview a{color:#0369a1}
+}
+</style>
+<style id="mob-fix-v1">/* MOB-FIX-V1 */
+html,body{overflow-x:clip}
+img,canvas,video,svg{max-width:100%}
+pre,table{max-width:100%}
+@media(max-width:640px){
+ input,select,textarea{font-size:16px!important}
+ button,.btn,a.btn{min-height:40px}
+ #preview{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language" data-i18n-aria="langLabel">
+  <button id="lang-zh" type="button">中文</button><button id="lang-en" type="button">EN</button>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand">Owen <b>Templates</b> · owentemplates.com</div>
+    <h1 class="title" data-i18n="title">Markdown Editor with Live Preview</h1>
+    <p class="sub" data-i18n="sub">Write Markdown on the left, see it rendered instantly on the right. Tables, task lists, code blocks and more — everything runs 100% locally in your browser. Nothing is uploaded.</p>
+    <div class="badges">
+      <span class="badge"><span class="dot">●</span> <span data-i18n="b1">100% local &amp; private</span></span>
+      <span class="badge" data-i18n="b2">Autosaves as you type</span>
+      <span class="badge" data-i18n="b3">No sign-up</span>
+      <span class="badge" data-i18n="b4">Tables · Tasks · Code</span>
+    </div>
+  </header>
+
+  <div class="toolbar" id="toolbar">
+    <button class="btn small" data-insert="h1" data-i18n-title="heading1" title="Heading 1">H1</button>
+    <button class="btn small" data-insert="h2" data-i18n-title="heading2" title="Heading 2">H2</button>
+    <button class="btn small" data-insert="bold" data-i18n-title="boldT" title="Bold"><b>B</b></button>
+    <button class="btn small" data-insert="italic" data-i18n-title="italicT" title="Italic"><i>I</i></button>
+    <button class="btn small" data-insert="strike" data-i18n-title="strikeT" title="Strikethrough"><s>S</s></button>
+    <button class="btn small" data-insert="code" data-i18n-title="inlineCodeT" title="Inline code">&lt;/&gt;</button>
+    <button class="btn small" data-insert="codeblock" data-i18n-title="codeBlockT" title="Code block">```</button>
+    <span class="sep"></span>
+    <button class="btn small" data-insert="link" data-i18n-title="tLink" data-i18n="tLink">Link</button>
+    <button class="btn small" data-insert="image" data-i18n-title="tImage" data-i18n="tImage">Image</button>
+    <button class="btn small" data-insert="ul" data-i18n-title="tList" data-i18n="tList">List</button>
+    <button class="btn small" data-insert="ol" data-i18n-title="orderedT" title="Numbered list">1.</button>
+    <button class="btn small" data-insert="task" data-i18n-title="tTask" data-i18n="tTask">Task</button>
+    <button class="btn small" data-insert="table" data-i18n-title="tTable" data-i18n="tTable">Table</button>
+    <button class="btn small" data-insert="quote" data-i18n-title="tQuote" data-i18n="tQuote">Quote</button>
+    <button class="btn small" data-insert="hr" data-i18n-title="hrT" title="Horizontal rule">—</button>
+    <span class="sep"></span>
+    <select class="btn" id="templateSel" aria-label="Templates" data-i18n-aria="templatesLabel">
+      <option value="" data-i18n="tplPick">📄 Insert template…</option>
+      <option value="readme">README</option>
+      <option value="blog" data-i18n="tplBlog">Blog post</option>
+      <option value="meeting" data-i18n="tplMeeting">Meeting notes</option>
+    </select>
+  </div>
+  <div class="toolbar" style="border-radius:0;border-top:0">
+    <button class="btn" id="importBtn" data-i18n="import">⬆ Import .md</button>
+    <input type="file" id="fileInput" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+    <button class="btn primary" id="downloadMd" data-i18n="dlMd">⬇ Download .md</button>
+    <button class="btn pro" id="copyHtml" data-i18n="copyHtml">Copy HTML 🔒 Pro</button>
+    <button class="btn pro" id="exportHtml" data-i18n="exportHtml">Export HTML 🔒 Pro</button>
+    <button class="btn" id="printBtn" data-i18n="print">🖨 Print / PDF</button>
+    <button class="btn" id="sampleBtn" data-i18n="sample">Reset sample</button>
+    <span style="flex:1"></span>
+    <span id="proStatus" style="font-size:13px;color:var(--muted)"></span>
+  </div>
+
+  <main class="panes">
+    <section class="pane">
+      <div class="pane-head"><span>Markdown</span><span id="saved"></span></div>
+      <textarea id="editor" spellcheck="false" aria-label="Markdown editor" data-i18n-aria="editorLabel" data-i18n-ph="editorPh" placeholder="Start writing Markdown…"></textarea>
+    </section>
+    <section class="pane">
+      <div class="pane-head"><span data-i18n="preview">Preview</span><span>HTML</span></div>
+      <article id="preview"></article>
+    </section>
+  </main>
+  <div class="stats">
+    <span><b id="stWords">0</b> <span data-i18n="words">words</span></span>
+    <span><b id="stChars">0</b> <span data-i18n="chars">characters</span></span>
+    <span><b id="stLines">0</b> <span data-i18n="lines">lines</span></span>
+    <span>≈ <b id="stRead">0</b> <span data-i18n="read">min read</span></span>
+    <span id="tplLeft"></span>
+  </div>
+
+  <div class="pricing">
+    <div class="card">
+      <h3 data-i18n="freeT">Free</h3>
+      <div class="price">$0</div>
+      <ul>
+        <li data-i18n="f1">Edit &amp; live preview, unlimited</li>
+        <li data-i18n="f2">Download .md, import .md, print / PDF</li>
+        <li data-i18n="f3">Autosave in your browser</li>
+        <li data-i18n="f4">Templates: 3 inserts per day</li>
+        <li class="no" data-i18n="f5">Copy HTML / Export styled HTML</li>
+      </ul>
+      <button class="btn" disabled data-i18n="current">Current plan</button>
+    </div>
+    <div class="card pro-card">
+      <h3>⭐ Pro</h3>
+      <div class="price">$9 <small data-i18n="once">one-time, forever</small></div>
+      <ul>
+        <li data-i18n="p1">Everything in Free</li>
+        <li data-i18n="p2">Copy rendered HTML to clipboard</li>
+        <li data-i18n="p3">Export a standalone styled HTML file</li>
+        <li data-i18n="p4">Unlimited template inserts</li>
+        <li data-i18n="p5">Support an indie maker 🙏</li>
+      </ul>
+      <button class="btn primary" id="upgradeBtn" data-i18n="upgrade">Upgrade to Pro — $9</button>
+    </div>
+  </div>
+
+  <section class="info">
+    <h2 data-i18n="howT">How it works</h2>
+    <p data-i18n="how">Type Markdown and watch the preview update instantly. Your document autosaves to this browser only (localStorage) — close the tab and come back, it will still be here. Use Import to open an existing .md file, Download .md to save your work, and Print / PDF for a clean paper copy. Pro adds one-click HTML copy and standalone HTML export.</p>
+    <h2 data-i18n="syntaxT">Supported syntax</h2>
+    <p data-i18n="syntax">Headings, bold / italic / strikethrough, inline code and fenced code blocks, links, images, bullet / numbered / task lists, blockquotes, horizontal rules, tables, and line breaks. Raw HTML in your document is escaped, never executed.</p>
+  </section>
+
+  <footer>
+    <span>© Owen Templates · owentemplates.com</span>
+    <span data-i18n="foot">Your text never leaves this device.</span>
+  </footer>
+</div>
+
+<div class="modal-back" id="modalBack">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3 id="modalTitle">⭐ Pro</h3>
+    <p id="modalBody"></p>
+    <button class="btn primary" id="modalClose" data-i18n="close">Got it</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+var CREEM_URL = 'https://www.creem.io/payment/prod_4ipdhbUOdQrDtWUPKYy9uA';
+var PRO_KEY = 'owen-pro-markdown';
+var LANG_KEY = 'owen-lang';
+var DOC_KEY = 'owen-md-doc';
+var TPL_KEY = 'owen-md-template-usage';
+var FREE_TPL_PER_DAY = 3;
+function isPro(){ try{ return localStorage.getItem(PRO_KEY) === '1'; }catch(e){ return false; } }
+
+// PARSER_START
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function sanitizeUrl(url){
+  var u = String(url || '').trim().replace(/&amp;/g,'&');
+  if (/^(https?:\/\/|mailto:|#)/i.test(u)) return escapeHtml(u);
+  return '#';
+}
+function inlineMd(text){
+  var s = escapeHtml(text);
+  var stash = [];
+  function keep(html){ stash.push(html); return '\u0001' + (stash.length - 1) + '\u0002'; }
+  // inline code first
+  s = s.replace(/`([^`\n]+)`/g, function(m, c){ return keep('<code>' + c + '</code>'); });
+  // images
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*?&quot;)?\)/g, function(m, alt, src){
+    return keep('<img src="' + sanitizeUrl(src) + '" alt="' + alt + '" loading="lazy">');
+  });
+  // links
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^&]*?&quot;)?\)/g, function(m, label, href){
+    return keep('<a href="' + sanitizeUrl(href) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>');
+  });
+  // autolinks <https://...>
+  s = s.replace(/&lt;(https?:\/\/[^\s&]+(?:&amp;[^\s&]+)*)&gt;/g, function(m, u){
+    return keep('<a href="' + sanitizeUrl(u) + '" target="_blank" rel="noopener noreferrer">' + u + '</a>');
+  });
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+  s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+  s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  s = s.replace(/(^|[^_\w])_([^_\n]+)_(?![\w])/g, '$1<em>$2</em>');
+  s = s.replace(/\u0001(\d+)\u0002/g, function(m, i){ return stash[+i]; });
+  return s;
+}
+function splitRow(line){
+  var t = line.trim().replace(/^\|/, '').replace(/\|$/, '');
+  return t.split('|').map(function(c){ return c.trim().replace(/\\\|/g, '|'); });
+}
+function isTableSep(line){
+  return /^\s*\|?[\s:|-]+\|?\s*$/.test(line) && line.indexOf('-') !== -1 && line.indexOf('|') !== -1;
+}
+function parseMarkdown(md){
+  var lines = String(md == null ? '' : md).replace(/\r\n?/g, '\n').split('\n');
+  var out = [], i = 0;
+  function isBlockStart(idx){
+    var l = lines[idx];
+    return /^\s*```/.test(l) || /^#{1,6}\s/.test(l) || /^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l) ||
+      /^\s*>/.test(l) || /^\s*([-*+]|\d+[.)])\s+/.test(l) ||
+      (l.indexOf('|') !== -1 && idx + 1 < lines.length && isTableSep(lines[idx + 1]));
+  }
+  while (i < lines.length){
+    var line = lines[i];
+    if (/^\s*$/.test(line)){ i++; continue; }
+    // fenced code
+    var fence = line.match(/^\s*```\s*([\w-]*)\s*$/);
+    if (fence){
+      var buf = []; i++;
+      while (i < lines.length && !/^\s*```\s*$/.test(lines[i])){ buf.push(lines[i]); i++; }
+      i++; // closing fence (or EOF)
+      var cls = fence[1] ? ' class="language-' + escapeHtml(fence[1]) + '"' : '';
+      out.push('<pre><code' + cls + '>' + escapeHtml(buf.join('\n')) + '\n</code></pre>');
+      continue;
+    }
+    // heading
+    var h = line.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/);
+    if (h){ out.push('<h' + h[1].length + '>' + inlineMd(h[2]) + '</h' + h[1].length + '>'); i++; continue; }
+    // hr
+    if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)){ out.push('<hr>'); i++; continue; }
+    // table
+    if (line.indexOf('|') !== -1 && i + 1 < lines.length && isTableSep(lines[i + 1])){
+      var head = splitRow(line);
+      var aligns = splitRow(lines[i + 1]).map(function(c){
+        if (/^:-+:$/.test(c)) return 'center';
+        if (/^-+:$/.test(c)) return 'right';
+        if (/^:-+$/.test(c)) return 'left';
+        return '';
+      });
+      i += 2;
+      var rows = [];
+      while (i < lines.length && lines[i].indexOf('|') !== -1 && !/^\s*$/.test(lines[i])){
+        rows.push(splitRow(lines[i])); i++;
+      }
+      var th = head.map(function(c, j){
+        return '<th' + (aligns[j] ? ' style="text-align:' + aligns[j] + '"' : '') + '>' + inlineMd(c) + '</th>';
+      }).join('');
+      var trs = rows.map(function(r){
+        return '<tr>' + head.map(function(_, j){
+          return '<td' + (aligns[j] ? ' style="text-align:' + aligns[j] + '"' : '') + '>' + inlineMd(r[j] || '') + '</td>';
+        }).join('') + '</tr>';
+      }).join('');
+      out.push('<table><thead><tr>' + th + '</tr></thead><tbody>' + trs + '</tbody></table>');
+      continue;
+    }
+    // blockquote
+    if (/^\s*>/.test(line)){
+      var q = [];
+      while (i < lines.length && /^\s*>/.test(lines[i])){
+        q.push(lines[i].replace(/^\s*>\s?/, '')); i++;
+      }
+      out.push('<blockquote>' + parseMarkdown(q.join('\n')) + '</blockquote>');
+      continue;
+    }
+    // lists
+    if (/^\s*([-*+]|\d+[.)])\s+/.test(line)){
+      var ordered = /^\s*\d+[.)]\s+/.test(line);
+      var items = [];
+      while (i < lines.length){
+        var m = lines[i].match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);
+        if (!m) break;
+        if ((/^\d/.test(m[2])) !== ordered) break;
+        var indent = Math.min(3, Math.floor(m[1].replace(/\t/g, '  ').length / 2));
+        var content = m[3], task = content.match(/^\[( |x|X)\]\s+(.*)$/);
+        if (task){
+          var done = task[1].toLowerCase() === 'x';
+          items.push('<li class="task indent-' + indent + '"><input type="checkbox" disabled' +
+            (done ? ' checked' : '') + '>' + inlineMd(task[2]) + '</li>');
+        } else {
+          items.push('<li class="indent-' + indent + '">' + inlineMd(content) + '</li>');
+        }
+        i++;
+      }
+      out.push((ordered ? '<ol>' : '<ul>') + items.join('') + (ordered ? '</ol>' : '</ul>'));
+      continue;
+    }
+    // paragraph (soft line breaks -> <br>)
+    var para = [line.trim()]; i++;
+    while (i < lines.length && !/^\s*$/.test(lines[i]) && !isBlockStart(i)){
+      para.push(lines[i].trim()); i++;
+    }
+    out.push('<p>' + para.map(inlineMd).join('<br>\n') + '</p>');
+  }
+  return out.join('\n');
+}
+// PARSER_END
+
+var I18N = {
+  en:{title:'Markdown Editor with Live Preview',sub:'Write Markdown on the left, see it rendered instantly on the right. Tables, task lists, code blocks and more — everything runs 100% locally in your browser. Nothing is uploaded.',b1:'100% local & private',b2:'Autosaves as you type',b3:'No sign-up',b4:'Tables · Tasks · Code',tLink:'Link',tImage:'Image',tList:'List',tTask:'Task',tTable:'Table',tQuote:'Quote',tplPick:'📄 Insert template…',tplBlog:'Blog post',tplMeeting:'Meeting notes',import:'⬆ Import .md',dlMd:'⬇ Download .md',copyHtml:'Copy HTML 🔒 Pro',exportHtml:'Export HTML 🔒 Pro',print:'🖨 Print / PDF',sample:'Reset sample',preview:'Preview',words:'words',chars:'characters',lines:'lines',read:'min read',freeT:'Free',f1:'Edit & live preview, unlimited',f2:'Download .md, import .md, print / PDF',f3:'Autosave in your browser',f4:'Templates: 3 inserts per day',f5:'Copy HTML / Export styled HTML',current:'Current plan',once:'one-time, forever',p1:'Everything in Free',p2:'Copy rendered HTML to clipboard',p3:'Export a standalone styled HTML file',p4:'Unlimited template inserts',p5:'Support an indie maker 🙏',upgrade:'Upgrade to Pro — $9',howT:'How it works',how:'Type Markdown and watch the preview update instantly. Your document autosaves to this browser only (localStorage) — close the tab and come back, it will still be here. Use Import to open an existing .md file, Download .md to save your work, and Print / PDF for a clean paper copy. Pro adds one-click HTML copy and standalone HTML export.',syntaxT:'Supported syntax',syntax:'Headings, bold / italic / strikethrough, inline code and fenced code blocks, links, images, bullet / numbered / task lists, blockquotes, horizontal rules, tables, and line breaks. Raw HTML in your document is escaped, never executed.',foot:'Your text never leaves this device.',close:'Got it',saved:'✓ Saved locally',proOn:'⭐ Pro unlocked',freePlan:'Free plan',copied:'HTML copied to clipboard ✓',exported:'HTML file downloaded ✓',imported:'File imported ✓',tplLimitT:'Daily template limit reached',tplLimit:'Free plan includes 3 template inserts per day. Upgrade to Pro ($9 one-time) for unlimited templates, HTML copy and HTML export.',soonT:'Pro is coming soon',soon:'Online checkout is not open yet. To get Pro ($9 one-time) or ask a question, email shaoouso@hotmail.com and we will set you up.',tplLeft:function(n){return 'Templates left today: '+n;},confirmReset:'Replace the current document with the sample?',docTitle:'Free Online Markdown Editor with Live Preview — Owen Templates',langLabel:'Language',heading1:'Heading 1',heading2:'Heading 2',boldT:'Bold',italicT:'Italic',strikeT:'Strikethrough',inlineCodeT:'Inline code',codeBlockT:'Code block',orderedT:'Numbered list',hrT:'Horizontal rule',templatesLabel:'Templates',editorLabel:'Markdown editor',editorPh:'Start writing Markdown…',phHeading:'Heading',phBold:'bold text',phItalic:'italic text',phStrike:'struck text',phCode:'code',phCodeComment:'// your code here',phLink:'link text',phAlt:'Alt text',phList:'List item',phTask:'Task',phQuote:'Quote',colA:'Column A',colB:'Column B',colC:'Column C',cell:'Cell',docFallback:'Document',exportFooter:'Created with Owen Templates Markdown Editor · owentemplates.com'},
+  zh:{title:'Markdown 编辑器 · 实时预览',sub:'左边写 Markdown，右边即时渲染。支持表格、任务列表、代码块等——全部在你的浏览器本地运行，不上传任何内容。',b1:'100% 本地 · 隐私安全',b2:'输入即自动保存',b3:'无需注册',b4:'表格 · 任务 · 代码',tLink:'链接',tImage:'图片',tList:'列表',tTask:'任务',tTable:'表格',tQuote:'引用',tplPick:'📄 插入模板…',tplBlog:'博客文章',tplMeeting:'会议纪要',import:'⬆ 导入 .md',dlMd:'⬇ 下载 .md',copyHtml:'复制 HTML 🔒 Pro',exportHtml:'导出 HTML 🔒 Pro',print:'🖨 打印 / PDF',sample:'恢复示例',preview:'预览',words:'词',chars:'字符',lines:'行',read:'分钟阅读',freeT:'免费版',f1:'编辑与实时预览，不限量',f2:'下载 .md、导入 .md、打印 / PDF',f3:'浏览器本地自动保存',f4:'模板：每天可插入 3 次',f5:'复制 HTML / 导出带样式 HTML',current:'当前方案',once:'一次性付费，永久使用',p1:'包含免费版全部功能',p2:'一键复制渲染后的 HTML',p3:'导出独立带样式的 HTML 文件',p4:'模板不限次插入',p5:'支持独立开发者 🙏',upgrade:'升级 Pro — $9',howT:'使用说明',how:'输入 Markdown，右侧即时更新预览。文档只自动保存在本浏览器（localStorage）中——关掉标签页再回来，内容还在。用「导入」打开已有 .md 文件，用「下载 .md」保存成果，用「打印 / PDF」得到干净的纸面版。Pro 增加一键复制 HTML 与独立 HTML 导出。',syntaxT:'支持的语法',syntax:'标题、加粗 / 斜体 / 删除线、行内代码与代码块、链接、图片、无序 / 有序 / 任务列表、引用、分隔线、表格与换行。文档中的原始 HTML 会被转义，永不执行。',foot:'你的文本不会离开这台设备。',close:'知道了',saved:'✓ 已本地保存',proOn:'⭐ Pro 已解锁',freePlan:'免费版',copied:'HTML 已复制到剪贴板 ✓',exported:'HTML 文件已下载 ✓',imported:'文件导入成功 ✓',tplLimitT:'今日模板次数已用完',tplLimit:'免费版每天可插入 3 次模板。升级 Pro（$9 一次性）即可不限次使用模板，并解锁复制 HTML 与导出 HTML。',soonT:'Pro 即将上线',soon:'在线支付尚未开通。如需购买 Pro（$9 一次性）或有任何问题，请发邮件到 shaoouso@hotmail.com，我们会为你开通。',tplLeft:function(n){return '今日剩余模板次数：'+n;},confirmReset:'用示例文档替换当前内容吗？',docTitle:'免费在线 Markdown 编辑器 · 实时预览 — Owen Templates',langLabel:'语言',heading1:'一级标题',heading2:'二级标题',boldT:'加粗',italicT:'斜体',strikeT:'删除线',inlineCodeT:'行内代码',codeBlockT:'代码块',orderedT:'有序列表',hrT:'分隔线',templatesLabel:'模板',editorLabel:'Markdown 编辑器',editorPh:'开始写 Markdown…',phHeading:'标题',phBold:'加粗文字',phItalic:'斜体文字',phStrike:'删除线文字',phCode:'代码',phCodeComment:'// 在这里写代码',phLink:'链接文字',phAlt:'图片说明',phList:'列表项',phTask:'任务',phQuote:'引用文字',colA:'列 A',colB:'列 B',colC:'列 C',cell:'单元格',docFallback:'文档',exportFooter:'由 Owen Templates Markdown 编辑器创建 · owentemplates.com'}
+};
+var lang = 'en';
+try{ lang = localStorage.getItem(LANG_KEY) || 'en'; }catch(e){}
+if (lang !== 'zh') lang = 'en';
+function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+
+var SAMPLES = { en: [
+'# Welcome to the Markdown Editor 👋','',
+'Write on the left, watch it render **instantly** on the right. Everything is *100% local* — your text never leaves this device.','',
+'## What it supports','',
+'- **Bold**, *italic*, ~~strikethrough~~ and `inline code`',
+'- [Links](https://owentemplates.com) and images',
+'- Bullet, numbered and task lists',
+'- Tables, quotes, code blocks and more','',
+'### Task list','',
+'- [x] Try the live preview',
+'- [x] Import an existing .md file',
+'- [ ] Download this as `document.md`',
+'- [ ] Print it to PDF','',
+'### Table','',
+'| Feature | Free | Pro |',
+'|:--------|:----:|----:|',
+'| Live preview | ✅ | ✅ |',
+'| Download .md | ✅ | ✅ |',
+'| Export HTML | — | ✅ |','',
+'> Tip: your document autosaves in this browser. Close the tab and come back — it will still be here.','',
+'### Code','',
+'```js',
+'function greet(name) {',
+'  return `Hello, ${name}!`; // <tags> are escaped safely',
+'}','```','',
+'---','',
+'Made with ❤️ by [Owen Templates](https://owentemplates.com)'
+].join('\n'), zh: [
+'# 欢迎使用 Markdown 编辑器 👋','',
+'左边写作，右边**即时**渲染。全部 *100% 本地*运行——你的文本不会离开这台设备。','',
+'## 支持的功能','',
+'- **加粗**、*斜体*、~~删除线~~与`行内代码`',
+'- [链接](https://owentemplates.com)与图片',
+'- 无序、有序与任务列表',
+'- 表格、引用、代码块等','',
+'### 任务列表','',
+'- [x] 试试实时预览',
+'- [x] 导入已有的 .md 文件',
+'- [ ] 把本文下载为 `document.md`',
+'- [ ] 打印成 PDF','',
+'### 表格','',
+'| 功能 | 免费版 | Pro |',
+'|:--------|:----:|----:|',
+'| 实时预览 | ✅ | ✅ |',
+'| 下载 .md | ✅ | ✅ |',
+'| 导出 HTML | — | ✅ |','',
+'> 小贴士：文档会自动保存在本浏览器中。关掉标签页再回来，内容还在。','',
+'### 代码','',
+'```js',
+'function greet(name) {',
+'  return `你好，${name}！`; // <标签> 会被安全转义',
+'}','```','',
+'---','',
+'由 [Owen Templates](https://owentemplates.com) 用 ❤️ 制作'
+].join('\n') };
+
+var TEMPLATES = { en: {
+  readme:'# Project Name\n\n> One-line description of what this project does.\n\n## Features\n\n- Feature one\n- Feature two\n- Feature three\n\n## Installation\n\n```bash\nnpm install project-name\n```\n\n## Usage\n\n```js\nimport { thing } from "project-name";\nthing();\n```\n\n## License\n\nMIT\n',
+  blog:'# My Blog Post Title\n\n*Published on 2026-01-01 · 5 min read*\n\nOpening paragraph that hooks the reader and states the main idea.\n\n## First section\n\nWrite your point here. Use **bold** for emphasis and `code` for terms.\n\n> A memorable quote goes here.\n\n## Second section\n\n- Supporting point one\n- Supporting point two\n\n## Conclusion\n\nWrap up with the takeaway and a call to action.\n',
+  meeting:'# Meeting Notes — Topic\n\n**Date:** 2026-01-01  **Attendees:** Alice, Bob, Carol\n\n## Agenda\n\n1. Review last week\n2. Plan next steps\n3. Open questions\n\n## Discussion\n\n- Key point raised by Alice\n- Decision: ship on Friday\n\n## Action items\n\n- [ ] @Alice — draft the proposal\n- [ ] @Bob — review the budget\n- [ ] @Carol — book the next meeting\n\n## Next meeting\n\nSame time next week.\n'
+}, zh: {
+  readme:'# 项目名称\n\n> 一句话说明这个项目是做什么的。\n\n## 功能\n\n- 功能一\n- 功能二\n- 功能三\n\n## 安装\n\n```bash\nnpm install project-name\n```\n\n## 使用\n\n```js\nimport { thing } from "project-name";\nthing();\n```\n\n## 许可证\n\nMIT\n',
+  blog:'# 我的博客标题\n\n*发布于 2026-01-01 · 约 5 分钟阅读*\n\n开头段落：吸引读者，并点明主旨。\n\n## 第一部分\n\n在这里写你的观点。用**加粗**强调，用`代码`标注术语。\n\n> 一句值得记住的引用放在这里。\n\n## 第二部分\n\n- 支撑观点一\n- 支撑观点二\n\n## 结语\n\n总结要点，并给出行动号召。\n',
+  meeting:'# 会议纪要 — 主题\n\n**日期：** 2026-01-01  **参会人：** 小明、小红、小刚\n\n## 议程\n\n1. 回顾上周进展\n2. 规划下一步\n3. 待确认问题\n\n## 讨论\n\n- 小明提出的关键点\n- 决定：周五上线\n\n## 行动项\n\n- [ ] @小明 — 起草提案\n- [ ] @小红 — 审核预算\n- [ ] @小刚 — 预约下次会议\n\n## 下次会议\n\n下周同一时间。\n'
+} };
+
+var editor = document.getElementById('editor');
+var preview = document.getElementById('preview');
+var saveTimer = null;
+
+function render(){
+  var md = editor.value;
+  preview.innerHTML = parseMarkdown(md);
+  var words = (md.match(/[\u4e00-\u9fff]|[A-Za-z0-9_']+/g) || []).length;
+  document.getElementById('stWords').textContent = words;
+  document.getElementById('stChars').textContent = md.length;
+  document.getElementById('stLines').textContent = md ? md.split('\n').length : 0;
+  document.getElementById('stRead').textContent = Math.max(1, Math.ceil(words / 200));
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    try{ localStorage.setItem(DOC_KEY, md); }catch(e){}
+    document.getElementById('saved').textContent = t('saved');
+  }, 300);
+  updateTplLeft();
+}
+function tplUsage(){
+  var today = new Date().toISOString().slice(0,10), u = {date:today, count:0};
+  try{ var raw = JSON.parse(localStorage.getItem(TPL_KEY) || 'null'); if (raw && raw.date === today) u = raw; }catch(e){}
+  return u;
+}
+function updateTplLeft(){
+  document.getElementById('tplLeft').textContent =
+    isPro() ? '' : t('tplLeft')(Math.max(0, FREE_TPL_PER_DAY - tplUsage().count));
+  document.getElementById('proStatus').textContent = isPro() ? t('proOn') : t('freePlan');
+}
+function toast(msg){
+  var el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(function(){ el.classList.remove('show'); }, 2600);
+}
+var modalKeys = null;
+function showModal(title, body, titleKey, bodyKey){
+  modalKeys = (titleKey && bodyKey) ? {title:titleKey, body:bodyKey} : null;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').textContent = body;
+  document.getElementById('modalBack').classList.add('open');
+}
+function upgrade(){
+  if (CREEM_URL && CREEM_URL !== 'CREEM_URL_MARKDOWN'){ window.open(CREEM_URL, '_blank', 'noopener'); return; }
+  showModal(t('soonT'), t('soon'), 'soonT', 'soon');
+}
+function requirePro(){
+  if (isPro()) return true;
+  upgrade(); return false;
+}
+function download(name, content, type){
+  var blob = new Blob([content], {type: type || 'text/plain;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+function docTitle(){
+  var m = editor.value.match(/^#\s+(.+)$/m);
+  return m ? m[1].replace(/[*_`#]/g,'').trim() : t('docFallback');
+}
+function standaloneHtml(){
+  var title = escapeHtml(docTitle());
+  return '<!DOCTYPE html>\n<html lang="' + (lang === 'zh' ? 'zh-CN' : 'en') + '">\n<head>\n<meta charset="UTF-8">\n' +
+  '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>' + title + '</title>\n<style>\n' +
+  'body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.7;color:#1f2937}' +
+  'h1,h2{border-bottom:1px solid #e5e7eb;padding-bottom:.3em}code{background:#f1f5f9;padding:.15em .4em;border-radius:6px;font-size:.9em}' +
+  'pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow:auto}pre code{background:none;color:inherit;padding:0}' +
+  'blockquote{border-left:4px solid #38bdf8;margin:1em 0;padding:.2em 1em;color:#475569;background:#f8fafc}' +
+  'table{border-collapse:collapse}th,td{border:1px solid #d1d5db;padding:8px 13px}th{background:#f8fafc}' +
+  'img{max-width:100%}hr{border:0;border-top:2px solid #e5e7eb}a{color:#0284c7}li.task{list-style:none;margin-left:-1.4em}' +
+  '\n</style>\n</head>\n<body>\n' + parseMarkdown(editor.value) +
+  '\n<footer style="margin-top:40px;color:#94a3b8;font-size:13px">' + escapeHtml(t('exportFooter')) + '</footer>\n
+<!-- OWEN-LICENSE-V1 -->
+<script>
+(function(){
+var PRODUCTS={
+ "prod_6YnjyjZFBGTQJDSEBRn0Ii":["formula"],"prod_5lFIOSyErHzhwLc4TBkCIv":["invoice"],
+ "prod_Spzo5bhuzYvw0fKuDQ1Dr":["ats"],"prod_3C0L2W3BKIayXZ7QX8mqjU":["hook"],
+ "prod_3zA6Pv5dEo5G3vNfSHzK7v":["profit"],"prod_5gvqOGOgF0jy4v5wk1KXsM":["contract"],
+ "prod_KZf9YH6G4lotLCpmvp7Vc":["pdf-toolkit"],"prod_25K9WfoHVstWW9vrPavxXP":["image-toolkit"],
+ "prod_4M0HlOmhflD9rRRwiAd0s7":["qr-generator"],"prod_3OOlv805xgMXN4RWl4Fbh4":["ocr"],
+ "prod_6SWrxrb2qKm5XByI1PG1QC":["transcriber"],
+ "prod_2BWGYRp79rvx9DD84KYHig":["ai-summarizer","ai-sentiment","ai-bg-remover","ai"],
+ "prod_4AhTkPxXRTwTRw2Eulu12f":["json"],"prod_32bc1SB7XhhOjNhIU3XRvK":["regex"],
+ "prod_4ipdhbUOdQrDtWUPKYy9uA":["markdown"],"prod_5LZHGLr6YM3B5uex9PMVH3":["color"]};
+var ALL="prod_4epyNJIgx1ZEc1IHJKR8mX";
+var ALLS=[ALL,"prod_4F0a1jQTNGzNWfizwsEBbI","prod_73GTDryhU6ryzxfOlLhmpV","prod_3FWbH055wnyqDKElbLJrw3"];
+var ALLFLAGS=["formula","invoice","ats","hook","profit","contract","pdf-toolkit","image-toolkit","qr-generator","ocr","transcriber","ai-summarizer","ai-sentiment","ai-bg-remover","ai","json","regex","markdown","color"];
+function decide(r){ // pure: license response -> {ok,flags,reason}
+ if(!r||typeof r!=="object")return{ok:false,reason:"bad"};
+ if(r.status==="expired")return{ok:false,reason:"expired"};
+ if(r.status==="disabled")return{ok:false,reason:"disabled"};
+ if(r.status!=="active"&&r.status!=="inactive")return{ok:false,reason:"status"};
+ if(r.expires_at&&Date.parse(r.expires_at)<Date.now())return{ok:false,reason:"expired"};
+ if(ALLS.indexOf(r.product_id)>=0)return{ok:true,flags:ALLFLAGS.slice(),all:true};
+ var f=PRODUCTS[r.product_id]; if(!f)return{ok:false,reason:"product"};
+ return{ok:true,flags:f.slice()};}
+window.__owenLicense={decide:decide,PRODUCTS:PRODUCTS,ALL:ALL,ALLS:ALLS};
+function lang(){return localStorage.getItem("owen-lang")==="zh"?"zh":"en";}
+var T={en:{btn:"Activate Pro",title:"Activate Pro license",ph:"Paste license key from your Creem receipt email",go:"Activate",checking:"Checking…",ok:"Pro activated on this device 🎉 Reloading…",okAll:"All-Access activated — every tool unlocked 🎉 Reloading…",active:"Pro active ✓",bad:"Key not recognized. Check for typos, or activation may not be enabled yet — email shaoouso@hotmail.com with your receipt and we'll sort it out.",expired:"This license has expired.",disabled:"This license is disabled. Email shaoouso@hotmail.com.",product:"This key is for a different product.",net:"Network error — please retry.",empty:"Please paste your license key.",note:"No account needed: your key is stored in this browser. On a new device, just paste the same key again (up to 3 devices)."},
+zh:{btn:"激活 Pro",title:"激活 Pro 授权",ph:"粘贴 Creem 收据邮件里的 license key",go:"激活",checking:"验证中…",ok:"Pro 已在本设备激活 🎉 刷新中…",okAll:"All-Access 已激活，全部工具解锁 🎉 刷新中…",active:"Pro 已激活 ✓",bad:"无法识别该 key。请检查拼写，或激活功能尚未开启——把收据发到 shaoouso@hotmail.com 我们帮你处理。",expired:"该授权已过期。",disabled:"该授权已被禁用，请联系 shaoouso@hotmail.com。",product:"该 key 属于其他产品。",net:"网络错误，请重试。",empty:"请先粘贴 license key。",note:"无需账号：key 保存在本浏览器。换设备时粘贴同一个 key 即可（最多3台）。"}};
+function saved(){try{return JSON.parse(localStorage.getItem("owen-license")||"null")}catch(e){return null}}
+function apply(key,r,d){localStorage.setItem("owen-license",JSON.stringify({key:key,product_id:r.product_id,status:r.status,expires_at:r.expires_at||null,ts:Date.now()}));
+ d.flags.forEach(function(f){localStorage.setItem("owen-pro-"+f,"1")});
+ if(d.all)localStorage.setItem("owen-pro-all","1");}
+async function call(path,body){var res=await fetch("https://api.creem.io/v1/client/licenses/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ var data=null;try{data=await res.json()}catch(e){}
+ return{status:res.status,data:data};}
+async function activate(key){
+ var v=await call("validate",{key:key});
+ if(v.status===404)return{err:"bad"};
+ if(v.status!==200||!v.data)return{err:"net"};
+ var r=v.data;
+ if(r.status==="inactive"){var a=await call("activate",{key:key,instance_name:"owentemplates.com"});
+   if(a.status===200&&a.data)r=a.data; else if(a.status===404)return{err:"bad"};}
+ var d=decide(r); if(!d.ok)return{err:d.reason};
+ apply(key,r,d); return{ok:true,all:!!d.all};}
+function build(){
+ var s=saved(),t=T[lang()];
+ var wrap=document.createElement("div");wrap.className="owen-ui";
+ wrap.innerHTML='<button id="owen-lic-btn" style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#f5b301;color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)">'+(s?t.active:t.btn)+'</button>'
+ +'<div id="owen-lic-panel" style="display:none;position:fixed;right:16px;bottom:64px;z-index:9999;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #333;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif">'
+ +'<div id="owen-lic-title" style="font-weight:700;margin-bottom:8px">'+t.title+'</div>'
+ +'<input id="owen-lic-key" placeholder="'+t.ph+'" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #444;background:#0d0f12;color:#eee;margin-bottom:8px">'
+ +'<button id="owen-lic-go" style="width:100%;padding:10px;border:0;border-radius:8px;background:#f5b301;color:#111;font-weight:700;cursor:pointer">'+t.go+'</button>'
+ +'<div id="owen-lic-msg" role="alert" aria-live="polite" style="display:none;font-size:13px;margin-top:8px;line-height:1.5;padding:8px 10px;border-radius:8px"></div>'
+ +'<div id="owen-lic-note" style="font-size:12px;color:#999;margin-top:8px;line-height:1.5">'+t.note+'</div>'
+ +'<div style="font-size:13px;margin-top:10px;line-height:1.7"><a href="https://www.creem.io/payment/prod_4F0a1jQTNGzNWfizwsEBbI" style="color:#f5b301" id="owen-lic-all1">All-Access $9/mo</a> · <a href="https://www.creem.io/payment/prod_73GTDryhU6ryzxfOlLhmpV" style="color:#f5b301" id="owen-lic-all2">$59/yr (save 45%)</a> · <a href="https://www.creem.io/payment/prod_3FWbH055wnyqDKElbLJrw3" style="color:#f5b301" id="owen-lic-all3">Lifetime $149</a></div></div>';
+ document.body.appendChild(wrap);
+ function relabel(){var tt=T[lang()];
+   wrap.querySelector("#owen-lic-btn").textContent=s?tt.active:tt.btn;
+   wrap.querySelector("#owen-lic-title").textContent=tt.title;
+   wrap.querySelector("#owen-lic-key").placeholder=tt.ph;
+   wrap.querySelector("#owen-lic-go").textContent=tt.go;
+   wrap.querySelector("#owen-lic-note").textContent=tt.note;
+   var zh=lang()==="zh";
+   wrap.querySelector("#owen-lic-all1").textContent=zh?"All-Access $9/月":"All-Access $9/mo";
+   wrap.querySelector("#owen-lic-all2").textContent=zh?"$59/年（省 45%）":"$59/yr (save 45%)";
+   wrap.querySelector("#owen-lic-all3").textContent=zh?"终身 $149":"Lifetime $149";}
+ relabel();
+ if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(relabel);
+ var panel=wrap.querySelector("#owen-lic-panel"),msg=wrap.querySelector("#owen-lic-msg"),input=wrap.querySelector("#owen-lic-key");
+ var lastMsg=null;
+ function showMsg(key,kind){lastMsg={key:key,kind:kind};var tt=T[lang()];
+   msg.textContent=tt[key]||tt.bad;msg.style.display="block";
+   if(kind==="ok"){msg.style.background="rgba(46,160,67,.18)";msg.style.color="#7ee787";msg.style.border="1px solid #2ea043";}
+   else if(kind==="info"){msg.style.background="rgba(245,179,1,.15)";msg.style.color="#ffd75e";msg.style.border="1px solid #f5b301";}
+   else{msg.style.background="rgba(248,81,73,.18)";msg.style.color="#ffa198";msg.style.border="1px solid #f85149";}}
+ if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(function(){if(lastMsg)showMsg(lastMsg.key,lastMsg.kind);});
+ if(s)input.value=s.key||"";
+ wrap.querySelector("#owen-lic-btn").onclick=function(){panel.style.display=panel.style.display==="none"?"block":"none";};
+ wrap.querySelector("#owen-lic-go").onclick=async function(){
+   var key=input.value.trim();
+   if(!key){showMsg("empty","err");input.focus();return;}
+   showMsg("checking","info");
+   try{var r=await activate(key);
+     if(r.ok){showMsg(r.all?"okAll":"ok","ok");setTimeout(function(){location.reload()},900);}
+     else showMsg(T[lang()][r.err]?r.err:"bad","err");
+   }catch(e){showMsg("net","err");}};
+ // silent revalidate saved key (revoke/expire), keep flags on network failure
+ if(s&&s.key){call("validate",{key:s.key}).then(function(v){
+   if(v.status===200&&v.data){var d=decide(v.data);
+     if(d.ok)apply(s.key,v.data,d);
+     else{ALLFLAGS.forEach(function(f){localStorage.removeItem("owen-pro-"+f)});localStorage.removeItem("owen-pro-all");localStorage.removeItem("owen-license");}}
+ }).catch(function(){});}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
+})();
+</script>
+<!-- /OWEN-LICENSE-V1 -->
+</body>\n</html>';
+}
+
+// toolbar inserts
+function wrapSelection(before, after, placeholder){
+  var s = editor.selectionStart, e = editor.selectionEnd;
+  var sel = editor.value.slice(s, e) || placeholder;
+  editor.setRangeText(before + sel + after, s, e, 'end');
+  editor.focus();
+  editor.setSelectionRange(s + before.length, s + before.length + sel.length);
+  render();
+}
+function linePrefix(prefix, placeholder){
+  var s = editor.selectionStart;
+  var lineStart = editor.value.lastIndexOf('\n', s - 1) + 1;
+  editor.setRangeText(prefix, lineStart, lineStart, 'end');
+  if (editor.selectionStart === editor.selectionEnd && editor.value.slice(lineStart + prefix.length, lineStart + prefix.length + 1) === '\n'){
+    editor.setRangeText(placeholder, lineStart + prefix.length, lineStart + prefix.length, 'end');
+  }
+  editor.focus(); render();
+}
+function insertBlock(text){
+  var s = editor.selectionStart;
+  var needsNl = s > 0 && editor.value[s - 1] !== '\n';
+  editor.setRangeText((needsNl ? '\n\n' : '') + text, s, editor.selectionEnd, 'end');
+  editor.focus(); render();
+}
+var INSERTS = {
+  h1:function(){ linePrefix('# ', t('phHeading')); },
+  h2:function(){ linePrefix('## ', t('phHeading')); },
+  bold:function(){ wrapSelection('**', '**', t('phBold')); },
+  italic:function(){ wrapSelection('*', '*', t('phItalic')); },
+  strike:function(){ wrapSelection('~~', '~~', t('phStrike')); },
+  code:function(){ wrapSelection('`', '`', t('phCode')); },
+  codeblock:function(){ insertBlock('```js\n' + t('phCodeComment') + '\n```\n'); },
+  link:function(){ wrapSelection('[', '](https://example.com)', t('phLink')); },
+  image:function(){ insertBlock('![' + t('phAlt') + '](https://example.com/image.png)\n'); },
+  ul:function(){ linePrefix('- ', t('phList')); },
+  ol:function(){ linePrefix('1. ', t('phList')); },
+  task:function(){ linePrefix('- [ ] ', t('phTask')); },
+  table:function(){ var c=t('cell'); insertBlock('| ' + t('colA') + ' | ' + t('colB') + ' | ' + t('colC') + ' |\n|:---------|:--------:|---------:|\n| ' + c + ' | ' + c + ' | ' + c + ' |\n| ' + c + ' | ' + c + ' | ' + c + ' |\n'); },
+  quote:function(){ linePrefix('> ', t('phQuote')); },
+  hr:function(){ insertBlock('---\n'); }
+};
+document.getElementById('toolbar').addEventListener('click', function(ev){
+  var btn = ev.target.closest('[data-insert]');
+  if (btn && INSERTS[btn.dataset.insert]) INSERTS[btn.dataset.insert]();
+});
+editor.addEventListener('input', render);
+editor.addEventListener('keydown', function(ev){
+  if (ev.key === 'Tab'){
+    ev.preventDefault();
+    editor.setRangeText('  ', editor.selectionStart, editor.selectionEnd, 'end');
+    render();
+  }
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 's'){
+    ev.preventDefault(); download('document.md', editor.value, 'text/markdown;charset=utf-8');
+  }
+});
+// sync scroll (proportional)
+var syncing = false;
+editor.addEventListener('scroll', function(){
+  if (syncing) return; syncing = true;
+  var r = editor.scrollTop / Math.max(1, editor.scrollHeight - editor.clientHeight);
+  preview.scrollTop = r * (preview.scrollHeight - preview.clientHeight);
+  requestAnimationFrame(function(){ syncing = false; });
+});
+
+// actions
+var fileInput = document.getElementById('fileInput');
+document.getElementById('importBtn').onclick = function(){ fileInput.click(); };
+fileInput.onchange = function(){
+  var f = fileInput.files[0]; if (!f) return;
+  f.text().then(function(text){ editor.value = text; render(); toast(t('imported')); });
+  fileInput.value = '';
+};
+document.getElementById('downloadMd').onclick = function(){
+  download(docTitle().replace(/[\\/:*?"<>|]/g,'').slice(0,60) + '.md', editor.value, 'text/markdown;charset=utf-8');
+};
+document.getElementById('copyHtml').onclick = function(){
+  if (!requirePro()) return;
+  var html = parseMarkdown(editor.value);
+  function done(){ toast(t('copied')); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(html).then(done, function(){ fallbackCopy(html); done(); });
+  } else { fallbackCopy(html); done(); }
+};
+function fallbackCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  ta.remove();
+}
+document.getElementById('exportHtml').onclick = function(){
+  if (!requirePro()) return;
+  download(docTitle().replace(/[\\/:*?"<>|]/g,'').slice(0,60) + '.html', standaloneHtml(), 'text/html;charset=utf-8');
+  toast(t('exported'));
+};
+document.getElementById('printBtn').onclick = function(){ window.print(); };
+document.getElementById('sampleBtn').onclick = function(){
+  if (confirm(t('confirmReset'))){ editor.value = SAMPLES[lang]; render(); }
+};
+document.getElementById('upgradeBtn').onclick = upgrade;
+document.getElementById('modalClose').onclick = function(){
+  document.getElementById('modalBack').classList.remove('open');
+};
+document.getElementById('modalBack').addEventListener('click', function(ev){
+  if (ev.target === this) this.classList.remove('open');
+});
+document.getElementById('templateSel').onchange = function(){
+  var key = this.value; this.value = '';
+  var tpl = (TEMPLATES[lang] && TEMPLATES[lang][key]) || TEMPLATES.en[key];
+  if (!key || !tpl) return;
+  if (!isPro()){
+    var u = tplUsage();
+    if (u.count >= FREE_TPL_PER_DAY){ showModal(t('tplLimitT'), t('tplLimit'), 'tplLimitT', 'tplLimit'); return; }
+    u.count++;
+    try{ localStorage.setItem(TPL_KEY, JSON.stringify(u)); }catch(e){}
+  }
+  insertBlock(tpl);
+};
+
+// language
+function applyLang(){
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var v = t(el.dataset.i18n);
+    if (typeof v === 'string') el.textContent = v;
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(function(el){ el.title = t(el.dataset.i18nTitle); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function(el){ el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ el.placeholder = t(el.dataset.i18nPh); });
+  document.title = t('docTitle');
+  document.getElementById('toast').classList.remove('show');
+  if (modalKeys && document.getElementById('modalBack').classList.contains('open')){
+    document.getElementById('modalTitle').textContent = t(modalKeys.title);
+    document.getElementById('modalBody').textContent = t(modalKeys.body);
+  }
+  if ((editor.value === SAMPLES.en || editor.value === SAMPLES.zh) && editor.value !== SAMPLES[lang]){
+    editor.value = SAMPLES[lang]; render();
+  }
+  document.getElementById('lang-zh').classList.toggle('active', lang === 'zh');
+  document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+  document.getElementById('saved').textContent = '';
+  updateTplLeft();
+}
+function setLang(l){
+  lang = l;
+  try{ localStorage.setItem(LANG_KEY, l); }catch(e){}
+  applyLang();
+}
+document.getElementById('lang-zh').onclick = function(){ setLang('zh'); };
+document.getElementById('lang-en').onclick = function(){ setLang('en'); };
+
+// init: restore autosave or preload sample
+var savedDoc = null;
+try{ savedDoc = localStorage.getItem(DOC_KEY); }catch(e){}
+editor.value = (savedDoc !== null && savedDoc !== '') ? savedDoc : SAMPLES[lang];
+applyLang();
+render();
+</script>
+</body>
+</html>
