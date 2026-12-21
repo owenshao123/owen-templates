@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>票账通 — 电子发票转 Excel 台账 | 本地解析不上传</title>
+<meta name="description" content="粘贴电子发票文本或上传带文本层的发票 PDF，本地提取发票号码、日期、销售方、金额、税额、价税合计，自动去重，导出 CSV / Excel 台账。数据不上传服务器。¥68/年。">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17202b;--mut:#64707d;--line:#e3e8ee;--acc:#0b6e4f;--acc2:#095c42;--warn:#b45309;--bad:#b42318;--chip:#eef6f2}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--acc)}header{background:#0d2b21;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+header b{font-size:19px}header nav a{color:#cfe8dc;margin-left:16px;text-decoration:none;font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+.hero{padding:34px 0 10px}.hero h1{font-size:clamp(28px,4.5vw,44px);margin:0 0 10px;line-height:1.2}
+.hero p{color:var(--mut);max-width:760px;font-size:17px;margin:0 0 14px}
+.badges span{display:inline-block;background:var(--chip);color:var(--acc2);border:1px solid #cfe3d8;border-radius:999px;padding:3px 11px;font-size:13px;margin:0 6px 6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+h2{margin:0 0 12px;font-size:21px}h3{margin:0 0 8px}
+textarea{width:100%;min-height:230px;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+input[type=text],input[type=search]{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:10px 18px;font-size:15px;cursor:pointer}
+button:hover{background:var(--acc2)}button.ghost{background:#fff;color:var(--acc2);border:1px solid var(--acc)}
+button.small{padding:5px 10px;font-size:13px}button.danger{background:#fff;color:var(--bad);border:1px solid #f0c9c5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.drop{border:2px dashed #b9cdc2;border-radius:12px;padding:22px;text-align:center;color:var(--mut);background:#fbfdfc}
+.drop.over{border-color:var(--acc);background:var(--chip)}
+.msg{margin-top:12px;font-size:14px;white-space:pre-wrap}.msg .ok{color:var(--acc2)}.msg .warn{color:var(--warn)}.msg .bad{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#fbfdfc;border:1px solid var(--line);border-radius:12px;padding:14px}.stat .v{font-size:23px;font-weight:700}.stat .k{color:var(--mut);font-size:13px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:980px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f0f4f2;white-space:nowrap;cursor:pointer}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.dup td{background:#fff7ed}.flag{color:var(--warn);font-size:12px;display:block}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.plan{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}.plan.hot{border:2px solid var(--acc)}
+.plan .p{font-size:34px;font-weight:800}.plan ul{padding-left:18px;color:var(--mut)}
+small,.mut{color:var(--mut)}footer{color:var(--mut);font-size:13px;padding:26px 18px;text-align:center}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
+@media(prefers-color-scheme:dark){:root{--bg:#11161c;--card:#1a212b;--ink:#e8edf2;--mut:#9aa7b4;--line:#2b3542;--chip:#16352a}th{background:#222c38}.stat,.drop{background:#161e28}button.ghost,button.danger{background:transparent}}
+</style>
+</head>
+<body>
+<header><b>🧾 票账通</b><nav><a href="#tool">开始解析</a><a href="#ledger">台账</a><a href="#pricing">定价</a><a href="#faq">常见问题</a></nav></header>
+<div class="wrap">
+<section class="hero">
+<h1>电子发票，一键变 Excel 台账</h1>
+<p>粘贴发票文本（或上传带文本层的发票 PDF / TXT），自动提取发票号码、开票日期、销售方、金额、税额、价税合计，重复发票自动识别，导出 CSV / Excel 给财务、代账或自己报销对账。</p>
+<div class="badges"><span>🔒 本地解析 · 不上传</span><span>数电票 / 电子普票 / 专票文本</span><span>自动去重</span><span>CSV + Excel 导出</span><span>按月 / 按销售方统计</span></div>
+<p><small>诚实说明：本工具解析的是发票的<strong>文本层</strong>。扫描件、拍照件没有文本层，需要先 OCR；部分 PDF 字体编码特殊时提取不到中文，请在 PDF 阅读器里全选复制文本再粘贴。金额请导出前抽查核对，本工具不替代财务审核。</small></p>
+</section>
+
+<section class="card" id="tool">
+<h2>1️⃣ 粘贴或上传发票</h2>
+<div class="grid">
+<div>
+<textarea id="input" placeholder="把一张或多张电子发票的文本粘贴到这里。多张之间可用一行 --- 分隔；不分隔也能按发票号码自动拆分。&#10;&#10;例：&#10;电子发票（普通发票）&#10;发票号码：24312000000012345678&#10;开票日期：2026年12月01日&#10;销售方名称：某某科技有限公司&#10;价税合计（小写）¥1,060.00 …"></textarea>
+<div class="row">
+<button id="parseBtn">解析并加入台账</button>
+<button class="ghost" id="sampleBtn">载入示例（3 张含 1 张重复）</button>
+<button class="ghost" id="clearInputBtn">清空输入</button>
+</div>
+<div class="msg" id="msg"></div>
+</div>
+<div>
+<div class="drop" id="drop">拖放发票文件到这里，或<br><br>
+<label class="ghost" style="display:inline-block;border:1px solid var(--acc);color:var(--acc2);border-radius:9px;padding:9px 16px;cursor:pointer">选择 PDF / TXT 文件（可多选）
+<input type="file" id="files" accept=".pdf,.txt,.csv" multiple hidden></label>
+<p><small>文件只在本机浏览器内读取。PDF 仅提取文本层；提取失败会明确提示，不会假装成功。</small></p></div>
+<h3 style="margin-top:18px">能提取什么</h3>
+<p class="mut" style="margin:0">发票号码、发票代码、校验码、开票日期、发票类型、购买方 / 销售方名称与税号、金额（不含税）、税额、价税合计、税率。金额+税额≠价税合计时自动标红提醒；只给出其中两项时自动补算第三项。</p>
+</div>
+</div>
+</section>
+
+<section class="card" id="ledger">
+<h2>2️⃣ 台账 <small id="countLabel"></small></h2>
+<div class="stats" id="stats"></div>
+<div class="row">
+<input type="search" id="search" placeholder="搜索号码 / 销售方 / 购买方…" style="flex:1;min-width:200px">
+<button class="ghost small" id="dedupeBtn">删除重复行</button>
+<button class="small" id="csvBtn">导出 CSV</button>
+<button class="small" id="xlsBtn">导出 Excel</button>
+<button class="danger small" id="clearBtn">清空台账</button>
+</div>
+<p><small>台账保存在本机浏览器（localStorage），刷新不丢；换电脑前请先导出。点击表头可排序。</small></p>
+<div class="tablewrap"><table id="tbl">
+<thead><tr>
+<th data-k="number">发票号码</th><th data-k="date">开票日期</th><th data-k="type">类型</th>
+<th data-k="seller">销售方</th><th data-k="buyer">购买方</th>
+<th class="num" data-k="amount">金额</th><th class="num" data-k="tax">税额</th><th class="num" data-k="total">价税合计</th>
+<th class="num" data-k="rate">税率</th><th>提示</th><th></th>
+</tr></thead><tbody id="tbody"></tbody>
+</table></div>
+<div class="grid" style="margin-top:16px">
+<div><h3>按月汇总（价税合计）</h3><div id="byMonth" class="mut">暂无数据</div></div>
+<div><h3>销售方 Top 5（价税合计）</h3><div id="bySeller" class="mut">暂无数据</div></div>
+</div>
+</section>
+
+<section id="pricing">
+<h2 style="margin:26px 0 14px">定价</h2>
+<div class="price">
+<div class="plan"><h3>免费版</h3><div class="p">¥0</div><ul><li>每月解析 20 张</li><li>去重 + 统计</li><li>CSV 导出</li><li>本地解析不上传</li></ul></div>
+<div class="plan hot"><h3>专业版 ⭐</h3><div class="p">¥68<small>/年</small></div><ul><li>不限张数、批量多文件</li><li>Excel 导出（带汇总行）</li><li>按月 / 销售方 / 类型统计</li><li>重复与金额异常提醒</li><li>邮件支持：shaoouso@hotmail.com</li></ul>
+<p><small>支付通道开通中，先邮件预订：<a href="mailto:shaoouso@hotmail.com?subject=%E7%A5%A8%E8%B4%A6%E9%80%9A%E4%B8%93%E4%B8%9A%E7%89%88%E9%A2%84%E8%AE%A2%20%C2%A568%2F%E5%B9%B4">shaoouso@hotmail.com</a></small></p></div>
+<div class="plan"><h3>代账 / 团队版</h3><div class="p">¥198<small>/年</small></div><ul><li>多账套（按客户分台账）</li><li>自定义导出列</li><li>优先支持</li></ul><p><small>规划中，欢迎邮件提需求。</small></p></div>
+</div>
+<p class="mut">为什么收费：发票数据敏感，我们坚持本地解析、不卖数据；¥68/年约等于每月一杯奶茶，省下手工录台账的时间。竞品解析服务多为 ¥199/年起或按张收费。</p>
+</section>
+
+<section class="card" id="faq">
+<h2>常见问题</h2>
+<details><summary>发票会上传到服务器吗？</summary><p>不会。解析、去重、导出全部在你的浏览器本地完成，台账只存在本机 localStorage。</p></details>
+<details><summary>PDF 上传没反应 / 提取不到？</summary><p>扫描件、拍照转 PDF 没有文本层；个别发票 PDF 用特殊字体编码，文本提取出来是乱码。这两种情况请在阅读器里打开、全选复制文本后粘贴，或先用 OCR 工具转文字。本工具不会对扫描件假装解析成功。</p></details>
+<details><summary>重复发票怎么判？</summary><p>以「发票号码 + 销售方税号」为唯一键（无税号时只用号码）。重复加入会被跳过并提示；台账里已有的重复行会高亮，可一键删除。</p></details>
+<details><summary>金额对不上怎么办？</summary><p>金额+税额与价税合计差超过 0.02 元的行会标「金额校验不通过」，多半是文本复制丢字，请对照原票手工修正后再导出。</p></details>
+<details><summary>能替代财务 / 税务审核吗？</summary><p>不能。这是录入与对账辅助工具，不查验发票真伪、不做进项抵扣判断，申报前请按财务流程复核。</p></details>
+</section>
+</div>
+<footer>票账通 · 本地解析，数据不出本机 · 支持 shaoouso@hotmail.com</footer>
+
+<script>
+// CORE START
+'use strict';
+function normalizeText(s){
+  return String(s||'')
+    .replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+    .replace(/[Ａ-Ｚａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+    .replace(/￥/g,'¥').replace(/（/g,'(').replace(/）/g,')').replace(/：/g,':').replace(/，/g,',').replace(/．/g,'.')
+    .replace(/\r\n?/g,'\n').replace(/[ \t\u3000]+/g,' ');
+}
+function moneyNum(s){ if(s==null) return null; const n=parseFloat(String(s).replace(/[,¥\s]/g,'')); return isFinite(n)?Math.round(n*100)/100:null; }
+function firstMatch(text,patterns){ for(const p of patterns){ const m=text.match(p); if(m) return m; } return null; }
+
+function splitInvoices(raw){
+  const text=normalizeText(raw).trim();
+  if(!text) return [];
+  const sepParts=text.split(/^\s*[-=*#_]{3,}\s*$/m).map(s=>s.trim()).filter(Boolean);
+  const chunks=[];
+  for(const part of sepParts){
+    const numRe=/发票号码\s*:?\s*\d{8,20}/g; const hits=[...part.matchAll(numRe)];
+    if(hits.length<=1){ chunks.push(part); continue; }
+    const bounds=[0];
+    for(let i=1;i<hits.length;i++){
+      const idx=hits[i].index, prevEnd=hits[i-1].index+hits[i-1][0].length;
+      const windowStart=Math.max(prevEnd,idx-400);
+      const win=part.slice(windowStart,idx);
+      const titleRe=/(增值税电子普通发票|增值税电子专用发票|增值税普通发票|增值税专用发票|电子发票|数电票|发票代码|开票日期)/g;
+      let last=-1,m; while((m=titleRe.exec(win))) last=m.index;
+      bounds.push(last>=0?windowStart+last:idx);
+    }
+    bounds.push(part.length);
+    for(let i=0;i<bounds.length-1;i++){ const c=part.slice(bounds[i],bounds[i+1]).trim(); if(c) chunks.push(c); }
+  }
+  return chunks;
+}
+
+function parseName(text,labels){
+  for(const lab of labels){
+    const re=new RegExp(lab+'\\s*:?\\s*([^\\n]{2,60})');
+    const m=text.match(re);
+    if(m){
+      let name=m[1].replace(/\s*(纳税人识别号|统一社会信用代码|税号|地址|电话|开户行|账号).*$/,'').trim();
+      name=name.replace(/[:：]$/,'').trim();
+      if(name && !/^(名称|信息)$/.test(name)) return name;
+    }
+  }
+  return '';
+}
+function parseTaxIds(text){
+  const ids=[];
+  const re=/(?:纳税人识别号|统一社会信用代码|税号)\s*:?\s*([0-9A-Z]{15,20})/g;
+  let m; while((m=re.exec(text))) ids.push({id:m[1],index:m.index});
+  return ids;
+}
+
+function parseInvoice(rawChunk){
+  const text=normalizeText(rawChunk);
+  const flat=text.replace(/\n/g,' ');
+  const inv={number:'',code:'',checkCode:'',date:'',type:'',buyer:'',buyerTaxId:'',seller:'',sellerTaxId:'',
+             amount:null,tax:null,total:null,rate:null,warnings:[]};
+  let m=firstMatch(flat,[/发票号码\s*:?\s*(\d{8,20})/,/发票号\s*:?\s*(\d{8,20})/]);
+  if(m) inv.number=m[1];
+  m=flat.match(/发票代码\s*:?\s*(\d{10,12})/); if(m) inv.code=m[1];
+  m=flat.match(/校验码\s*:?\s*([\d ]{16,24})/); if(m) inv.checkCode=m[1].replace(/\s/g,'');
+  m=firstMatch(flat,[/开票日期\s*:?\s*(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/,
+                     /开票日期\s*:?\s*(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/,
+                     /开票日期\s*:?\s*(\d{4})(\d{2})(\d{2})(?!\d)/]);
+  if(m) inv.date=m[1]+'-'+String(m[2]).padStart(2,'0')+'-'+String(m[3]).padStart(2,'0');
+  const typeMap=[[/电子发票\s*\(?\s*增值税专用发票|增值税电子专用发票/,'增值税电子专用发票'],
+                 [/电子发票\s*\(?\s*普通发票|增值税电子普通发票/,'增值税电子普通发票'],
+                 [/增值税专用发票/,'增值税专用发票'],[/增值税普通发票/,'增值税普通发票'],
+                 [/数电票|全电发票/,'数电票'],[/电子发票/,'电子发票']];
+  for(const [re,label] of typeMap){ if(re.test(flat)){ inv.type=label; break; } }
+  inv.seller=parseName(text,['销售方名称','销方名称','销售方信息\\s*名称','销售方']);
+  inv.buyer=parseName(text,['购买方名称','购方名称','购买方信息\\s*名称','购买方']);
+  if(!inv.seller||!inv.buyer){
+    const names=[...text.matchAll(/名称\s*:?\s*([^\n]{2,60})/g)].map(x=>x[1].replace(/\s*(纳税人识别号|税号|地址).*$/,'').trim());
+    if(names.length>=2){ if(!inv.buyer) inv.buyer=names[0]; if(!inv.seller) inv.seller=names[1]; }
+    else if(names.length===1 && !inv.seller) inv.seller=names[0];
+  }
+  const ids=parseTaxIds(flat);
+  const sellerPos=flat.search(/销售方|销方/), buyerPos=flat.search(/购买方|购方/);
+  for(const {id,index} of ids){
+    if(sellerPos>=0 && buyerPos>=0){
+      if(Math.abs(index-sellerPos)<Math.abs(index-buyerPos)){ if(!inv.sellerTaxId) inv.sellerTaxId=id; }
+      else if(!inv.buyerTaxId) inv.buyerTaxId=id;
+    }
+  }
+  if(ids.length===1 && !inv.sellerTaxId && !inv.buyerTaxId) inv.sellerTaxId=ids[0].id;
+  if(ids.length>=2 && !inv.buyerTaxId && !inv.sellerTaxId){ inv.buyerTaxId=ids[0].id; inv.sellerTaxId=ids[1].id; }
+
+  m=firstMatch(flat,[/价税合计\s*\(?\s*小写\s*\)?\s*:?\s*¥?\s*([\d,]+\.\d{2})/,
+                     /价税合计[^¥\d]{0,12}¥\s*([\d,]+\.\d{2})/,
+                     /价税合计\s*:?\s*([\d,]+\.\d{2})/]);
+  if(m) inv.total=moneyNum(m[1]);
+  m=firstMatch(flat,[/合计税额\s*:?\s*¥?\s*([\d,]+\.\d{2})/,/税额合计\s*:?\s*¥?\s*([\d,]+\.\d{2})/]);
+  if(m) inv.tax=moneyNum(m[1]);
+  m=firstMatch(flat,[/合计金额\s*:?\s*¥?\s*([\d,]+\.\d{2})/,/金额合计\s*:?\s*¥?\s*([\d,]+\.\d{2})/,
+                     /不含税金额\s*:?\s*¥?\s*([\d,]+\.\d{2})/]);
+  if(m) inv.amount=moneyNum(m[1]);
+  if(inv.amount==null||inv.tax==null){
+    const foot=flat.match(/合\s*计\s*¥\s*([\d,]+\.\d{2})\s*¥\s*([\d,]+\.\d{2})/);
+    if(foot){ if(inv.amount==null) inv.amount=moneyNum(foot[1]); if(inv.tax==null) inv.tax=moneyNum(foot[2]); }
+  }
+  if(inv.amount!=null&&inv.tax!=null&&inv.total==null) inv.total=Math.round((inv.amount+inv.tax)*100)/100;
+  if(inv.total!=null&&inv.tax!=null&&inv.amount==null) inv.amount=Math.round((inv.total-inv.tax)*100)/100;
+  if(inv.total!=null&&inv.amount!=null&&inv.tax==null) inv.tax=Math.round((inv.total-inv.amount)*100)/100;
+  m=flat.match(/税率\s*:?\s*(\d+(?:\.\d+)?)\s*%/);
+  if(m) inv.rate=parseFloat(m[1]);
+  else if(inv.amount>0&&inv.tax!=null) inv.rate=Math.round(inv.tax/inv.amount*1000)/10;
+
+  if(!inv.number) inv.warnings.push('未识别发票号码');
+  if(!inv.date) inv.warnings.push('未识别开票日期');
+  if(!inv.seller) inv.warnings.push('未识别销售方');
+  if(inv.total==null) inv.warnings.push('未识别价税合计');
+  if(inv.amount!=null&&inv.tax!=null&&inv.total!=null&&Math.abs(inv.amount+inv.tax-inv.total)>0.02)
+    inv.warnings.push('金额校验不通过:金额+税额≠价税合计');
+  return inv;
+}
+function parseInvoices(raw){ return splitInvoices(raw).map(parseInvoice).filter(i=>i.number||i.total!=null||i.seller); }
+function dedupeKey(inv){ return (inv.number||'')+'|'+(inv.sellerTaxId||''); }
+function dedupeList(list){
+  const seen=new Set(),kept=[],dups=[];
+  for(const inv of list){ const k=dedupeKey(inv);
+    if(inv.number&&seen.has(k)) dups.push(inv); else { if(inv.number) seen.add(k); kept.push(inv); } }
+  return {kept,dups};
+}
+function summarize(list){
+  const s={count:list.length,amount:0,tax:0,total:0,byMonth:{},bySeller:{},byType:{},warnCount:0};
+  for(const i of list){
+    s.amount+=i.amount||0; s.tax+=i.tax||0; s.total+=i.total||0;
+    if(i.warnings&&i.warnings.length) s.warnCount++;
+    const mo=(i.date||'未知').slice(0,7); s.byMonth[mo]=(s.byMonth[mo]||0)+(i.total||0);
+    const se=i.seller||'未知销售方'; s.bySeller[se]=(s.bySeller[se]||0)+(i.total||0);
+    const ty=i.type||'未知类型'; s.byType[ty]=(s.byType[ty]||0)+1;
+  }
+  for(const k of ['amount','tax','total']) s[k]=Math.round(s[k]*100)/100;
+  s.avg=s.count?Math.round(s.total/s.count*100)/100:0;
+  return s;
+}
+const COLUMNS=[['number','发票号码'],['code','发票代码'],['date','开票日期'],['type','发票类型'],
+ ['buyer','购买方名称'],['buyerTaxId','购买方税号'],['seller','销售方名称'],['sellerTaxId','销售方税号'],
+ ['amount','金额(不含税)'],['tax','税额'],['total','价税合计'],['rate','税率(%)'],['checkCode','校验码']];
+function csvEscape(v){ v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function toCSV(list){
+  const rows=[COLUMNS.map(c=>c[1]).join(',')];
+  for(const i of list) rows.push(COLUMNS.map(c=>csvEscape(i[c[0]])).join(','));
+  const s=summarize(list);
+  rows.push(['合计','','','','','','','',s.amount.toFixed(2),s.tax.toFixed(2),s.total.toFixed(2),'',''].join(','));
+  return '\ufeff'+rows.join('\r\n');
+}
+function xmlEscape(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toExcelXML(list){
+  const cell=(v,num)=>'<Cell><Data ss:Type="'+(num?'Number':'String')+'">'+xmlEscape(v)+'</Data></Cell>';
+  let rows='<Row>'+COLUMNS.map(c=>cell(c[1])).join('')+'</Row>';
+  for(const i of list) rows+='<Row>'+COLUMNS.map(c=>{
+    const v=i[c[0]]; const isNum=['amount','tax','total','rate'].includes(c[0])&&v!=null;
+    return cell(isNum?Number(v).toFixed(2):(v==null?'':v),isNum); }).join('')+'</Row>';
+  const s=summarize(list);
+  rows+='<Row>'+cell('合计')+'<Cell/><Cell/><Cell/><Cell/><Cell/><Cell/><Cell/>'
+       +cell(s.amount.toFixed(2),1)+cell(s.tax.toFixed(2),1)+cell(s.total.toFixed(2),1)+'<Cell/><Cell/></Row>';
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n'
+    +'<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">'
+    +'<Worksheet ss:Name="发票台账"><Table>'+rows+'</Table></Worksheet></Workbook>';
+}
+// Minimal local PDF text-layer extraction (uncompressed + FlateDecode streams, Tj/TJ strings).
+function decodePdfString(s){
+  s=s.replace(/\\([nrtbf()\\])/g,(m,c)=>({n:'\n',r:'\r',t:'\t',b:'\b',f:'\f','(':'(',')':')','\\':'\\'}[c]));
+  s=s.replace(/\\([0-7]{1,3})/g,(m,o)=>String.fromCharCode(parseInt(o,8)));
+  if(s.length>=2&&s.charCodeAt(0)===0xFE&&s.charCodeAt(1)===0xFF){
+    let out=''; for(let i=2;i+1<s.length;i+=2) out+=String.fromCharCode((s.charCodeAt(i)<<8)|s.charCodeAt(i+1)); return out;
+  }
+  return s;
+}
+function extractTextFromContentStream(content){
+  let out='';
+  const re=/\((?:\\.|[^()\\])*\)\s*Tj|\[(?:[^\]])*\]\s*TJ|<([0-9A-Fa-f\s]+)>\s*Tj|\bT[dD*]\b|\bET\b/g;
+  let m;
+  while((m=re.exec(content))){
+    const tok=m[0];
+    if(tok.endsWith('Tj')&&tok.startsWith('(')) out+=decodePdfString(tok.slice(1,tok.lastIndexOf(')')));
+    else if(tok.endsWith('TJ')){
+      const parts=[...tok.matchAll(/\((?:\\.|[^()\\])*\)/g)];
+      out+=parts.map(p=>decodePdfString(p[0].slice(1,-1))).join('');
+    } else if(m[1]){
+      const hex=m[1].replace(/\s/g,''); let s='';
+      for(let i=0;i+1<hex.length;i+=2) s+=String.fromCharCode(parseInt(hex.substr(i,2),16));
+      out+=decodePdfString(s);
+    } else out+='\n';
+  }
+  return out;
+}
+async function extractPdfText(arrayBuffer){
+  const bytes=new Uint8Array(arrayBuffer);
+  const latin=new TextDecoder('latin1').decode(bytes);
+  if(!latin.startsWith('%PDF')) throw new Error('不是 PDF 文件');
+  let text='';
+  const streamRe=/stream\r?\n([\s\S]*?)\r?\nendstream/g; let m;
+  while((m=streamRe.exec(latin))){
+    const raw=m[1];
+    if(/BT|Tj|TJ/.test(raw)&&/[\x20-\x7e]/.test(raw.slice(0,50))){ text+=extractTextFromContentStream(raw)+'\n'; continue; }
+    if(typeof DecompressionStream!=='undefined'){
+      try{
+        const start=latin.indexOf(raw,m.index);
+        const comp=bytes.slice(start,start+raw.length);
+        const ds=new DecompressionStream('deflate');
+        const buf=await new Response(new Blob([comp]).stream().pipeThrough(ds)).arrayBuffer();
+        const dec=new TextDecoder('latin1').decode(buf);
+        if(/Tj|TJ/.test(dec)) text+=extractTextFromContentStream(dec)+'\n';
+      }catch(e){/* not a flate text stream */}
+    }
+  }
+  return text;
+}
+// CORE END
+
+const SAMPLE=`电子发票（普通发票）
+发票号码：24312000000012345678
+开票日期：2026年12月01日
+购买方名称：欧少个人工作室
+纳税人识别号：91310115MA1K00000X
+销售方名称：上海云服务科技有限公司
+纳税人识别号：91310115MA1K11111A
+项目名称：云服务器服务费 税率：6%
+合 计 ¥1,000.00 ¥60.00
+价税合计（小写）¥1,060.00
+---
+增值税电子普通发票
+发票代码：031002300111
+发票号码：12345678
+开票日期：2026-12-05
+购买方名称：欧少个人工作室
+销售方名称：北京办公用品有限公司
+纳税人识别号：91110108MA0022222B
+合计金额：¥200.00 合计税额：¥26.00 税率：13%
+价税合计（小写）¥226.00
+---
+电子发票（普通发票）
+发票号码：24312000000012345678
+开票日期：2026年12月01日
+销售方名称：上海云服务科技有限公司
+纳税人识别号：91310115MA1K11111A
+合 计 ¥1,000.00 ¥60.00
+价税合计（小写）¥1,060.00`;
+
+let ledger=[];
+try{ ledger=JSON.parse(localStorage.getItem('invoice-ledger')||'[]'); }catch(e){ ledger=[]; }
+let sortKey='date',sortAsc=true;
+const $=id=>document.getElementById(id);
+const fmt=n=>n==null?'—':'¥'+Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function save(){ try{ localStorage.setItem('invoice-ledger',JSON.stringify(ledger)); }catch(e){} }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function render(){
+  const q=$('search').value.trim();
+  const {dups}=dedupeList(ledger);
+  const dupKeys=new Set(dups.map(dedupeKey));
+  let rows=ledger.filter(i=>!q||[i.number,i.seller,i.buyer].join(' ').includes(q));
+  rows=[...rows].sort((a,b)=>{ const x=a[sortKey],y=b[sortKey];
+    const c=(typeof x==='number'&&typeof y==='number')?x-y:String(x||'').localeCompare(String(y||''));
+    return sortAsc?c:-c; });
+  $('tbody').innerHTML=rows.map(i=>{
+    const idx=ledger.indexOf(i); const isDup=i.number&&dupKeys.has(dedupeKey(i))&&ledger.findIndex(j=>dedupeKey(j)===dedupeKey(i))!==idx;
+    return '<tr class="'+(isDup?'dup':'')+'"><td>'+esc(i.number||'—')+'</td><td>'+esc(i.date||'—')+'</td><td>'+esc(i.type||'—')+'</td>'
+      +'<td>'+esc(i.seller||'—')+(i.sellerTaxId?'<span class="flag" style="color:var(--mut)">'+esc(i.sellerTaxId)+'</span>':'')+'</td>'
+      +'<td>'+esc(i.buyer||'—')+'</td><td class="num">'+fmt(i.amount)+'</td><td class="num">'+fmt(i.tax)+'</td>'
+      +'<td class="num"><b>'+fmt(i.total)+'</b></td><td class="num">'+(i.rate==null?'—':i.rate+'%')+'</td>'
+      +'<td>'+(isDup?'<span class="flag">重复发票</span>':'')+(i.warnings||[]).map(w=>'<span class="flag">'+esc(w)+'</span>').join('')+'</td>'
+      +'<td><button class="danger small" data-del="'+idx+'">删</button></td></tr>';
+  }).join('')||'<tr><td colspan="11" class="mut">暂无发票，先在上方粘贴解析或载入示例。</td></tr>';
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ ledger.splice(+b.dataset.del,1); save(); render(); });
+  const s=summarize(ledger);
+  $('countLabel').textContent=ledger.length?('· 共 '+ledger.length+' 张'):'';
+  $('stats').innerHTML=[['发票张数',s.count],['金额合计',fmt(s.amount)],['税额合计',fmt(s.tax)],
+    ['价税合计',fmt(s.total)],['平均每张',fmt(s.avg)],['异常提醒',s.warnCount+' 张']]
+    .map(([k,v])=>'<div class="stat"><div class="v">'+v+'</div><div class="k">'+k+'</div></div>').join('');
+  const list=(obj,limit)=>Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,limit||99)
+    .map(([k,v])=>esc(k)+'：<b>'+fmt(v)+'</b>').join('<br>')||'暂无数据';
+  $('byMonth').innerHTML=list(s.byMonth); $('bySeller').innerHTML=list(s.bySeller,5);
+}
+function addInvoices(invs,sourceLabel){
+  const existing=new Set(ledger.filter(i=>i.number).map(dedupeKey));
+  let added=0,skipped=0;
+  for(const inv of invs){
+    if(inv.number&&existing.has(dedupeKey(inv))){ skipped++; continue; }
+    if(inv.number) existing.add(dedupeKey(inv));
+    ledger.push(inv); added++;
+  }
+  save(); render();
+  return {added,skipped};
+}
+function showMsg(html){ $('msg').innerHTML=html; }
+
+$('parseBtn').onclick=()=>{
+  const invs=parseInvoices($('input').value);
+  if(!invs.length){ showMsg('<span class="bad">没识别到发票。请确认粘贴的是发票文本（含发票号码或价税合计），扫描件需先 OCR。</span>'); return; }
+  const {added,skipped}=addInvoices(invs);
+  showMsg('<span class="ok">✅ 解析 '+invs.length+' 张，加入台账 '+added+' 张'+(skipped?'，跳过重复 '+skipped+' 张':'')+'。</span>');
+};
+$('sampleBtn').onclick=()=>{ $('input').value=SAMPLE; $('parseBtn').click(); };
+$('clearInputBtn').onclick=()=>{ $('input').value=''; showMsg(''); };
+$('search').oninput=render;
+document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{
+  if(sortKey===th.dataset.k) sortAsc=!sortAsc; else { sortKey=th.dataset.k; sortAsc=true; } render();
+});
+$('dedupeBtn').onclick=()=>{
+  const {kept,dups}=dedupeList(ledger); ledger=kept; save(); render();
+  showMsg('<span class="ok">已删除重复行 '+dups.length+' 张。</span>');
+};
+$('clearBtn').onclick=()=>{ if(confirm('确定清空全部台账？建议先导出。')){ ledger=[]; save(); render(); } };
+function download(name,content,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type})); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$('csvBtn').onclick=()=>ledger.length?download('发票台账.csv',toCSV(ledger),'text/csv;charset=utf-8'):alert('台账为空');
+$('xlsBtn').onclick=()=>ledger.length?download('发票台账.xls',toExcelXML(ledger),'application/vnd.ms-excel'):alert('台账为空');
+
+async function handleFiles(fileList){
+  const notes=[];
+  for(const f of fileList){
+    try{
+      if(/\.pdf$/i.test(f.name)){
+        const text=await extractPdfText(await f.arrayBuffer());
+        const invs=parseInvoices(text);
+        if(invs.length){ const r=addInvoices(invs); notes.push('✅ '+f.name+'：加入 '+r.added+' 张'+(r.skipped?'，重复跳过 '+r.skipped:'')+'。'); }
+        else notes.push('⚠️ '+f.name+'：PDF 文本层提取不到发票字段（可能是扫描件或特殊字体编码）。请在阅读器里全选复制文本后粘贴，或先 OCR。');
+      }else{
+        const invs=parseInvoices(await f.text());
+        if(invs.length){ const r=addInvoices(invs); notes.push('✅ '+f.name+'：加入 '+r.added+' 张'+(r.skipped?'，重复跳过 '+r.skipped:'')+'。'); }
+        else notes.push('⚠️ '+f.name+'：没识别到发票字段。');
+      }
+    }catch(e){ notes.push('❌ '+f.name+'：'+e.message); }
+  }
+  showMsg(notes.map(esc).join('\n'));
+}
+$('files').onchange=e=>handleFiles(e.target.files);
+const drop=$('drop');
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>handleFiles(e.dataTransfer.files));
+render();
+</script>
+</body>
+</html>
