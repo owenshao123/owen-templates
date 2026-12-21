@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Palette Generator &amp; Image Color Extractor — Owen Templates</title>
+<meta name="description" content="Free online color palette generator and image color extractor. Extract colors from any image, generate complementary, analogous, triadic and monochromatic palettes, check WCAG contrast ratios, and export CSS variables, Tailwind config or JSON. 100% local — your images never leave your browser.">
+<meta name="keywords" content="color palette generator, image color extractor, color picker from image, WCAG contrast checker, complementary colors, triadic palette, CSS variables, Tailwind colors">
+<meta name="author" content="Owen Templates">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Owen Templates">
+<meta property="og:title" content="Color Palette Generator &amp; Image Color Extractor">
+<meta property="og:description" content="Extract palettes from images, generate harmonious color schemes, check WCAG contrast, and export CSS / Tailwind / JSON. Free, private, 100% in your browser.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Color Palette Generator &amp; Image Color Extractor — Owen Templates">
+<meta name="twitter:description" content="Extract colors from images, generate palettes, check contrast, export CSS variables. 100% local and private.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Color Palette Generator & Image Color Extractor","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},{"@type":"Offer","price":"9","priceCurrency":"USD","name":"Pro (one-time)"}],"author":{"@type":"Organization","name":"Owen Templates","url":"https://owentemplates.com"}}
+</script>
+<style>
+:root{
+  --bg:#0b1020; --bg2:#0f1730; --card:#141d38; --card2:#1a2547; --line:#27335c;
+  --text:#eef2ff; --muted:#9aa7cc; --accent:#6d8dff; --accent2:#22d3ee;
+  --good:#34d399; --bad:#fb7185; --warn:#fbbf24; --radius:16px;
+  --shadow:0 18px 44px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(900px 480px at 12% -8%,rgba(109,141,255,.28),transparent 60%),
+    radial-gradient(820px 460px at 92% 0%,rgba(34,211,238,.18),transparent 60%),
+    radial-gradient(700px 520px at 50% 108%,rgba(236,72,153,.14),transparent 60%),
+    var(--bg);
+  color:var(--text); line-height:1.55; min-height:100vh;
+}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+
+/* language toggle — fixed top-right */
+.lang-toggle{
+  position:fixed;top:14px;right:16px;z-index:200;display:flex;align-items:center;gap:2px;
+  background:rgba(15,23,48,.88);border:1px solid var(--line);border-radius:999px;padding:4px 6px;
+  backdrop-filter:blur(8px);box-shadow:var(--shadow);font-size:13px;color:var(--muted);
+}
+.lang-toggle button{background:none;border:0;color:var(--muted);padding:3px 9px;border-radius:999px;font-weight:600}
+.lang-toggle button.active{background:var(--accent);color:#fff}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 70px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand .dots{display:flex}
+.brand .dots i{width:15px;height:15px;border-radius:50%;display:block;margin-left:-5px;border:2px solid var(--bg)}
+.brand .dots i:first-child{margin-left:0}
+nav.main{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px;padding-right:118px}
+nav.main a{color:var(--muted);font-weight:600}
+nav.main a:hover{color:var(--text);text-decoration:none}
+
+.hero{text-align:center;padding:44px 0 30px}
+.hero h1{font-size:clamp(30px,5.4vw,50px);line-height:1.14;letter-spacing:-.02em;font-weight:850}
+.hero h1 .grad{background:linear-gradient(92deg,#6d8dff,#22d3ee 45%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--muted);max-width:680px;margin:16px auto 0;font-size:17px}
+.badges{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.badges span{border:1px solid var(--line);background:rgba(20,29,56,.75);color:var(--muted);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:600}
+.badges b{color:var(--good)}
+
+section.card{
+  background:linear-gradient(180deg,rgba(26,37,71,.72),rgba(20,29,56,.9));
+  border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-top:24px;box-shadow:var(--shadow);
+}
+section.card h2{font-size:23px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+section.card h2 .step{font-size:12px;background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;letter-spacing:.06em}
+section.card .desc{color:var(--muted);margin:7px 0 18px;max-width:780px}
+
+/* dropzone */
+.dropzone{
+  border:2px dashed #3a4a82;border-radius:var(--radius);padding:34px 20px;text-align:center;
+  background:rgba(11,16,32,.45);transition:border-color .15s,background .15s;cursor:pointer;
+}
+.dropzone:hover,.dropzone.drag{border-color:var(--accent2);background:rgba(34,211,238,.07)}
+.dropzone .big{font-size:17px;font-weight:750}
+.dropzone .small{color:var(--muted);font-size:13.5px;margin-top:5px}
+.drop-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.preview-row{display:none;gap:18px;align-items:flex-start;margin-top:18px;flex-wrap:wrap}
+.preview-row.show{display:flex}
+.preview-row img{max-width:240px;max-height:180px;border-radius:12px;border:1px solid var(--line);object-fit:contain;background:#fff2}
+.preview-meta{color:var(--muted);font-size:14px}
+.preview-meta b{color:var(--text)}
+
+/* buttons & inputs */
+.btn{
+  border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:11px;
+  padding:9px 17px;font-weight:700;font-size:14.5px;transition:transform .08s,background .15s,border-color .15s;
+}
+.btn:hover{border-color:var(--accent);background:#212f59}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(92deg,#4f6df5,#0ea5c6);border-color:transparent;color:#fff}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.gold{background:linear-gradient(92deg,#f59e0b,#ec4899);border-color:transparent;color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.small{padding:6px 12px;font-size:13.5px;border-radius:9px}
+kbd{background:#0b1020;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 7px;font-size:12px;font-family:inherit}
+
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12.5px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.color-input{display:flex;align-items:center;gap:9px}
+input[type=color]{
+  width:52px;height:42px;border:1px solid var(--line);border-radius:11px;background:var(--card2);
+  padding:4px;cursor:pointer;
+}
+input[type=text],select{
+  background:#0d1530;border:1px solid var(--line);color:var(--text);border-radius:11px;
+  padding:10px 13px;font-size:15px;min-height:42px;
+}
+input[type=text].hex{width:118px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase}
+input[type=text].invalid{border-color:var(--bad)}
+select{min-width:196px;cursor:pointer}
+
+/* palette swatches */
+.palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px;margin-top:20px}
+.swatch{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0d1530;display:flex;flex-direction:column}
+.swatch .block{
+  height:112px;border:0;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+  padding:11px 13px;text-align:left;position:relative;transition:filter .12s;
+}
+.swatch .block:hover{filter:brightness(1.07)}
+.swatch .block .hexbig{font-weight:850;font-size:19px;letter-spacing:.02em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.swatch .block .hint{font-size:11.5px;opacity:.82;font-weight:600}
+.swatch .share{
+  position:absolute;top:9px;left:10px;background:rgba(0,0,0,.42);color:#fff;border-radius:999px;
+  padding:1px 9px;font-size:12px;font-weight:800;
+}
+.swatch .lockbtn{
+  position:absolute;top:8px;right:9px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.38);color:#fff;
+  border-radius:999px;padding:2px 10px;font-size:12px;font-weight:750;
+}
+.swatch .lockbtn.locked{background:#f59e0b;border-color:#f59e0b;color:#1c1206}
+.swatch .meta{padding:9px 11px 11px;display:flex;flex-direction:column;gap:5px}
+.copyrow{
+  display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;text-align:left;
+  background:rgba(255,255,255,.035);border:1px solid transparent;border-radius:8px;color:var(--text);
+  padding:4px 8px;font-size:12.8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.copyrow:hover{border-color:var(--line);background:rgba(255,255,255,.07)}
+.copyrow .k{color:var(--muted);font-family:inherit;font-weight:800;font-size:11px;letter-spacing:.06em}
+.empty-note{color:var(--muted);font-size:14px;margin-top:14px}
+
+/* shades / tints */
+.scale{margin-top:20px}
+.scale h3{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px}
+.scale .row{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.scale .cell{border:1px solid var(--line);border-radius:10px;height:56px;position:relative;overflow:hidden;padding:0}
+.scale .cell span{
+  position:absolute;left:0;right:0;bottom:0;font-size:10.5px;font-weight:750;padding:2px 0;text-align:center;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:rgba(0,0,0,.28);color:#fff;
+}
+
+/* contrast */
+.contrast-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:end}
+.swap{align-self:center;margin-top:22px}
+.quickdots{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.quickdots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);padding:0}
+.quickdots button:hover{border-color:#fff}
+.ratio-row{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.ratio-num{font-size:52px;font-weight:880;letter-spacing:-.02em;line-height:1}
+.ratio-num small{font-size:20px;color:var(--muted);font-weight:700}
+.verdict{color:var(--muted);max-width:420px}
+.verdict b{color:var(--text)}
+.wcag{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.wcag .cell{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:rgba(11,16,32,.45)}
+.wcag .cell .t{font-weight:800;font-size:14.5px}
+.wcag .cell .req{color:var(--muted);font-size:12.5px;margin:2px 0 8px}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:850}
+.pill.pass{background:rgba(52,211,153,.16);color:var(--good);border:1px solid rgba(52,211,153,.5)}
+.pill.fail{background:rgba(251,113,133,.13);color:var(--bad);border:1px solid rgba(251,113,133,.5)}
+.preview-box{margin-top:18px;border-radius:14px;border:1px solid var(--line);padding:22px 24px;transition:background .15s,color .15s}
+.preview-box .large{font-size:27px;font-weight:800;line-height:1.25}
+.preview-box .normal{font-size:15.5px;margin-top:9px;max-width:640px}
+.preview-box .small-t{font-size:12.5px;margin-top:9px;opacity:.9}
+
+/* export */
+.tabs{display:flex;gap:9px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#0d1530;color:var(--muted);border-radius:999px;padding:7px 17px;font-weight:750;font-size:14px}
+.tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.export-dots{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:14px 0 4px;color:var(--muted);font-size:13.5px}
+.export-dots i{width:22px;height:22px;border-radius:7px;display:block;border:1px solid var(--line)}
+pre.code{
+  background:#080d1e;border:1px solid var(--line);border-radius:13px;padding:17px 19px;margin-top:13px;
+  overflow-x:auto;font-size:13.8px;line-height:1.65;color:#c7d6ff;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;
+}
+.export-actions{display:flex;gap:11px;align-items:center;flex-wrap:wrap;margin-top:15px}
+.remaining{color:var(--muted);font-size:13.5px}
+.remaining b{color:var(--warn)}
+.remaining b.pro{color:var(--good)}
+
+/* pricing */
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.plan{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:rgba(11,16,32,.45);display:flex;flex-direction:column}
+.plan.pro{border-color:#8a5a12;background:linear-gradient(180deg,rgba(245,158,11,.10),rgba(236,72,153,.07))}
+.plan h3{font-size:17px}
+.plan .price{font-size:40px;font-weight:880;margin:8px 0 2px}
+.plan .price small{font-size:14px;color:var(--muted);font-weight:650}
+.plan ul{list-style:none;margin:14px 0 20px;color:var(--muted);display:flex;flex-direction:column;gap:8px;font-size:14.5px;flex:1}
+.plan ul li::before{content:"✓ ";color:var(--good);font-weight:900}
+.plan ul li.no::before{content:"— ";color:var(--muted)}
+
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:34px 10px 0;line-height:1.8}
+
+/* toast + modal */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);z-index:300;opacity:0;pointer-events:none;
+  background:#101a38;border:1px solid var(--accent);color:var(--text);border-radius:12px;padding:11px 20px;
+  font-weight:700;font-size:14.5px;box-shadow:var(--shadow);transition:transform .22s,opacity .22s;max-width:92vw;text-align:center;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.modal-back{
+  position:fixed;inset:0;background:rgba(4,7,17,.72);z-index:250;display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal-back.show{display:flex}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:440px;width:100%;padding:28px;box-shadow:var(--shadow);text-align:center}
+.modal h3{font-size:21px;margin-bottom:10px}
+.modal p{color:var(--muted);margin-bottom:12px}
+.modal .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+
+@media (max-width:760px){
+  nav.main{padding-right:0}
+  .contrast-grid{grid-template-columns:1fr}
+  .swap{margin:0;justify-self:start}
+  .pricing{grid-template-columns:1fr}
+  section.card{padding:20px 16px}
+  .scale .row{grid-template-columns:repeat(4,1fr)}
+  .ratio-num{font-size:42px}
+  input[type=text].hex{width:104px}
+  select{min-width:0;width:100%}
+  .field{flex:1 1 150px}
+}
+</style>
+</head>
+<body>
+
+<div class="lang-toggle" role="group" aria-label="Language / 语言">
+  <button id="langZh" type="button">中文</button><span>|</span><button id="langEn" type="button">EN</button>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://owentemplates.com">
+      <span class="dots"><i style="background:#2563eb"></i><i style="background:#06b6d4"></i><i style="background:#22c55e"></i><i style="background:#f59e0b"></i><i style="background:#ec4899"></i></span>
+      Owen Templates
+    </a>
+    <nav class="main">
+      <a href="#extract" data-i18n="navExtract">Extract</a>
+      <a href="#generator" data-i18n="navGenerator">Generator</a>
+      <a href="#contrast" data-i18n="navContrast">Contrast</a>
+      <a href="#export" data-i18n="navExport">Export</a>
+      <a href="#pricing" data-i18n="navPricing">Pricing</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1><span data-i18n="heroTitle1">Color palettes,</span> <span class="grad" data-i18n="heroTitle2">extracted &amp; generated</span></h1>
+    <p class="sub" data-i18n="heroSub">Pull the dominant colors out of any image, generate harmonious schemes from a base color, verify WCAG contrast, and export ready-to-paste CSS, Tailwind or JSON.</p>
+    <div class="badges">
+      <span><b>●</b> <span data-i18n="badgeLocal">100% local — images never leave your browser</span></span>
+      <span data-i18n="badgeFree">Free core tools, unlimited</span>
+      <span data-i18n="badgeNoSignup">No sign-up</span>
+    </div>
+  </div>
+
+  <!-- 1. Extract -->
+  <section class="card" id="extract">
+    <h2><span class="step">01</span> <span data-i18n="extractTitle">Extract palette from an image</span></h2>
+    <p class="desc" data-i18n="extractDesc">Drop a photo, screenshot or logo and we will quantize its pixels locally to find the dominant colors and how much of the image each one covers. The extracted palette becomes your current palette for export.</p>
+    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload image">
+      <div class="big" data-i18n="dropBig">Drag &amp; drop an image here</div>
+      <div class="small" data-i18n="dropSmall">or click to choose a file · you can also paste an image (Ctrl/⌘+V) · PNG, JPG, WebP, GIF</div>
+      <div class="drop-actions">
+        <button class="btn primary small" id="pickBtn" type="button" data-i18n="chooseFile">Choose image</button>
+        <button class="btn small" id="sampleBtn" type="button" data-i18n="trySample">Try a sample gradient</button>
+      </div>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" hidden>
+    <div class="preview-row" id="previewRow">
+      <img id="previewImg" alt="">
+      <div class="preview-meta" id="previewMeta"></div>
+    </div>
+    <div class="palette" id="extractGrid"></div>
+    <p class="empty-note" id="extractEmpty" data-i18n="extractEmpty">No image yet — the palette below is a starter palette you can already copy and export.</p>
+  </section>
+
+  <!-- 2. Generator -->
+  <section class="card" id="generator">
+    <h2><span class="step">02</span> <span data-i18n="genTitle">Palette generator</span></h2>
+    <p class="desc" data-i18n="genDesc">Pick a base color and a harmony rule, or roll a random palette. Lock the colors you love, then keep randomizing the rest.</p>
+    <div class="controls">
+      <div class="field">
+        <label for="basePicker" data-i18n="baseColor">Base color</label>
+        <div class="color-input">
+          <input type="color" id="basePicker" value="#2563eb">
+          <input type="text" class="hex" id="baseHex" value="#2563EB" spellcheck="false" aria-label="Base color hex">
+        </div>
+      </div>
+      <div class="field">
+        <label for="schemeSelect" data-i18n="scheme">Harmony</label>
+        <select id="schemeSelect">
+          <option value="complementary" data-i18n="schemeComplementary">Complementary</option>
+          <option value="analogous" data-i18n="schemeAnalogous">Analogous</option>
+          <option value="triadic" data-i18n="schemeTriadic">Triadic</option>
+          <option value="split" data-i18n="schemeSplit">Split-complementary</option>
+          <option value="monochromatic" data-i18n="schemeMono">Monochromatic</option>
+          <option value="shades" data-i18n="schemeShades">Shades &amp; tints scale</option>
+        </select>
+      </div>
+      <button class="btn primary" id="generateBtn" type="button" data-i18n="generate">Generate</button>
+      <button class="btn" id="randomBtn" type="button"><span data-i18n="random">🎲 Random palette</span></button>
+      <span class="remaining"><span data-i18n="spaceHint">Press</span> <kbd>Space</kbd> <span data-i18n="spaceHint2">to randomize</span></span>
+    </div>
+
+    <div class="palette" id="paletteGrid"></div>
+
+    <div class="scale">
+      <h3 data-i18n="shadesTitle">Shades (base + black)</h3>
+      <div class="row" id="shadesRow"></div>
+    </div>
+    <div class="scale">
+      <h3 data-i18n="tintsTitle">Tints (base + white)</h3>
+      <div class="row" id="tintsRow"></div>
+    </div>
+  </section>
+
+  <!-- 3. Contrast -->
+  <section class="card" id="contrast">
+    <h2><span class="step">03</span> <span data-i18n="contrastTitle">WCAG contrast checker</span></h2>
+    <p class="desc" data-i18n="contrastDesc">Check text/background pairs against WCAG 2.1 AA and AAA requirements using the official relative-luminance formula.</p>
+    <div class="contrast-grid">
+      <div class="field">
+        <label for="fgPicker" data-i18n="fgLabel">Text color</label>
+        <div class="color-input">
+          <input type="color" id="fgPicker" value="#0f172a">
+          <input type="text" class="hex" id="fgHex" value="#0F172A" spellcheck="false" aria-label="Text color hex">
+        </div>
+        <div class="quickdots" id="fgDots"></div>
+      </div>
+      <button class="btn swap" id="swapBtn" type="button" data-i18n="swap">⇄ Swap</button>
+      <div class="field">
+        <label for="bgPicker" data-i18n="bgLabel">Background color</label>
+        <div class="color-input">
+          <input type="color" id="bgPicker" value="#ffffff">
+          <input type="text" class="hex" id="bgHex" value="#FFFFFF" spellcheck="false" aria-label="Background color hex">
+        </div>
+        <div class="quickdots" id="bgDots"></div>
+      </div>
+    </div>
+
+    <div class="ratio-row">
+      <div class="ratio-num"><span id="ratioNum">—</span><small> : 1</small></div>
+      <p class="verdict" id="verdict"></p>
+    </div>
+    <div class="wcag" id="wcagGrid"></div>
+    <div class="preview-box" id="contrastPreview">
+      <div class="large" data-i18n="previewLarge">Large text — The quick brown fox</div>
+      <div class="normal" data-i18n="previewNormal">Normal text. Good contrast keeps body copy readable for everyone, including people with low vision, in bright sunlight, and on cheap screens.</div>
+      <div class="small-t" data-i18n="previewSmall">Small text 12.5px — captions, footnotes and legal lines live here.</div>
+    </div>
+  </section>
+
+  <!-- 4. Export -->
+  <section class="card" id="export">
+    <h2><span class="step">04</span> <span data-i18n="exportTitle">Export your palette</span></h2>
+    <p class="desc" data-i18n="exportDesc">Copy or download the current palette as CSS custom properties, a Tailwind config snippet, or JSON. Free plan includes 3 exports per day; Pro is unlimited.</p>
+    <div class="tabs" role="tablist">
+      <button type="button" data-format="css" class="active">CSS variables</button>
+      <button type="button" data-format="tailwind">Tailwind config</button>
+      <button type="button" data-format="json">JSON</button>
+    </div>
+    <div class="export-dots" id="exportDots"></div>
+    <pre class="code" id="exportCode"></pre>
+    <div class="export-actions">
+      <button class="btn primary" id="copyExportBtn" type="button" data-i18n="copyExport">Copy to clipboard</button>
+      <button class="btn" id="downloadExportBtn" type="button" data-i18n="downloadExport">Download file</button>
+      <span class="remaining" id="exportRemaining"></span>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="card" id="pricing">
+    <h2><span data-i18n="pricingTitle">Pricing</span></h2>
+    <p class="desc" data-i18n="pricingDesc">Everything you need to pick colors is free forever. Pro removes the daily export limit for a single one-time payment — no subscription.</p>
+    <div class="pricing">
+      <div class="plan">
+        <h3 data-i18n="freeName">Free</h3>
+        <div class="price">$0 <small data-i18n="freePer">forever</small></div>
+        <ul>
+          <li data-i18n="free1">Image palette extraction, unlimited</li>
+          <li data-i18n="free2">All harmony generators + random &amp; locks</li>
+          <li data-i18n="free3">WCAG contrast checker</li>
+          <li data-i18n="free4">Copy HEX / RGB / HSL, unlimited</li>
+          <li data-i18n="free5">3 exports per day (CSS / Tailwind / JSON)</li>
+        </ul>
+        <button class="btn" type="button" disabled data-i18n="freeBtn">Current plan</button>
+      </div>
+      <div class="plan pro">
+        <h3>⭐ Pro</h3>
+        <div class="price">$9 <small data-i18n="proPer">one-time, yours forever</small></div>
+        <ul>
+          <li data-i18n="pro1">Everything in Free</li>
+          <li data-i18n="pro2">Unlimited exports — CSS, Tailwind, JSON</li>
+          <li data-i18n="pro3">No daily limits, ever</li>
+          <li data-i18n="pro4">Support an independent maker</li>
+        </ul>
+        <button class="btn gold" id="upgradeBtn" type="button" data-i18n="upgradeBtn">Upgrade to Pro — $9</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span data-i18n="footerPrivacy">Privacy: extraction and generation run entirely in your browser. No image, color or file is uploaded anywhere.</span><br>
+    Owen Templates · <a href="https://owentemplates.com">owentemplates.com</a> · <a href="mailto:shaoouso@hotmail.com">shaoouso@hotmail.com</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-back" id="modalBack">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <p id="modalBody"></p>
+    <p><a href="mailto:shaoouso@hotmail.com">shaoouso@hotmail.com</a></p>
+    <div class="row">
+      <button class="btn gold" id="modalUpgradeBtn" type="button" data-i18n="upgradeBtn">Upgrade to Pro — $9</button>
+      <button class="btn" id="modalCloseBtn" type="button" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ================= config ================= */
+const CREEM_URL = 'https://www.creem.io/payment/prod_5LZHGLr6YM3B5uex9PMVH3';
+const CONTACT_EMAIL = 'shaoouso@hotmail.com';
+const FREE_EXPORTS_PER_DAY = 3;
+
+/* ================= color math (pure, node-testable) ================= */
+function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+function normalizeHex(input) {
+  if (typeof input !== 'string') return null;
+  let s = input.trim().replace(/^#/, '');
+  if (/^[0-9a-fA-F]{3}$/.test(s)) s = s.split('').map(c => c + c).join('');
+  if (!/^[0-9a-fA-F]{6}$/.test(s)) return null;
+  return '#' + s.toUpperCase();
+}
+function hexToRgb(hex) {
+  const n = normalizeHex(hex);
+  if (!n) return null;
+  return {
+    r: parseInt(n.slice(1, 3), 16),
+    g: parseInt(n.slice(3, 5), 16),
+    b: parseInt(n.slice(5, 7), 16)
+  };
+}
+function rgbToHex(r, g, b) {
+  const p = v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0').toUpperCase();
+  return '#' + p(r) + p(g) + p(b);
+}
+function rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  let h = 0, s = 0;
+  const d = max - min;
+  if (d !== 0) {
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) h = ((g - b) / d) % 6;
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h *= 60;
+    if (h < 0) h += 360;
+  }
+  return { h: h, s: s * 100, l: l * 100 };
+}
+function hslToRgb(h, s, l) {
+  h = ((h % 360) + 360) % 360;
+  s = clamp(s, 0, 100) / 100;
+  l = clamp(l, 0, 100) / 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = l - c / 2;
+  let r = 0, g = 0, b = 0;
+  if (h < 60) { r = c; g = x; }
+  else if (h < 120) { r = x; g = c; }
+  else if (h < 180) { g = c; b = x; }
+  else if (h < 240) { g = x; b = c; }
+  else if (h < 300) { r = x; b = c; }
+  else { r = c; b = x; }
+  return {
+    r: Math.round((r + m) * 255),
+    g: Math.round((g + m) * 255),
+    b: Math.round((b + m) * 255)
+  };
+}
+function hslToHex(h, s, l) {
+  const c = hslToRgb(h, s, l);
+  return rgbToHex(c.r, c.g, c.b);
+}
+function hexToHsl(hex) {
+  const c = hexToRgb(hex);
+  return c ? rgbToHsl(c.r, c.g, c.b) : null;
+}
+function formatRgb(hex) {
+  const c = hexToRgb(hex);
+  return 'rgb(' + c.r + ', ' + c.g + ', ' + c.b + ')';
+}
+function formatHsl(hex) {
+  const c = hexToHsl(hex);
+  return 'hsl(' + Math.round(c.h) + ', ' + Math.round(c.s) + '%, ' + Math.round(c.l) + '%)';
+}
+/* WCAG 2.1 relative luminance */
+function relativeLuminance(hex) {
+  const c = hexToRgb(hex);
+  const lin = v => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
+}
+function contrastRatio(hexA, hexB) {
+  const la = relativeLuminance(hexA), lb = relativeLuminance(hexB);
+  const hi = Math.max(la, lb), lo = Math.min(la, lb);
+  return (hi + 0.05) / (lo + 0.05);
+}
+function mixHex(hexA, hexB, t) {
+  const a = hexToRgb(hexA), b = hexToRgb(hexB);
+  return rgbToHex(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t);
+}
+function readableTextOn(hex) {
+  return contrastRatio(hex, '#FFFFFF') >= contrastRatio(hex, '#0B1020') ? '#FFFFFF' : '#0B1020';
+}
+
+/* harmony schemes — returns 5 hex colors (shades scale returns 7) */
+function generateScheme(baseHex, scheme) {
+  const base = normalizeHex(baseHex) || '#2563EB';
+  const hsl = hexToHsl(base);
+  const h = hsl.h, s = Math.max(hsl.s, 12), l = hsl.l;
+  const at = (dh, ds, dl) => hslToHex(h + dh, clamp(s + ds, 4, 100), clamp(l + dl, 8, 94));
+  switch (scheme) {
+    case 'analogous':
+      return [at(-44, 0, 6), at(-22, 0, -4), base, at(22, 0, -4), at(44, 0, 8)];
+    case 'triadic':
+      return [at(0, 0, -14), base, at(120, 0, 0), at(240, 0, 0), at(120, -8, 18)];
+    case 'split':
+      return [at(0, 0, -14), base, at(150, 0, 0), at(210, 0, 0), at(150, -8, 18)];
+    case 'monochromatic':
+      return [-30, -15, 0, 16, 32].map(dl => hslToHex(h, s, clamp(l + dl, 9, 93)));
+    case 'shades':
+      return [0.72, 0.5, 0.28, 0, 0.28, 0.52, 0.76].map((t, i) =>
+        i < 3 ? mixHex(base, '#000000', t) : (i === 3 ? base : mixHex(base, '#FFFFFF', t)));
+    case 'complementary':
+    default:
+      return [at(0, 0, -18), base, at(0, -6, 18), at(180, 0, 0), at(180, -6, -16)];
+  }
+}
+function shadesOf(baseHex, steps) {
+  steps = steps || 7;
+  const out = [];
+  for (let i = 0; i < steps; i++) out.push(mixHex(baseHex, '#000000', (i / (steps - 1)) * 0.85));
+  return out;
+}
+function tintsOf(baseHex, steps) {
+  steps = steps || 7;
+  const out = [];
+  for (let i = 0; i < steps; i++) out.push(mixHex(baseHex, '#FFFFFF', (i / (steps - 1)) * 0.85));
+  return out;
+}
+/* harmonious random palette; locked positions are preserved exactly */
+function generateRandomPalette(current, locks, rng) {
+  rng = rng || Math.random;
+  const count = (current && current.length) || 5;
+  const baseHue = rng() * 360;
+  const patterns = [
+    [0, 28, 56, 180, 208, 236, 90, 270],
+    [0, 120, 240, 60, 180, 300, 30, 210],
+    [0, 150, 210, 30, 180, 330, 90, 260],
+    [0, -32, 32, -64, 64, 180, 140, 220]
+  ];
+  const offsets = patterns[Math.floor(rng() * patterns.length) % patterns.length];
+  const sat = 52 + rng() * 34;
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    if (locks && locks[i] && current && normalizeHex(current[i])) {
+      out.push(normalizeHex(current[i]));
+    } else {
+      const light = 34 + ((i * 17 + Math.floor(rng() * 14)) % 38);
+      out.push(hslToHex(baseHue + offsets[i % offsets.length], clamp(sat + (rng() * 16 - 8), 30, 95), light));
+    }
+  }
+  return out;
+}
+
+/* image extraction: 4-bit-per-channel bucket quantization + bucket averaging.
+   data = RGBA pixel array (Uint8ClampedArray or plain array). Near-transparent
+   pixels (alpha < 128) are ignored. Returns top colors with % share. */
+function extractPaletteFromPixels(data, maxColors) {
+  maxColors = maxColors || 8;
+  const buckets = new Map();
+  let total = 0;
+  for (let i = 0; i + 3 < data.length; i += 4) {
+    const a = data[i + 3];
+    if (a < 128) continue;
+    const r = data[i], g = data[i + 1], b = data[i + 2];
+    const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+    let bk = buckets.get(key);
+    if (!bk) { bk = { r: 0, g: 0, b: 0, count: 0 }; buckets.set(key, bk); }
+    bk.r += r; bk.g += g; bk.b += b; bk.count++;
+    total++;
+  }
+  if (!total) return [];
+  const dist = (p, q) => Math.sqrt((p.r - q.r) ** 2 + (p.g - q.g) ** 2 + (p.b - q.b) ** 2);
+  /* bucket averages, then merge near-identical neighboring buckets (weighted)
+     so one real-world color split across a bucket boundary stays one cluster */
+  const clusters = [];
+  Array.from(buckets.values())
+    .map(bk => ({
+      r: bk.r / bk.count, g: bk.g / bk.count, b: bk.b / bk.count, count: bk.count
+    }))
+    .sort((x, y) => y.count - x.count)
+    .forEach(c => {
+      const near = clusters.find(k => dist(k, c) < 26);
+      if (near) {
+        const n = near.count + c.count;
+        near.r = (near.r * near.count + c.r * c.count) / n;
+        near.g = (near.g * near.count + c.g * c.count) / n;
+        near.b = (near.b * near.count + c.b * c.count) / n;
+        near.count = n;
+      } else {
+        clusters.push({ r: c.r, g: c.g, b: c.b, count: c.count });
+      }
+    });
+  const sorted = clusters
+    .map(c => ({
+      r: Math.round(c.r), g: Math.round(c.g), b: Math.round(c.b),
+      count: c.count, share: (c.count / total) * 100
+    }))
+    .sort((x, y) => y.count - x.count);
+  /* prefer visually distinct colors, then backfill if needed */
+  const picked = [];
+  for (const c of sorted) {
+    if (picked.length >= maxColors) break;
+    if (picked.every(p => dist(p, c) > 38)) picked.push(c);
+  }
+  if (picked.length < Math.min(maxColors, sorted.length)) {
+    for (const c of sorted) {
+      if (picked.length >= maxColors) break;
+      if (!picked.includes(c) && picked.every(p => dist(p, c) > 14)) picked.push(c);
+    }
+  }
+  return picked
+    .sort((x, y) => y.count - x.count)
+    .map(c => ({ hex: rgbToHex(c.r, c.g, c.b), r: c.r, g: c.g, b: c.b, count: c.count, share: c.share }));
+}
+
+/* export formatters (pure) */
+function formatCssExport(palette) {
+  const lines = palette.map((hex, i) => '  --color-' + (i + 1) + ': ' + normalizeHex(hex) + ';');
+  return ':root {\n' + lines.join('\n') + '\n}';
+}
+function formatTailwindExport(palette) {
+  const lines = palette.map((hex, i) => "          " + (i + 1) + ": '" + normalizeHex(hex) + "',");
+  return '/** @type {import(\'tailwindcss\').Config} */\nmodule.exports = {\n  theme: {\n    extend: {\n      colors: {\n        palette: {\n' +
+    lines.join('\n') + '\n        },\n      },\n    },\n  },\n};';
+}
+function formatJsonExport(palette) {
+  const items = palette.map(hex => {
+    const rgb = hexToRgb(hex), hsl = hexToHsl(hex);
+    return {
+      hex: normalizeHex(hex),
+      rgb: { r: rgb.r, g: rgb.g, b: rgb.b },
+      hsl: { h: Math.round(hsl.h), s: Math.round(hsl.s), l: Math.round(hsl.l) }
+    };
+  });
+  return JSON.stringify({ palette: items }, null, 2);
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    normalizeHex, hexToRgb, rgbToHex, rgbToHsl, hslToRgb, hslToHex, hexToHsl,
+    formatRgb, formatHsl, relativeLuminance, contrastRatio, mixHex,
+    generateScheme, shadesOf, tintsOf, generateRandomPalette,
+    extractPaletteFromPixels, formatCssExport, formatTailwindExport, formatJsonExport
+  };
+}
+
+/* ================= i18n ================= */
+const I18N = {
+  en: {
+    navExtract: 'Extract', navGenerator: 'Generator', navContrast: 'Contrast', navExport: 'Export', navPricing: 'Pricing',
+    heroTitle1: 'Color palettes,', heroTitle2: 'extracted & generated',
+    heroSub: 'Pull the dominant colors out of any image, generate harmonious schemes from a base color, verify WCAG contrast, and export ready-to-paste CSS, Tailwind or JSON.',
+    badgeLocal: '100% local — images never leave your browser', badgeFree: 'Free core tools, unlimited', badgeNoSignup: 'No sign-up',
+    extractTitle: 'Extract palette from an image',
+    extractDesc: 'Drop a photo, screenshot or logo and we will quantize its pixels locally to find the dominant colors and how much of the image each one covers. The extracted palette becomes your current palette for export.',
+    dropBig: 'Drag & drop an image here',
+    dropSmall: 'or click to choose a file · you can also paste an image (Ctrl/⌘+V) · PNG, JPG, WebP, GIF',
+    chooseFile: 'Choose image', trySample: 'Try a sample gradient',
+    extractEmpty: 'No image yet — the palette below is a starter palette you can already copy and export.',
+    genTitle: 'Palette generator',
+    genDesc: 'Pick a base color and a harmony rule, or roll a random palette. Lock the colors you love, then keep randomizing the rest.',
+    baseColor: 'Base color', scheme: 'Harmony',
+    schemeComplementary: 'Complementary', schemeAnalogous: 'Analogous', schemeTriadic: 'Triadic',
+    schemeSplit: 'Split-complementary', schemeMono: 'Monochromatic', schemeShades: 'Shades & tints scale',
+    generate: 'Generate', random: '🎲 Random palette', spaceHint: 'Press', spaceHint2: 'to randomize',
+    shadesTitle: 'Shades (base + black)', tintsTitle: 'Tints (base + white)',
+    contrastTitle: 'WCAG contrast checker',
+    contrastDesc: 'Check text/background pairs against WCAG 2.1 AA and AAA requirements using the official relative-luminance formula.',
+    fgLabel: 'Text color', bgLabel: 'Background color', swap: '⇄ Swap',
+    previewLarge: 'Large text — The quick brown fox',
+    previewNormal: 'Normal text. Good contrast keeps body copy readable for everyone, including people with low vision, in bright sunlight, and on cheap screens.',
+    previewSmall: 'Small text 12.5px — captions, footnotes and legal lines live here.',
+    exportTitle: 'Export your palette',
+    exportDesc: 'Copy or download the current palette as CSS custom properties, a Tailwind config snippet, or JSON. Free plan includes 3 exports per day; Pro is unlimited.',
+    copyExport: 'Copy to clipboard', downloadExport: 'Download file',
+    pricingTitle: 'Pricing',
+    pricingDesc: 'Everything you need to pick colors is free forever. Pro removes the daily export limit for a single one-time payment — no subscription.',
+    freeName: 'Free', freePer: 'forever',
+    free1: 'Image palette extraction, unlimited', free2: 'All harmony generators + random & locks',
+    free3: 'WCAG contrast checker', free4: 'Copy HEX / RGB / HSL, unlimited',
+    free5: '3 exports per day (CSS / Tailwind / JSON)', freeBtn: 'Current plan',
+    proPer: 'one-time, yours forever', pro1: 'Everything in Free',
+    pro2: 'Unlimited exports — CSS, Tailwind, JSON', pro3: 'No daily limits, ever',
+    pro4: 'Support an independent maker', upgradeBtn: 'Upgrade to Pro — $9',
+    footerPrivacy: 'Privacy: extraction and generation run entirely in your browser. No image, color or file is uploaded anywhere.',
+    close: 'Close',
+    clickCopy: 'click to copy', copied: 'Copied', lock: 'Lock', locked: '🔒 Locked',
+    ofImage: 'of image', colorsFound: 'colors found', sampled: 'pixels sampled',
+    sampleName: 'Sample gradient (generated locally)',
+    notImage: 'That file is not an image. Please choose a PNG, JPG, WebP or GIF.',
+    extractFail: 'Could not read that image. Try another file.',
+    noColors: 'No opaque colors found in that image.',
+    aaNormal: 'AA · normal text', aaLarge: 'AA · large text', aaaNormal: 'AAA · normal text', aaaLarge: 'AAA · large text',
+    req45: 'requires ≥ 4.5 : 1', req3: 'requires ≥ 3 : 1', req7: 'requires ≥ 7 : 1',
+    pass: 'PASS', fail: 'FAIL',
+    verdictGreat: 'Excellent — passes even AAA for normal text.',
+    verdictGood: 'Good — passes AA for normal text, comfortable for body copy.',
+    verdictLargeOnly: 'Only suitable for large text, headings and UI graphics.',
+    verdictPoor: 'Too low — this pair will be hard to read. Darken the text or lighten the background (or vice versa).',
+    currentPalette: 'Current palette:',
+    exportsLeft: 'free exports left today', exportsUnlimited: 'Pro active — unlimited exports',
+    exportCopied: 'Export copied to clipboard', exportDownloaded: 'Export file downloaded',
+    limitTitle: 'Daily free export limit reached',
+    limitBody: 'You have used your 3 free exports for today. Upgrade to Pro for unlimited CSS / Tailwind / JSON exports — $9 one-time, no subscription. Your limit resets tomorrow, and copying individual colors stays free and unlimited.',
+    comingSoonTitle: 'Pro is coming soon',
+    comingSoonBody: 'Checkout is not live yet. Email us and we will let you know the moment Pro opens — early supporters get the $9 one-time price locked in.',
+    proActive: '⭐ Pro active — thank you!',
+    invalidHex: 'Enter a hex like #2563EB'
+  },
+  zh: {
+    navExtract: '提取', navGenerator: '生成器', navContrast: '对比度', navExport: '导出', navPricing: '价格',
+    heroTitle1: '配色方案，', heroTitle2: '提取与生成一站搞定',
+    heroSub: '从任意图片中提取主色、基于基准色生成和谐配色、校验 WCAG 对比度，并导出可直接粘贴的 CSS、Tailwind 或 JSON。',
+    badgeLocal: '100% 本地处理 — 图片不会离开你的浏览器', badgeFree: '核心功能免费无限用', badgeNoSignup: '无需注册',
+    extractTitle: '从图片提取配色',
+    extractDesc: '拖入照片、截图或 Logo，我们会在本地量化像素，找出主色以及每种颜色在图片中的占比。提取出的配色会成为当前配色，可直接导出。',
+    dropBig: '把图片拖放到这里',
+    dropSmall: '或点击选择文件 · 也可以直接粘贴图片（Ctrl/⌘+V）· 支持 PNG、JPG、WebP、GIF',
+    chooseFile: '选择图片', trySample: '试试示例渐变图',
+    extractEmpty: '还没有图片 — 下面的配色是默认示例，已经可以直接复制和导出。',
+    genTitle: '配色生成器',
+    genDesc: '选择基准色与配色规则，或随机生成一组配色。锁定喜欢的颜色，再继续随机其余颜色。',
+    baseColor: '基准色', scheme: '配色规则',
+    schemeComplementary: '互补色', schemeAnalogous: '邻近色', schemeTriadic: '三角色',
+    schemeSplit: '分裂互补色', schemeMono: '单色系', schemeShades: '明暗色阶',
+    generate: '生成', random: '🎲 随机配色', spaceHint: '按', spaceHint2: '随机生成',
+    shadesTitle: '暗色阶（基准色 + 黑）', tintsTitle: '亮色阶（基准色 + 白）',
+    contrastTitle: 'WCAG 对比度检查',
+    contrastDesc: '使用官方相对亮度公式，校验文字/背景组合是否满足 WCAG 2.1 AA 与 AAA 要求。',
+    fgLabel: '文字颜色', bgLabel: '背景颜色', swap: '⇄ 交换',
+    previewLarge: '大号文字 — The quick brown fox',
+    previewNormal: '正文文字。良好的对比度能让所有人轻松阅读，包括低视力用户、强光环境和普通屏幕。',
+    previewSmall: '小号文字 12.5px — 图注、脚注等内容在这里。',
+    exportTitle: '导出你的配色',
+    exportDesc: '将当前配色复制或下载为 CSS 变量、Tailwind 配置片段或 JSON。免费版每天可导出 3 次，Pro 无限制。',
+    copyExport: '复制到剪贴板', downloadExport: '下载文件',
+    pricingTitle: '价格',
+    pricingDesc: '选色所需的一切功能永久免费。Pro 一次性付费即可取消每日导出限制 — 没有订阅。',
+    freeName: '免费版', freePer: '永久免费',
+    free1: '图片配色提取，无限次', free2: '全部配色规则 + 随机与锁定',
+    free3: 'WCAG 对比度检查', free4: '复制 HEX / RGB / HSL，无限次',
+    free5: '每天 3 次导出（CSS / Tailwind / JSON）', freeBtn: '当前方案',
+    proPer: '一次性付费，永久使用', pro1: '包含免费版全部功能',
+    pro2: '无限次导出 — CSS、Tailwind、JSON', pro3: '永无每日限制',
+    pro4: '支持独立开发者', upgradeBtn: '升级 Pro — $9',
+    footerPrivacy: '隐私：提取与生成全部在你的浏览器内完成，图片、颜色和文件不会上传到任何地方。',
+    close: '关闭',
+    clickCopy: '点击复制', copied: '已复制', lock: '锁定', locked: '🔒 已锁定',
+    ofImage: '占图片', colorsFound: '种颜色', sampled: '个采样像素',
+    sampleName: '示例渐变图（本地生成）',
+    notImage: '这个文件不是图片，请选择 PNG、JPG、WebP 或 GIF。',
+    extractFail: '无法读取这张图片，请换一张试试。',
+    noColors: '这张图片里没有找到不透明的颜色。',
+    aaNormal: 'AA · 正文', aaLarge: 'AA · 大号文字', aaaNormal: 'AAA · 正文', aaaLarge: 'AAA · 大号文字',
+    req45: '要求 ≥ 4.5 : 1', req3: '要求 ≥ 3 : 1', req7: '要求 ≥ 7 : 1',
+    pass: '通过', fail: '不通过',
+    verdictGreat: '非常好 — 连正文的 AAA 标准都通过了。',
+    verdictGood: '不错 — 通过正文 AA 标准，适合正文阅读。',
+    verdictLargeOnly: '仅适合大号文字、标题和界面图形。',
+    verdictPoor: '对比度太低 — 这组搭配会很难读。请加深文字或提亮背景（或反过来）。',
+    currentPalette: '当前配色：',
+    exportsLeft: '次免费导出剩余（今日）', exportsUnlimited: 'Pro 已激活 — 导出无限制',
+    exportCopied: '导出内容已复制', exportDownloaded: '导出文件已下载',
+    limitTitle: '已达今日免费导出上限',
+    limitBody: '你今天的 3 次免费导出已用完。升级 Pro 即可无限导出 CSS / Tailwind / JSON — 一次性 $9，无订阅。免费额度明天重置，复制单个颜色始终免费无限。',
+    comingSoonTitle: 'Pro 即将上线',
+    comingSoonBody: '支付通道尚未开通。发邮件给我们，Pro 上线时第一时间通知你 — 早期支持者锁定 $9 一次性价格。',
+    proActive: '⭐ Pro 已激活 — 谢谢支持！',
+    invalidHex: '请输入类似 #2563EB 的十六进制颜色'
+  }
+};
+
+/* ================= app (browser only) ================= */
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  let lang = 'en';
+  try { lang = localStorage.getItem('owen-lang') || 'en'; } catch (e) { /* private mode */ }
+  if (lang !== 'zh') lang = 'en';
+  const t = key => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+
+  const isPro = () => { try { return localStorage.getItem('owen-pro-color') === '1'; } catch (e) { return false; } };
+
+  /* state — default palette renders instantly */
+  let palette = ['#1E3A8A', '#2563EB', '#06B6D4', '#22C55E', '#F59E0B'];
+  let locks = palette.map(() => false);
+  let extracted = [];
+  let baseHex = '#2563EB';
+  let currentFormat = 'css';
+  let fgHex = '#0F172A';
+  let bgHex = '#FFFFFF';
+
+  /* ---------- toast / copy ---------- */
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+  async function copyText(text, msg) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) { /* clipboard unavailable */ }
+      ta.remove();
+    }
+    toast(msg || (t('copied') + ' ' + text));
+  }
+
+  /* ---------- swatch rendering ---------- */
+  function buildSwatch(hex, opts) {
+    opts = opts || {};
+    const card = document.createElement('div');
+    card.className = 'swatch';
+    const block = document.createElement('button');
+    block.type = 'button';
+    block.className = 'block';
+    block.style.background = hex;
+    block.style.color = readableTextOn(hex);
+    block.title = t('clickCopy') + ' ' + hex;
+    if (typeof opts.share === 'number') {
+      const badge = document.createElement('span');
+      badge.className = 'share';
+      badge.textContent = opts.share.toFixed(1) + '% ' + t('ofImage');
+      block.appendChild(badge);
+    }
+    const big = document.createElement('span');
+    big.className = 'hexbig';
+    big.textContent = hex;
+    const hint = document.createElement('span');
+    hint.className = 'hint';
+    hint.textContent = t('clickCopy') + ' HEX';
+    block.appendChild(big);
+    block.appendChild(hint);
+    block.addEventListener('click', () => copyText(hex));
+    card.appendChild(block);
+
+    if (opts.lockable) {
+      const lockBtn = document.createElement('button');
+      lockBtn.type = 'button';
+      lockBtn.className = 'lockbtn' + (locks[opts.index] ? ' locked' : '');
+      lockBtn.textContent = locks[opts.index] ? t('locked') : '🔓 ' + t('lock');
+      lockBtn.title = t('lock');
+      lockBtn.addEventListener('click', ev => {
+        ev.stopPropagation();
+        locks[opts.index] = !locks[opts.index];
+        renderPalette();
+      });
+      block.appendChild(lockBtn);
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    [['HEX', hex], ['RGB', formatRgb(hex)], ['HSL', formatHsl(hex)]].forEach(pair => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'copyrow';
+      row.title = t('clickCopy') + ' ' + pair[1];
+      const k = document.createElement('span'); k.className = 'k'; k.textContent = pair[0];
+      const v = document.createElement('span'); v.textContent = pair[1];
+      row.appendChild(k); row.appendChild(v);
+      row.addEventListener('click', () => copyText(pair[1]));
+      meta.appendChild(row);
+    });
+    card.appendChild(meta);
+    return card;
+  }
+
+  function renderPalette() {
+    const grid = $('paletteGrid');
+    grid.innerHTML = '';
+    palette.forEach((hex, i) => grid.appendChild(buildSwatch(hex, { lockable: true, index: i })));
+    renderExport();
+    renderQuickDots();
+  }
+  function renderExtracted() {
+    const grid = $('extractGrid');
+    grid.innerHTML = '';
+    extracted.forEach(c => grid.appendChild(buildSwatch(c.hex, { share: c.share })));
+    $('extractEmpty').style.display = extracted.length ? 'none' : '';
+  }
+  function renderScale(rowId, colors) {
+    const row = $(rowId);
+    row.innerHTML = '';
+    colors.forEach(hex => {
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'cell';
+      cell.style.background = hex;
+      cell.title = t('clickCopy') + ' ' + hex;
+      const label = document.createElement('span');
+      label.textContent = hex;
+      cell.appendChild(label);
+      cell.addEventListener('click', () => copyText(hex));
+      row.appendChild(cell);
+    });
+  }
+  function renderScales() {
+    renderScale('shadesRow', shadesOf(baseHex, 7));
+    renderScale('tintsRow', tintsOf(baseHex, 7));
+  }
+
+  /* ---------- generator ---------- */
+  function applyScheme() {
+    const scheme = $('schemeSelect').value;
+    const next = generateScheme(baseHex, scheme);
+    if (next.length !== palette.length) locks = next.map(() => false);
+    palette = next.map((hex, i) => (locks[i] && palette[i]) ? palette[i] : hex);
+    renderPalette();
+  }
+  function randomize() {
+    palette = generateRandomPalette(palette, locks);
+    renderPalette();
+  }
+  function setBase(hex, regenerate) {
+    const n = normalizeHex(hex);
+    if (!n) return false;
+    baseHex = n;
+    $('basePicker').value = n;
+    $('baseHex').value = n;
+    $('baseHex').classList.remove('invalid');
+    renderScales();
+    if (regenerate) applyScheme();
+    return true;
+  }
+  $('basePicker').addEventListener('input', e => setBase(e.target.value, true));
+  $('baseHex').addEventListener('change', e => {
+    if (!setBase(e.target.value, true)) {
+      e.target.classList.add('invalid');
+      toast(t('invalidHex'));
+    }
+  });
+  $('schemeSelect').addEventListener('change', applyScheme);
+  $('generateBtn').addEventListener('click', applyScheme);
+  $('randomBtn').addEventListener('click', randomize);
+  document.addEventListener('keydown', e => {
+    if (e.code !== 'Space' || e.repeat) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || e.target.isContentEditable) return;
+    if ($('modalBack').classList.contains('show')) return;
+    e.preventDefault();
+    randomize();
+  });
+
+  /* ---------- image extraction ---------- */
+  const dropzone = $('dropzone');
+  const fileInput = $('fileInput');
+  let previewUrl = null;
+
+  function extractFromCanvas(canvas, label) {
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const colors = extractPaletteFromPixels(img.data, 8);
+    if (!colors.length) { toast(t('noColors')); return; }
+    extracted = colors;
+    palette = colors.map(c => c.hex);
+    locks = palette.map(() => false);
+    renderExtracted();
+    renderPalette();
+    $('previewMeta').innerHTML = '';
+    const b = document.createElement('b'); b.textContent = label;
+    $('previewMeta').appendChild(b);
+    $('previewMeta').appendChild(document.createElement('br'));
+    $('previewMeta').appendChild(document.createTextNode(
+      canvas.width + ' × ' + canvas.height + ' · ' + colors.length + ' ' + t('colorsFound')));
+    $('previewRow').classList.add('show');
+  }
+  function handleImageSource(src, label) {
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 220;
+      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      $('previewImg').src = src;
+      extractFromCanvas(canvas, label + ' (' + img.naturalWidth + '×' + img.naturalHeight + ')');
+    };
+    img.onerror = () => toast(t('extractFail'));
+    img.src = src;
+  }
+  function handleFile(file) {
+    if (!file) return;
+    if (!file.type || file.type.indexOf('image/') !== 0) { toast(t('notImage')); return; }
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(file);
+    handleImageSource(previewUrl, file.name);
+  }
+  dropzone.addEventListener('click', e => {
+    if (e.target.id !== 'sampleBtn') fileInput.click();
+  });
+  dropzone.addEventListener('keydown', e => {
+    if (e.key === 'Enter') fileInput.click();
+  });
+  ['dragenter', 'dragover'].forEach(ev => dropzone.addEventListener(ev, e => {
+    e.preventDefault(); dropzone.classList.add('drag');
+  }));
+  ['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, e => {
+    e.preventDefault(); dropzone.classList.remove('drag');
+  }));
+  dropzone.addEventListener('drop', e => {
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    handleFile(file);
+  });
+  fileInput.addEventListener('change', () => {
+    handleFile(fileInput.files[0]);
+    fileInput.value = '';
+  });
+  document.addEventListener('paste', e => {
+    const items = (e.clipboardData && e.clipboardData.items) || [];
+    for (const item of items) {
+      if (item.type && item.type.indexOf('image/') === 0) {
+        handleFile(item.getAsFile());
+        break;
+      }
+    }
+  });
+  $('sampleBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    const canvas = document.createElement('canvas');
+    canvas.width = 480; canvas.height = 320;
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 480, 320);
+    grad.addColorStop(0, '#1e3a8a'); grad.addColorStop(0.35, '#0ea5c6');
+    grad.addColorStop(0.65, '#22c55e'); grad.addColorStop(0.85, '#f59e0b'); grad.addColorStop(1, '#ec4899');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, 480, 320);
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath(); ctx.arc(370, 82, 46, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.moveTo(0, 320); ctx.lineTo(170, 150); ctx.lineTo(320, 320); ctx.closePath(); ctx.fill();
+    $('previewImg').src = canvas.toDataURL('image/png');
+    const small = document.createElement('canvas');
+    small.width = 220; small.height = Math.round(320 * 220 / 480);
+    small.getContext('2d').drawImage(canvas, 0, 0, small.width, small.height);
+    extractFromCanvas(small, t('sampleName'));
+  });
+
+  /* ---------- contrast ---------- */
+  function renderQuickDots() {
+    [['fgDots', hex => setContrast('fg', hex)], ['bgDots', hex => setContrast('bg', hex)]].forEach(pair => {
+      const box = $(pair[0]);
+      if (!box) return;
+      box.innerHTML = '';
+      palette.forEach(hex => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.style.background = hex;
+        dot.title = hex;
+        dot.setAttribute('aria-label', hex);
+        dot.addEventListener('click', () => pair[1](hex));
+        box.appendChild(dot);
+      });
+    });
+  }
+  function renderContrast() {
+    const ratio = contrastRatio(fgHex, bgHex);
+    $('ratioNum').textContent = ratio.toFixed(2);
+    $('verdict').innerHTML = '';
+    const b = document.createElement('b');
+    b.textContent = fgHex + ' ' + (lang === 'zh' ? '在' : 'on') + ' ' + bgHex + ' — ';
+    $('verdict').appendChild(b);
+    $('verdict').appendChild(document.createTextNode(
+      ratio >= 7 ? t('verdictGreat') : ratio >= 4.5 ? t('verdictGood') : ratio >= 3 ? t('verdictLargeOnly') : t('verdictPoor')));
+    const cells = [
+      [t('aaNormal'), t('req45'), ratio >= 4.5],
+      [t('aaLarge'), t('req3'), ratio >= 3],
+      [t('aaaNormal'), t('req7'), ratio >= 7],
+      [t('aaaLarge'), t('req45'), ratio >= 4.5]
+    ];
+    const grid = $('wcagGrid');
+    grid.innerHTML = '';
+    cells.forEach(cell => {
+      const div = document.createElement('div');
+      div.className = 'cell';
+      const title = document.createElement('div'); title.className = 't'; title.textContent = cell[0];
+      const req = document.createElement('div'); req.className = 'req'; req.textContent = cell[1];
+      const pill = document.createElement('span');
+      pill.className = 'pill ' + (cell[2] ? 'pass' : 'fail');
+      pill.textContent = (cell[2] ? '✓ ' : '✗ ') + (cell[2] ? t('pass') : t('fail'));
+      div.appendChild(title); div.appendChild(req); div.appendChild(pill);
+      grid.appendChild(div);
+    });
+    const preview = $('contrastPreview');
+    preview.style.background = bgHex;
+    preview.style.color = fgHex;
+  }
+  function setContrast(which, hex) {
+    const n = normalizeHex(hex);
+    if (!n) return false;
+    if (which === 'fg') {
+      fgHex = n; $('fgPicker').value = n; $('fgHex').value = n; $('fgHex').classList.remove('invalid');
+    } else {
+      bgHex = n; $('bgPicker').value = n; $('bgHex').value = n; $('bgHex').classList.remove('invalid');
+    }
+    renderContrast();
+    return true;
+  }
+  $('fgPicker').addEventListener('input', e => setContrast('fg', e.target.value));
+  $('bgPicker').addEventListener('input', e => setContrast('bg', e.target.value));
+  $('fgHex').addEventListener('change', e => { if (!setContrast('fg', e.target.value)) { e.target.classList.add('invalid'); toast(t('invalidHex')); } });
+  $('bgHex').addEventListener('change', e => { if (!setContrast('bg', e.target.value)) { e.target.classList.add('invalid'); toast(t('invalidHex')); } });
+  $('swapBtn').addEventListener('click', () => {
+    const old = fgHex;
+    setContrast('fg', bgHex);
+    setContrast('bg', old);
+  });
+
+  /* ---------- export + pro gate ---------- */
+  function exportText() {
+    if (currentFormat === 'tailwind') return formatTailwindExport(palette);
+    if (currentFormat === 'json') return formatJsonExport(palette);
+    return formatCssExport(palette);
+  }
+  function exportFileName() {
+    if (currentFormat === 'tailwind') return 'tailwind.palette.config.js';
+    if (currentFormat === 'json') return 'palette.json';
+    return 'palette.css';
+  }
+  function todayKey() {
+    const d = new Date();
+    const p = n => String(n).padStart(2, '0');
+    return 'owen-color-exports-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function exportsUsedToday() {
+    try { return parseInt(localStorage.getItem(todayKey()) || '0', 10) || 0; } catch (e) { return 0; }
+  }
+  function renderExport() {
+    $('exportCode').textContent = exportText();
+    const dots = $('exportDots');
+    dots.innerHTML = '';
+    const label = document.createElement('span');
+    label.textContent = t('currentPalette');
+    dots.appendChild(label);
+    palette.forEach(hex => {
+      const i = document.createElement('i');
+      i.style.background = hex;
+      i.title = hex;
+      dots.appendChild(i);
+    });
+    const remaining = $('exportRemaining');
+    if (isPro()) {
+      remaining.innerHTML = '<b class="pro">⭐</b> ' + t('exportsUnlimited');
+    } else {
+      const left = Math.max(0, FREE_EXPORTS_PER_DAY - exportsUsedToday());
+      remaining.innerHTML = '<b>' + left + ' / ' + FREE_EXPORTS_PER_DAY + '</b> ' + t('exportsLeft');
+    }
+  }
+  document.querySelectorAll('.tabs button[data-format]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tabs button[data-format]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFormat = btn.getAttribute('data-format');
+      renderExport();
+    });
+  });
+  /* returns true if the export may proceed (and records it for free users) */
+  function consumeExport() {
+    if (isPro()) return true;
+    const used = exportsUsedToday();
+    if (used >= FREE_EXPORTS_PER_DAY) {
+      openModal(t('limitTitle'), t('limitBody'));
+      return false;
+    }
+    try { localStorage.setItem(todayKey(), String(used + 1)); } catch (e) { /* ignore */ }
+    renderExport();
+    return true;
+  }
+  $('copyExportBtn').addEventListener('click', async () => {
+    if (!consumeExport()) return;
+    await copyText(exportText(), t('exportCopied'));
+  });
+  $('downloadExportBtn').addEventListener('click', () => {
+    if (!consumeExport()) return;
+    const blob = new Blob([exportText() + '\n'], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = exportFileName();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 800);
+    toast(t('exportDownloaded'));
+  });
+
+  /* ---------- upgrade / modal ---------- */
+  function openModal(title, body) {
+    $('modalTitle').textContent = title;
+    $('modalBody').textContent = body;
+    $('modalBack').classList.add('show');
+  }
+  function closeModal() { $('modalBack').classList.remove('show'); }
+  function upgrade() {
+    if (isPro()) { toast(t('proActive')); return; }
+    if (!CREEM_URL || CREEM_URL.indexOf('http') !== 0) {
+      openModal(t('comingSoonTitle'), t('comingSoonBody') + ' (' + CONTACT_EMAIL + ')');
+      return;
+    }
+    window.open(CREEM_URL, '_blank', 'noopener');
+  }
+  $('upgradeBtn').addEventListener('click', upgrade);
+  $('modalUpgradeBtn').addEventListener('click', upgrade);
+  $('modalCloseBtn').addEventListener('click', closeModal);
+  $('modalBack').addEventListener('click', e => { if (e.target === $('modalBack')) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  if (isPro()) {
+    $('upgradeBtn').textContent = t('proActive');
+  }
+
+  /* ---------- language ---------- */
+  function applyLang(next) {
+    lang = next === 'zh' ? 'zh' : 'en';
+    try { localStorage.setItem('owen-lang', lang); } catch (e) { /* ignore */ }
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (I18N[lang][key]) el.textContent = I18N[lang][key];
+    });
+    $('langZh').classList.toggle('active', lang === 'zh');
+    $('langEn').classList.toggle('active', lang === 'en');
+    if (isPro()) $('upgradeBtn').textContent = t('proActive');
+    renderPalette();
+    renderExtracted();
+    renderScales();
+    renderContrast();
+  }
+  $('langZh').addEventListener('click', () => applyLang('zh'));
+  $('langEn').addEventListener('click', () => applyLang('en'));
+
+  /* ---------- init: default palette instantly ---------- */
+  applyLang(lang);
+  setBase(baseHex, false);
+  renderPalette();
+  renderExtracted();
+  renderContrast();
+}
+</script>
+</body>
+</html>
