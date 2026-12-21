@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hook Analyzer — title score, variants, banned words | Owen Tools</title>
+<meta name="description" content="Enter a title and get an instant 8-dimension score, 12 formula variants, a banned-word check and hashtag suggestions. Runs locally — nothing is uploaded.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fff7f5;color:#222}
+.wrap{max-width:960px;margin:auto;padding:20px}header{text-align:center;padding:28px 0 8px}
+h1{font-size:32px;margin:0}.sub{color:#666;margin:10px 0 20px}
+.card{background:#fff;border:1px solid #ffe0d6;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 20px rgba(255,80,60,.06)}
+textarea{width:100%;font-size:18px;padding:14px;border:2px solid #ffd6cc;border-radius:12px;resize:vertical}
+select,input{padding:10px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{background:#ff2442;color:#fff;border:0;padding:12px 22px;border-radius:999px;font-size:16px;cursor:pointer}
+button.ghost{background:#fff;color:#ff2442;border:1px solid #ff2442;padding:6px 14px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.score{font-size:56px;font-weight:800;color:#ff2442}.grade{font-size:18px;color:#666}
+.bar{height:10px;background:#f3f3f3;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff7a59,#ff2442)}
+.dim{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.tip{background:#fff7e6;border-left:4px solid #ffb020;padding:10px 14px;border-radius:8px;margin:8px 0;font-size:14px}
+.bad{background:#ffecec;border-left-color:#ff2442}.ok{background:#eafff1;border-left-color:#18b26b}
+.var{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid #f0f0f0;border-radius:10px;margin:8px 0;font-size:15px}
+.tag{display:inline-block;background:#ffeef0;color:#d81f3c;padding:5px 12px;border-radius:999px;margin:4px;cursor:pointer;font-size:14px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px}.plan{border:2px solid #eee;border-radius:16px;padding:20px}
+.plan.pro{border-color:#ff2442}.amt{font-size:36px;font-weight:800}
+@media(max-width:640px){.price{grid-template-columns:1fr}h1{font-size:25px}}
+</style>
+<style id="mob-fix-v1">/* MOB-FIX-V1 */
+html,body{overflow-x:clip}
+img,canvas,video,svg{max-width:100%}
+pre,table{max-width:100%}
+@media(max-width:640px){
+ input,select,textarea{font-size:16px!important}
+ button,.btn,a.btn{min-height:40px}
+ #preview{overflow-wrap:anywhere}
+}
+</style>
+</head><body><div class="wrap">
+<header><h1>🔥 Hook Analyzer</h1><p class="sub">Xiaohongshu / Douyin / Kuaishou / TikTok titles: 8-dimension score · 12 formula variants · banned-word check · hashtag suggestions<br>Runs 100% locally — your titles are never uploaded</p></header>
+
+<div class="card">
+<textarea id="title" rows="2" maxlength="120" placeholder="Paste your title, e.g. Must-read for busy professionals! 3 ways to double your salary">Must-read for busy professionals! 3 ways to double your salary</textarea>
+<div class="row"><label>Category <select id="cat">
+<option value="general">General</option><option value="work">Work</option><option value="money">Money</option>
+<option value="beauty">Beauty</option><option value="food">Food</option><option value="study">Study</option>
+<option value="mom">Parenting</option><option value="fitness">Fitness</option><option value="home">Home</option>
+</select></label><span id="count"></span><button onclick="run()">Analyze</button>
+<button class="ghost" id="clearBtn" type="button">Clear</button></div>
+<div id="result"></div></div>
+
+<div class="card"><h2>💰 Pricing</h2><div class="price">
+<div class="plan"><h3>Free</h3><div class="amt">$0</div><ul><li>8-dimension score + improvement tips</li><li>Banned-word check</li><li>3 full variant runs per day</li></ul></div>
+<div class="plan pro"><h3>Pro (lifetime)</h3><div class="amt">$12</div><ul><li>Unlimited analysis + 12 variants</li><li>Copy hashtag sets in one click</li><li>History + batch analysis of 10 titles</li><li>Lifetime updates</li></ul>
+<p style="color:#888;font-size:13px">Activate on this page with the license key from your receipt email</p></div></div></div>
+
+<div class="card"><h2>FAQ</h2>
+<p><b>Is the score accurate?</b> Heuristic scoring based on viral-title structure (numbers, audience, benefit, curiosity gap). It helps you fix structure; it does not guarantee traffic.</p>
+<p><b>Is my data safe?</b> Everything is computed locally in your browser. Nothing is uploaded or collected.</p>
+<p><b>Where does the banned-word list come from?</b> Advertising-law superlatives, off-platform diversion phrases and exaggerated cure/income claims, updated over time. Results are a reference only — platform rules prevail.</p></div>
+<footer style="text-align:center;color:#999;padding:20px">By Owen Tools · Support: shaoouso@hotmail.com</footer>
+</div>
+<script>
+"use strict";
+/* ===== Core engine (pure, testable). lang: "en"|"zh", auto-detected from the title when omitted. ===== */
+const BANNED=["最好","第一","顶级","极致","100%","百分百","绝对","史上","全网最低","秒杀一切","无敌","万能","根治","治愈","特效","暴富","躺赚","稳赚","保本保息","日入过万","月入十万","加微信","私信我","扫码","代写","代考","刷单","兼职日结","免费领取","点击链接","引流","涨粉神器","一夜暴富","包过","包上岸","内部渠道","官方认证"];
+const BANNED_EN=["best ever","#1","number one","guaranteed","100%","miracle","cure","get rich quick","make money fast","click here","dm me","link in bio","secret formula","never fails","instant results","lose weight fast","free money"];
+const HOOK=["必看","别再","千万别","竟然","原来","后悔","早知道","亲测","实测","避坑","踩坑","真相","秘密","居然","没想到","警告","停下","求求","答应我","谁懂","绝了","封神","天花板","保姆级","手把手","小白","新手","懒人","打工人","学生党","宝妈"];
+const HOOK_EN=["must-read","must read","stop","never","secret","truth","mistake","avoid","i tried","tested","honest","nobody tells","wish i knew","before you","watch this","save this","beginner","lazy","busy","warning","nobody talks"];
+const BENEFIT=["省钱","赚钱","翻倍","提升","学会","搞定","解决","变美","瘦","涨薪","升职","省时","高效","免费","清单","模板","攻略","教程","方法","技巧","合集","汇总"];
+const BENEFIT_EN=["save","earn","double","boost","learn","fix","easy","free","checklist","template","guide","tutorial","tips","ways","steps","faster","grow","salary","income"];
+const TAGS={general:["#干货分享","#经验分享","#避坑指南","#新手必看","#实用技巧"],
+work:["#职场干货","#打工人","#办公技巧","#Excel技巧","#升职加薪","#职场新人"],
+money:["#理财","#存钱","#副业","#搞钱","#个人成长","#财务自由"],
+beauty:["#美妆分享","#穿搭","#变美","#平价好物","#护肤"],
+food:["#美食","#家常菜","#懒人食谱","#下饭菜","#烘焙"],
+study:["#学习方法","#考研","#考公","#自律","#学习打卡","#效率"],
+mom:["#育儿","#宝妈","#母婴好物","#带娃","#亲子"],
+fitness:["#健身","#减肥","#减脂","#居家锻炼","#自律"],
+home:["#装修","#家居好物","#收纳","#小户型","#租房改造"]};
+const TAGS_EN={general:["#tips","#howto","#beginnerfriendly","#saveforlater","#lifehacks"],
+work:["#careertips","#productivity","#exceltips","#worksmarter","#officelife","#promotion"],
+money:["#personalfinance","#savingmoney","#sidehustle","#moneytips","#financialfreedom"],
+beauty:["#beautytips","#skincare","#outfitideas","#glowup","#makeuptips"],
+food:["#easyrecipes","#homecooking","#mealprep","#foodie","#baking"],
+study:["#studytips","#studymotivation","#examprep","#focus","#learning"],
+mom:["#parentingtips","#momlife","#toddlermom","#babyessentials","#family"],
+fitness:["#fitnessjourney","#weightloss","#homeworkout","#healthylifestyle","#gymtips"],
+home:["#homedecor","#smallspaceliving","#organization","#rentalfriendly","#interiordesign"]};
+function detectLang(s){return /[\u4e00-\u9fff]/.test(s||"")?"zh":"en";}
+function hasAny(t,arr){return arr.filter(w=>t.includes(w))}
+function analyzeTitle(raw,lang){
+ const t=(raw||"").trim(); if(!t) return null;
+ lang=lang||detectLang(t);
+ const zh=lang==="zh", low=t.toLowerCase();
+ const len=[...t].length;
+ const banned=hasAny(zh?t:low,zh?BANNED:BANNED_EN);
+ const hooks=hasAny(zh?t:low,zh?HOOK:HOOK_EN);
+ const benefits=hasAny(zh?t:low,zh?BENEFIT:BENEFIT_EN);
+ const hasNum=/\d/.test(t), hasQ=/[？?]/.test(t), hasEx=/[！!]/.test(t), hasEmoji=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(t);
+ const audience=zh
+   ? /(打工人|学生党|宝妈|新手|小白|女生|男生|上班族|宝子|姐妹|考研|考公|自由职业|老板|妈妈)/.test(t)
+   : /\b(professionals?|beginners?|students?|moms?|dads?|women|men|creators?|freelancers?|office workers?|busy|parents?|teachers?|founders?|girls?)\b/.test(low);
+ const curious=zh?/竟然|原来|没想到|秘密|真相|为什么|怎么/.test(t):/\b(why|how|secret|truth|nobody|mistake|never|stop)\b/.test(low);
+ const dims={};
+ if(zh){
+  dims["长度"]= len>=12&&len<=22?100: len>=8&&len<=28?75: len<8?40:50;
+  dims["数字具体"]= hasNum?100:25;
+  dims["钩子词"]= Math.min(100,hooks.length*45+(hooks.length?25:0));
+  dims["利益点"]= Math.min(100,benefits.length*45+(benefits.length?25:0));
+  dims["人群定位"]= audience?100:30;
+  dims["好奇缺口"]= (hasQ?60:0)+(curious?40:0)||20;
+  dims["情绪标点"]= Math.min(100,(hasEx?55:0)+(hasQ?30:0)+(hasEmoji?35:0)||25);
+  dims["合规"]= banned.length?Math.max(0,60-banned.length*30):100;
+ }else{
+  dims["Length"]= len>=35&&len<=65?100: len>=25&&len<=80?75: len<25?40:50;
+  dims["Numbers"]= hasNum?100:25;
+  dims["Hook words"]= Math.min(100,hooks.length*45+(hooks.length?25:0));
+  dims["Benefit"]= Math.min(100,benefits.length*45+(benefits.length?25:0));
+  dims["Audience"]= audience?100:30;
+  dims["Curiosity gap"]= (hasQ?60:0)+(curious?40:0)||20;
+  dims["Emotion"]= Math.min(100,(hasEx?55:0)+(hasQ?30:0)+(hasEmoji?35:0)||25);
+  dims["Compliance"]= banned.length?Math.max(0,60-banned.length*30):100;
+ }
+ let total=Math.round(Object.values(dims).reduce((a,b)=>a+b,0)/8);
+ if(banned.length) total=Math.min(total,59);
+ const tips=[];
+ if(zh){
+  if(len<12)tips.push("标题偏短：补人群或利益点，12–22字最佳（信息流不截断）");
+  if(len>28)tips.push("标题偏长：信息流会截断，核心词放前15字");
+  if(!hasNum)tips.push("加数字：如「3个方法/7天/省2000元」，点击率通常更高");
+  if(!audience)tips.push("点名人群：打工人/学生党/宝妈…让目标用户一眼对号入座");
+  if(!hooks.length)tips.push("加钩子词：必看/别再/亲测/避坑/后悔没早知道");
+  if(!benefits.length)tips.push("说清利益：看完能得到什么（省钱/学会/搞定X）");
+  if(!hasQ&&!/竟然|原来|没想到/.test(t))tips.push("留好奇缺口：用疑问或反常识，如「为什么…？」");
+  if(banned.length)tips.push("⚠️ 含风险词「"+banned.join("、")+"」：可能限流/违规，务必替换");
+  if(!tips.length)tips.push("结构完整，可以发布。封面大字与标题别重复，互补信息");
+ }else{
+  if(len<35)tips.push("A bit short: add an audience or a benefit — 35–65 characters works best in feeds");
+  if(len>80)tips.push("Too long: feeds truncate it — put the core promise in the first 40 characters");
+  if(!hasNum)tips.push("Add a number: \"3 ways\", \"in 7 days\", \"save $200\" — specific numbers earn more clicks");
+  if(!audience)tips.push("Name the audience: busy professionals / beginners / students — let the right viewer self-identify");
+  if(!hooks.length)tips.push("Add a hook word: must-read / stop / I tried / mistakes to avoid / wish I knew");
+  if(!benefits.length)tips.push("State the benefit: what does the viewer get (save money, learn X, fix Y)?");
+  if(!hasQ&&!curious)tips.push("Open a curiosity gap: ask a question or challenge an assumption, e.g. \"Why does …?\"");
+  if(banned.length)tips.push("⚠️ Risky words \""+banned.join("\", \"")+"\": may trigger platform limits or ad rules — replace them");
+  if(!tips.length)tips.push("Structure looks complete — publish it. Keep cover text complementary, not a repeat of the title");
+ }
+ return {title:t,len,dims,total,banned,hooks,benefits,tips,lang,
+  grade: zh
+   ? (total>=85?"S 爆款潜质":total>=70?"A 结构优秀":total>=55?"B 还能优化":"C 建议重写")
+   : (total>=85?"S Viral potential":total>=70?"A Strong structure":total>=55?"B Needs polish":"C Rewrite recommended")};
+}
+function coreOf(t,lang){
+ if(lang==="en"){
+  const c=t.replace(/^(must-read|must read|stop scrolling|watch this)[^!:]*[!:\-—]\s*/i,"")
+           .replace(/[！!？?。,.，、\u{1F300}-\u{1FAFF}]/gu,"").trim();
+  return c||t;
+ }
+ return t.replace(/[！!？?。,.，、\u{1F300}-\u{1FAFF}]/gu,"").replace(/^(打工人|学生党|宝妈|新手|小白)(必看|注意)?/,"").trim()||t;
+}
+function variants(raw,cat,lang){
+ lang=lang||detectLang(raw);
+ const c=coreOf((raw||"").trim(),lang); if(!c)return[];
+ if(lang==="en"){
+  const who={work:"Busy professionals",money:"Anyone saving money",beauty:"Girls",food:"Lazy cooks",study:"Students",mom:"Moms",fitness:"Anyone getting fit",home:"Renters",general:"Beginners"}[cat||"general"];
+  const lc=c.charAt(0).toLowerCase()+c.slice(1);
+  const v=[
+   who+", must-read: "+lc, "Stop doing it wrong! "+c+" (tested)", "3 ways to nail it: "+lc,
+   "Wish I knew this sooner 😭 "+c, "Why is "+lc+" not working for you?", c+" — the beginner-friendly guide, just copy it",
+   "I tested "+lc+" for 7 days. The result surprised me", "Avoid these 5 mistakes: "+lc,
+   c+" checklist — save this ⭐", "Nobody talks about this: "+c,
+   "Beginners can learn this too: "+lc+" (step by step)", "Trust me, try this approach: "+lc];
+  return [...new Set(v)];
+ }
+ const who={work:"打工人",money:"想存钱的",beauty:"女生",food:"懒人",study:"学生党",mom:"宝妈",fitness:"想瘦的",home:"租房党",general:"新手"}[cat||"general"];
+ const v=[
+  who+"必看！"+c, "别再乱做了！"+c+"（亲测有效）", "3个方法搞定："+c,
+  "后悔没早知道😭 "+c, "为什么你的"+c+"总是没效果？", c+"保姆级教程，新手照抄",
+  "我用7天实测了"+c+"，结果没想到", "避坑！"+c+"这5个坑千万别踩",
+  c+"清单合集，建议收藏⭐", "谁懂啊！"+c+"真的绝了",
+  "小白也能学会的"+c+"（手把手版）", "答应我，"+c+"一定要试试这个方法"];
+ return [...new Set(v)];
+}
+function hashtags(cat,title,lang){
+ lang=lang||detectLang(title);
+ const src=lang==="en"?TAGS_EN:TAGS;
+ let tags=[...(src[cat]||src.general)];
+ if(lang==="en"){
+  const low=(title||"").toLowerCase();
+  for(const[k,arr]of Object.entries(src)) if(k!==cat&&arr.some(x=>low.includes(x.slice(1,7))))tags.push(arr[0]);
+ }else{
+  for(const[k,arr]of Object.entries(src)) if(k!==cat&&arr.some(x=>title&&title.includes(x.slice(1,3))))tags.push(arr[0]);
+ }
+ return [...new Set(tags)].slice(0,8);
+}
+function esc(s){return s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
+
+/* ===== UI (EN default; owen-lang = en|zh) ===== */
+let uiLang="en"; try{uiLang=localStorage.getItem("owen-lang")==="zh"?"zh":"en";}catch(e){}
+const STR={
+ en:{chars:" chars",empty:"Enter a title, then click Analyze",tips:"Improvement tips",
+  variants:"12 formula variants (click to copy)",tags:"Hashtags (copy all)",
+  copy:"Copy",copied:"Copied",copyAll:"Copy all tags",bannedOk:"✅ No banned/risky words detected",
+  ph:"Paste your title, e.g. Must-read for busy professionals! 3 ways to double your salary",
+  sample:"Must-read for busy professionals! 3 ways to double your salary",
+  meta:"Enter a title and get an instant 8-dimension score, 12 formula variants, a banned-word check and hashtag suggestions. Runs locally — nothing is uploaded."},
+ zh:{chars:" 字",empty:"输入标题后点分析",tips:"改进建议",
+  variants:"12个公式变体（点复制）",tags:"话题标签（点复制全部）",
+  copy:"复制",copied:"已复制",copyAll:"复制全部标签",bannedOk:"✅ 未检出违禁/风险词",
+  ph:"粘贴你的标题，例如：打工人必看！3个方法让工资翻倍",
+  sample:"打工人必看！3个方法让工资翻倍",
+  meta:"输入标题，秒出8维评分、12个公式变体、违禁词检测和话题标签建议。本地运行，不上传。"}
+};
+function run(){
+ if(typeof document==="undefined")return;
+ const S=STR[uiLang];
+ const t=document.getElementById("title").value,cat=document.getElementById("cat").value;
+ document.getElementById("count").textContent=[...t.trim()].length+S.chars;
+ const r=analyzeTitle(t,uiLang),box=document.getElementById("result");
+ if(!r){box.innerHTML='<p style="color:#999">'+S.empty+'</p>';return}
+ let h='<div class="row"><span class="score">'+r.total+'</span><span class="grade">/100 · '+r.grade+'</span></div>';
+ for(const[k,v]of Object.entries(r.dims))h+='<div class="dim"><span>'+k+'</span><span class="bar"><i style="width:'+v+'%"></i></span><span>'+v+'</span></div>';
+ h+='<h3>'+S.tips+'</h3>'+r.tips.map(x=>'<div class="tip'+(x.startsWith("⚠")?" bad":"")+'">'+esc(x)+'</div>').join("");
+ if(!r.banned.length)h+='<div class="tip ok">'+S.bannedOk+'</div>';
+ h+='<h3>'+S.variants+'</h3>'+variants(t,cat,uiLang).map(v=>'<div class="var"><span>'+esc(v)+'</span><button class="ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent=\''+S.copied+'\'">'+S.copy+'</button></div>').join("");
+ const tags=hashtags(cat,t,uiLang);
+ h+='<h3>'+S.tags+'</h3><div>'+tags.map(x=>'<span class="tag">'+x+'</span>').join("")+'</div><button class="ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+tags.join(" ")+'\')">'+S.copyAll+'</button>';
+ box.innerHTML=h;
+}
+function syncLicense(l){
+ const b=document.getElementById("owen-lic-btn"); if(!b)return;
+ const active=/✓/.test(b.textContent);
+ b.textContent=l==="zh"?(active?"Pro 已激活 ✓":"激活 Pro"):(active?"Pro active ✓":"Activate Pro");
+ const panel=document.getElementById("owen-lic-panel"); if(!panel)return;
+ const divs=panel.querySelectorAll(":scope > div");
+ if(divs[0])divs[0].textContent=l==="zh"?"激活 Pro 授权":"Activate Pro license";
+ const input=document.getElementById("owen-lic-key");
+ if(input)input.placeholder=l==="zh"?"粘贴 Creem 收据邮件里的 license key":"Paste license key from your Creem receipt email";
+ const go=document.getElementById("owen-lic-go"); if(go)go.textContent=l==="zh"?"激活":"Activate";
+ const links=panel.querySelectorAll("a");
+ const linkText=l==="zh"?["All-Access $9/月","$59/年（省 45%）","终身 $149"]:["All-Access $9/mo","$59/yr (save 45%)","Lifetime $149"];
+ links.forEach((a,i)=>{if(linkText[i])a.textContent=linkText[i];});
+ if(divs[2])divs[2].textContent=l==="zh"?"无需账号：key 保存在本浏览器。换设备时粘贴同一个 key 即可（最多3台）。":"No account needed: your key is stored in this browser. On a new device, just paste the same key again (up to 3 devices).";
+}
+function applyChrome(){
+ const S=STR[uiLang],ta=document.getElementById("title");
+ ta.placeholder=S.ph;
+ const meta=document.querySelector('meta[name="description"]'); if(meta)meta.setAttribute("content",S.meta);
+ syncLicense(uiLang);
+}
+if(typeof document!=="undefined"){
+ const ta=document.getElementById("title");
+ if(ta.value===STR.en.sample||ta.value===STR.zh.sample)ta.value=STR[uiLang].sample;
+ applyChrome();
+ ta.addEventListener("input",()=>run());
+ document.getElementById("cat").addEventListener("change",()=>run());
+ document.getElementById("clearBtn").onclick=()=>{ta.value="";run();};
+ window.__hookRender=run;
+ window.__owenHookLang=function(l){
+  const changed=l!==uiLang; uiLang=l; applyChrome();
+  if(window.__hookUsage)window.__hookUsage();
+  if(!changed)return;
+  if(ta.value===STR.en.sample||ta.value===STR.zh.sample)ta.value=STR[uiLang].sample;
+  run(); /* original render: re-rendering for language must not burn free quota */
+  if(window.__hookApplyLock)window.__hookApplyLock();
+ };
+ run();
+}
+</script>
+
+<!-- OWEN-I18N-GATE v1 -->
+<script>window.__OWEN_CFG__={"tool": "hook", "src": "en", "gate": true, "creem": "https://www.creem.io/payment/prod_3C0L2W3BKIayXZ7QX8mqjU", "dict": {"Hook Analyzer — title score, variants, banned words | Owen Tools": "爆款标题钩子分析器 — 标题评分·改写·违禁词检测 | Owen Tools", "🔥 Hook Analyzer": "🔥 爆款标题钩子分析器", "Xiaohongshu / Douyin / Kuaishou / TikTok titles: 8-dimension score · 12 formula variants · banned-word check · hashtag suggestions": "小红书 / 抖音 / 快手标题：8维评分 · 12个公式变体 · 违禁词检测 · 标签推荐", "Runs 100% locally — your titles are never uploaded": "纯本地运行，标题不上传服务器", "Category": "内容类型", "General": "通用", "Work": "职场/办公", "Money": "赚钱/理财", "Beauty": "美妆/穿搭", "Food": "美食", "Study": "学习/考试", "Parenting": "母婴/育儿", "Fitness": "健身/减肥", "Home": "家居/装修", "Analyze": "开始分析", "Clear": "清空", "💰 Pricing": "💰 定价", "Free": "免费版", "8-dimension score + improvement tips": "8维评分+改进建议", "Banned-word check": "违禁词检测", "3 full variant runs per day": "每天3次变体生成", "Pro (lifetime)": "专业版（买断）", "Unlimited analysis + 12 variants": "无限次分析+12变体", "Copy hashtag sets in one click": "标签组合一键复制", "History + batch analysis of 10 titles": "历史记录+批量分析10条", "Lifetime updates": "终身更新", "Activate on this page with the license key from your receipt email": "下单后用收据邮件里的 license key 在本页激活解锁", "FAQ": "常见问题", "Is the score accurate?": "评分准吗？", "Heuristic scoring based on viral-title structure (numbers, audience, benefit, curiosity gap). It helps you fix structure; it does not guarantee traffic.": "基于爆款标题结构规律（数字/人群/利益/好奇缺口等）启发式打分，帮你改结构，不保证流量。", "Is my data safe?": "数据安全？", "Everything is computed locally in your browser. Nothing is uploaded or collected.": "全部在浏览器本地计算，不上传、不收集。", "Where does the banned-word list come from?": "违禁词库？", "Advertising-law superlatives, off-platform diversion phrases and exaggerated cure/income claims, updated over time. Results are a reference only — platform rules prevail.": "含广告法极限词、引流词、夸大疗效/收益词，持续更新。检测结果仅供参考，以平台规则为准。", "By Owen Tools · Support: shaoouso@hotmail.com": "Owen Tools 出品 · 支持邮箱 shaoouso@hotmail.com"}, "onLang": "__owenHookLang", "freeZh": "免费版：评分/违禁词不限次 · 每天 3 次全 12 变体，超出只看 3 个", "freeEn": "Free: unlimited score/banned check · 3 full 12-variant runs/day, then 3 variants", "priceZh": "$12 买断", "priceEn": "$12 lifetime"};</script>
+<script>
+(function(){
+"use strict";
+var CFG=window.__OWEN_CFG__;
+var CREEM_URL=CFG.creem; /* TODO: replace CREEM_URL_* placeholder with real Creem product URL */
+var lang=localStorage.getItem("owen-lang")||"en";
+var applying=false;
+function isPro(){return localStorage.getItem("owen-pro-"+CFG.tool)==="1";}
+function periodKey(p){var d=new Date();return p==="day"?d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate():d.getFullYear()+"-"+(d.getMonth()+1);}
+function used(p){return parseInt(localStorage.getItem("owen-use-"+CFG.tool+"-"+periodKey(p))||"0",10)||0;}
+function setUsed(p,n){localStorage.setItem("owen-use-"+CFG.tool+"-"+periodKey(p),String(n));refresh();}
+function tr(s){
+  if(lang===CFG.src)return s;
+  var key=s.replace(/\s+/g," ").trim();
+  if(CFG.dict[key])return CFG.dict[key];
+  var out=s,keys=Object.keys(CFG.dict).sort(function(a,b){return b.length-a.length;});
+  for(var i=0;i<keys.length;i++){if(keys[i].length>=2&&out.indexOf(keys[i])>=0)out=out.split(keys[i]).join(CFG.dict[keys[i]]);}
+  return out;
+}
+function walk(root){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
+    if(/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName))return NodeFilter.FILTER_REJECT;
+    if(p.closest&&p.closest(".owen-ui"))return NodeFilter.FILTER_REJECT;
+    return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(function(n){
+    if(n.__orig===undefined)n.__orig=n.nodeValue;
+    var m=n.__orig.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    n.nodeValue=m[1]+tr(m[2])+m[3];
+  });
+  root.querySelectorAll&&root.querySelectorAll("[placeholder]").forEach(function(el){
+    if(el.dataset.owenPh===undefined)el.dataset.owenPh=el.getAttribute("placeholder");
+    el.setAttribute("placeholder",tr(el.dataset.owenPh));
+  });
+}
+function applyLang(){
+  applying=true;
+  document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+  if(document.__origTitle===undefined)document.__origTitle=document.title;
+  document.title=tr(document.__origTitle);
+  walk(document.body);
+  document.querySelectorAll(".owen-lang button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===lang);});
+  refresh();applying=false;
+}
+function setLang(l){lang=l;localStorage.setItem("owen-lang",l);applyLang();
+  if(CFG.onLang&&window[CFG.onLang])window[CFG.onLang](l);}
+function upgrade(){
+  if(CREEM_URL&&CREEM_URL.indexOf("CREEM_URL_")!==0){location.href=CREEM_URL;return;}
+  alert(lang==="zh"?"付费开通即将上线（Creem 结算）。先邮件预订：shaoouso@hotmail.com":"Paid checkout is opening soon (Creem). Pre-order by email: shaoouso@hotmail.com");
+}
+var usageText="";
+function refresh(){
+  var b=document.getElementById("owenGate");if(!b)return;
+  var free=lang==="zh"?CFG.freeZh:CFG.freeEn, price=lang==="zh"?CFG.priceZh:CFG.priceEn;
+  b.querySelector(".owen-free").textContent=(isPro()?(lang==="zh"?"✅ 专业版已解锁":"✅ Pro unlocked"):free)+(usageText?" · "+usageText:"");
+  var u=b.querySelector(".owen-up");u.textContent=(lang==="zh"?"升级专业版 ":"Upgrade to Pro ")+price;u.style.display=isPro()?"none":"";
+}
+function showGate(msg){
+  var b=document.getElementById("owenGate");
+  if(b){b.classList.add("hit");b.scrollIntoView({behavior:"smooth",block:"center"});
+    if(msg)b.querySelector(".owen-free").textContent=msg;}
+}
+function init(){
+  var st=document.createElement("style");
+  st.textContent=".owen-lang{position:fixed;top:10px;right:12px;z-index:9999;display:flex;background:rgba(15,23,42,.92);border:1px solid #475569;border-radius:999px;padding:3px;gap:2px}"
+  +".owen-lang button{border:0;background:transparent;color:#cbd5e1;padding:5px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px}"
+  +".owen-lang button.on{background:#f59e0b;color:#111827}"
+  +"#owenGate{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1080px;margin:14px auto;padding:12px 16px;border:1px solid #f59e0b;border-radius:12px;background:rgba(245,158,11,.12);font-size:14px}"
+  +"#owenGate.hit{outline:3px solid #f59e0b}"
+  +"#owenGate .owen-up{background:#f59e0b;color:#111827;border:0;font-weight:800;padding:9px 16px;border-radius:9px;cursor:pointer}"
+  +".owen-lock{filter:blur(5px);pointer-events:none;user-select:none}"
+  +".owen-locknote{border:1px dashed #f59e0b;border-radius:10px;padding:12px;margin:10px 0;text-align:center}";
+  document.head.appendChild(st);
+  var bar=document.createElement("div");bar.className="owen-lang owen-ui";
+  bar.innerHTML='<button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">EN</button>';
+  bar.addEventListener("click",function(e){if(e.target.dataset.lang)setLang(e.target.dataset.lang);});
+  document.body.appendChild(bar);
+  if(CFG.gate){
+    var g=document.createElement("div");g.id="owenGate";g.className="owen-ui";
+    g.innerHTML='<span class="owen-free"></span><button type="button" class="owen-up"></button>';
+    g.querySelector(".owen-up").onclick=upgrade;
+    var anchor=document.querySelector("main")||document.querySelector("header");
+    if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(g,anchor.nextSibling);else document.body.insertBefore(g,document.body.firstChild);
+    /* wire existing pricing buttons */
+    document.querySelectorAll("button,a").forEach(function(el){
+      if(el.closest(".owen-ui"))return;
+      var t=el.textContent||"";
+      if(/解锁专业版|订阅专业版|升级 Pro|Upgrade to Pro|联系开通|邮件预订/.test(t)){el.onclick=function(e){e.preventDefault();upgrade();};}
+    });
+  }
+  applyLang();
+  if(CFG.onLang&&window[CFG.onLang])window[CFG.onLang](lang);
+  new MutationObserver(function(muts){
+    if(applying||lang===CFG.src)return;
+    applying=true;
+    muts.forEach(function(m){m.addedNodes.forEach(function(n){
+      if(n.nodeType===1&&!(n.closest&&n.closest(".owen-ui")))walk(n);
+      else if(n.nodeType===3&&n.parentElement&&/^(BUTTON|H1|H2|H3|LABEL|SUMMARY|TH)$/.test(n.parentElement.tagName))walk(n.parentElement);
+    });});
+    applying=false;
+  }).observe(document.body,{childList:true,subtree:true});
+}
+window.OwenGate={lang:function(){return lang;},isPro:isPro,used:used,setUsed:setUsed,upgrade:upgrade,
+  showGate:showGate,setUsage:function(t){usageText=t;refresh();},refresh:refresh,
+  lockNote:function(zh,en){var d=document.createElement("div");d.className="owen-locknote owen-ui";
+    d.innerHTML="<b>🔒 "+(lang==="zh"?zh:en)+"</b> ";
+    var b=document.createElement("button");b.className="owen-up";b.textContent=(lang==="zh"?"升级解锁 ":"Unlock ")+(lang==="zh"?CFG.priceZh:CFG.priceEn);
+    b.style.cssText="background:#f59e0b;color:#111827;border:0;font-weight:800;padding:7px 14px;border-radius:8px;cursor:pointer";
+    b.onclick=upgrade;d.appendChild(b);return d;}};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+<script>
+(function(){function ready(){if(!window.OwenGate||typeof run!=="function")return setTimeout(ready,50);
+var G=OwenGate,LIMIT=3;
+function usage(){G.setUsage(G.lang()==="zh"?("今日全变体 "+Math.min(G.used("day"),LIMIT)+"/"+LIMIT+" 次"):("Full variants today "+Math.min(G.used("day"),LIMIT)+"/"+LIMIT));}
+window.__hookUsage=usage;
+function lockVariants(){
+  var box=document.getElementById("result");if(!box)return;
+  box.querySelectorAll(".var").forEach(function(v,i){if(i>=3)v.classList.add("owen-lock");});
+  var note=G.lockNote("免费版每天 3 次全变体，今日已用完：只显示前 3 个变体，升级 $12 买断无限次",
+    "Free: 3 full variant runs/day, used up — showing 3 variants. Upgrade $12 lifetime for unlimited");
+  box.appendChild(note);}
+/* re-apply the lock after a language re-render, without counting a new run */
+window.__hookApplyLock=function(){
+  var box=document.getElementById("result");
+  if(!box||!box.querySelector(".var")||G.isPro())return;
+  if(G.used("day")>LIMIT)lockVariants();};
+var orig=run;
+run=function(){orig();
+  var box=document.getElementById("result");if(!box||!box.querySelector(".var")){usage();return;}
+  if(G.isPro()){usage();return;}
+  var n=G.used("day")+1;G.setUsed("day",n);
+  if(n>LIMIT){
+    lockVariants();
+    G.showGate(G.lang()==="zh"?"🔒 今日免费全变体已用完（3 次），评分与违禁词检测仍免费。":"🔒 Daily free full variants used up (3). Score & banned-word check stay free.");
+  }usage();};
+usage();}ready();})();
+</script>
+<!-- /OWEN-I18N-GATE -->
+
+
+
+
+
+
+<!-- OWEN-LICENSE-V1 -->
+<script>
+(function(){
+var PRODUCTS={
+ "prod_6YnjyjZFBGTQJDSEBRn0Ii":["formula"],"prod_5lFIOSyErHzhwLc4TBkCIv":["invoice"],
+ "prod_Spzo5bhuzYvw0fKuDQ1Dr":["ats"],"prod_3C0L2W3BKIayXZ7QX8mqjU":["hook"],
+ "prod_3zA6Pv5dEo5G3vNfSHzK7v":["profit"],"prod_5gvqOGOgF0jy4v5wk1KXsM":["contract"],
+ "prod_KZf9YH6G4lotLCpmvp7Vc":["pdf-toolkit"],"prod_25K9WfoHVstWW9vrPavxXP":["image-toolkit"],
+ "prod_4M0HlOmhflD9rRRwiAd0s7":["qr-generator"],"prod_3OOlv805xgMXN4RWl4Fbh4":["ocr"],
+ "prod_6SWrxrb2qKm5XByI1PG1QC":["transcriber"],
+ "prod_2BWGYRp79rvx9DD84KYHig":["ai-summarizer","ai-sentiment","ai-bg-remover","ai"],
+ "prod_4AhTkPxXRTwTRw2Eulu12f":["json"],"prod_32bc1SB7XhhOjNhIU3XRvK":["regex"],
+ "prod_4ipdhbUOdQrDtWUPKYy9uA":["markdown"],"prod_5LZHGLr6YM3B5uex9PMVH3":["color"]};
+var ALL="prod_4epyNJIgx1ZEc1IHJKR8mX";
+var ALLS=[ALL,"prod_4F0a1jQTNGzNWfizwsEBbI","prod_73GTDryhU6ryzxfOlLhmpV","prod_3FWbH055wnyqDKElbLJrw3"];
+var ALLFLAGS=["formula","invoice","ats","hook","profit","contract","pdf-toolkit","image-toolkit","qr-generator","ocr","transcriber","ai-summarizer","ai-sentiment","ai-bg-remover","ai","json","regex","markdown","color"];
+function decide(r){ // pure: license response -> {ok,flags,reason}
+ if(!r||typeof r!=="object")return{ok:false,reason:"bad"};
+ if(r.status==="expired")return{ok:false,reason:"expired"};
+ if(r.status==="disabled")return{ok:false,reason:"disabled"};
+ if(r.status!=="active"&&r.status!=="inactive")return{ok:false,reason:"status"};
+ if(r.expires_at&&Date.parse(r.expires_at)<Date.now())return{ok:false,reason:"expired"};
+ if(ALLS.indexOf(r.product_id)>=0)return{ok:true,flags:ALLFLAGS.slice(),all:true};
+ var f=PRODUCTS[r.product_id]; if(!f)return{ok:false,reason:"product"};
+ return{ok:true,flags:f.slice()};}
+window.__owenLicense={decide:decide,PRODUCTS:PRODUCTS,ALL:ALL,ALLS:ALLS};
+function lang(){return localStorage.getItem("owen-lang")==="zh"?"zh":"en";}
+var T={en:{btn:"Activate Pro",title:"Activate Pro license",ph:"Paste license key from your Creem receipt email",go:"Activate",checking:"Checking…",ok:"Pro activated on this device 🎉 Reloading…",okAll:"All-Access activated — every tool unlocked 🎉 Reloading…",active:"Pro active ✓",bad:"Key not recognized. Check for typos, or activation may not be enabled yet — email shaoouso@hotmail.com with your receipt and we'll sort it out.",expired:"This license has expired.",disabled:"This license is disabled. Email shaoouso@hotmail.com.",product:"This key is for a different product.",net:"Network error — please retry.",empty:"Please paste your license key.",tipTitle:"How Pro stays unlocked",tip:"After payment, Creem emails you a license key. Paste it here once — it is stored in this browser, so Pro stays unlocked next time you open the site, even after closing the browser. New device/browser or cleared data? Paste the same key again (up to 3 devices). Monthly ($9) and yearly ($59) plans auto-renew; if you cancel, Pro lasts until the end of the paid period, then free quotas return. Lifetime ($149) and single-tool Pro never expire.",note:"No account needed: your key is stored in this browser. On a new device, just paste the same key again (up to 3 devices)."},
+zh:{btn:"激活 Pro",title:"激活 Pro 授权",ph:"粘贴 Creem 收据邮件里的 license key",go:"激活",checking:"验证中…",ok:"Pro 已在本设备激活 🎉 刷新中…",okAll:"All-Access 已激活，全部工具解锁 🎉 刷新中…",active:"Pro 已激活 ✓",bad:"无法识别该 key。请检查拼写，或激活功能尚未开启——把收据发到 shaoouso@hotmail.com 我们帮你处理。",expired:"该授权已过期。",disabled:"该授权已被禁用，请联系 shaoouso@hotmail.com。",product:"该 key 属于其他产品。",net:"网络错误，请重试。",empty:"请先粘贴 license key。",tipTitle:"付费后如何保持 Pro",tip:"付款后 Creem 会邮件发 license key。在这里粘贴一次即可——key 保存在本浏览器，下次打开网站（哪怕关过浏览器）自动保持 Pro。换设备/浏览器或清除了数据，重新粘贴同一个 key 即可（最多 3 台）。月付（$9）与年付（$59）自动续费；取消后 Pro 保持到已付周期结束，之后回到免费额度。终身版（$149）与单工具 Pro 永不过期。",note:"无需账号：key 保存在本浏览器。换设备时粘贴同一个 key 即可（最多3台）。"}};
+function saved(){try{return JSON.parse(localStorage.getItem("owen-license")||"null")}catch(e){return null}}
+function apply(key,r,d){localStorage.setItem("owen-license",JSON.stringify({key:key,product_id:r.product_id,status:r.status,expires_at:r.expires_at||null,ts:Date.now()}));
+ d.flags.forEach(function(f){localStorage.setItem("owen-pro-"+f,"1")});
+ if(d.all)localStorage.setItem("owen-pro-all","1");}
+async function call(path,body){var res=await fetch("https://api.creem.io/v1/client/licenses/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ var data=null;try{data=await res.json()}catch(e){}
+ return{status:res.status,data:data};}
+async function activate(key){
+ var v=await call("validate",{key:key});
+ if(v.status===404)return{err:"bad"};
+ if(v.status!==200||!v.data)return{err:"net"};
+ var r=v.data;
+ if(r.status==="inactive"){var a=await call("activate",{key:key,instance_name:"owentemplates.com"});
+   if(a.status===200&&a.data)r=a.data; else if(a.status===404)return{err:"bad"};}
+ var d=decide(r); if(!d.ok)return{err:d.reason};
+ apply(key,r,d); return{ok:true,all:!!d.all};}
+function build(){
+ var s=saved(),t=T[lang()];
+ var wrap=document.createElement("div");wrap.className="owen-ui";
+ wrap.innerHTML='<div style="position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:8px;align-items:center"><button id="owen-lic-tip-btn" aria-label="How Pro activation works" title="!" style="width:22px;height:22px;padding:0;border-radius:50%;background:rgba(22,24,29,.85);color:#f5b301;border:1px solid rgba(245,179,1,.55);font-size:13px;line-height:1;cursor:pointer;opacity:.85">i</button><button id="owen-lic-btn" style="background:#f5b301;color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)">'+(s?t.active:t.btn)+'</button></div>'
+ +'<div id="owen-lic-tip" role="tooltip" style="display:none;position:fixed;right:16px;bottom:64px;z-index:10000;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #f5b301;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif;font-size:13px;line-height:1.6"><div id="owen-lic-tip-title" style="font-weight:700;margin-bottom:6px;color:#f5b301">'+t.tipTitle+'</div><div id="owen-lic-tip-body">'+t.tip+'</div></div>'
+ +'<div id="owen-lic-panel" style="display:none;position:fixed;right:16px;bottom:64px;z-index:9999;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #333;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif">'
+ +'<div id="owen-lic-title" style="font-weight:700;margin-bottom:8px">'+t.title+'</div>'
+ +'<input id="owen-lic-key" placeholder="'+t.ph+'" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #444;background:#0d0f12;color:#eee;margin-bottom:8px">'
+ +'<button id="owen-lic-go" style="width:100%;padding:10px;border:0;border-radius:8px;background:#f5b301;color:#111;font-weight:700;cursor:pointer">'+t.go+'</button>'
+ +'<div id="owen-lic-msg" role="alert" aria-live="polite" style="display:none;font-size:13px;margin-top:8px;line-height:1.5;padding:8px 10px;border-radius:8px"></div>'
+ +'<div id="owen-lic-note" style="font-size:12px;color:#999;margin-top:8px;line-height:1.5">'+t.note+'</div>'
+ +'<div style="font-size:13px;margin-top:10px;line-height:1.7"><a href="https://www.creem.io/payment/prod_4F0a1jQTNGzNWfizwsEBbI" style="color:#f5b301" id="owen-lic-all1">All-Access $9/mo</a> · <a href="https://www.creem.io/payment/prod_73GTDryhU6ryzxfOlLhmpV" style="color:#f5b301" id="owen-lic-all2">$59/yr (save 45%)</a> · <a href="https://www.creem.io/payment/prod_3FWbH055wnyqDKElbLJrw3" style="color:#f5b301" id="owen-lic-all3">Lifetime $149</a></div></div>';
+ document.body.appendChild(wrap);
+ function relabel(){var tt=T[lang()];
+   wrap.querySelector("#owen-lic-btn").textContent=s?tt.active:tt.btn;
+   wrap.querySelector("#owen-lic-title").textContent=tt.title;
+   wrap.querySelector("#owen-lic-key").placeholder=tt.ph;
+   wrap.querySelector("#owen-lic-go").textContent=tt.go;
+   wrap.querySelector("#owen-lic-note").textContent=tt.note;
+   wrap.querySelector("#owen-lic-tip-title").textContent=tt.tipTitle;
+   wrap.querySelector("#owen-lic-tip-body").textContent=tt.tip;
+   wrap.querySelector("#owen-lic-tip-btn").setAttribute("aria-label",lang()==="zh"?"Pro 激活说明":"How Pro activation works");
+   var zh=lang()==="zh";
+   wrap.querySelector("#owen-lic-all1").textContent=zh?"All-Access $9/月":"All-Access $9/mo";
+   wrap.querySelector("#owen-lic-all2").textContent=zh?"$59/年（省 45%）":"$59/yr (save 45%)";
+   wrap.querySelector("#owen-lic-all3").textContent=zh?"终身 $149":"Lifetime $149";}
+ relabel();
+ if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(relabel);
+ var panel=wrap.querySelector("#owen-lic-panel"),msg=wrap.querySelector("#owen-lic-msg"),input=wrap.querySelector("#owen-lic-key");
+ var lastMsg=null;
+ function showMsg(key,kind){lastMsg={key:key,kind:kind};var tt=T[lang()];
+   msg.textContent=tt[key]||tt.bad;msg.style.display="block";
+   if(kind==="ok"){msg.style.background="rgba(46,160,67,.18)";msg.style.color="#7ee787";msg.style.border="1px solid #2ea043";}
+   else if(kind==="info"){msg.style.background="rgba(245,179,1,.15)";msg.style.color="#ffd75e";msg.style.border="1px solid #f5b301";}
+   else{msg.style.background="rgba(248,81,73,.18)";msg.style.color="#ffa198";msg.style.border="1px solid #f85149";}}
+ if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(function(){if(lastMsg)showMsg(lastMsg.key,lastMsg.kind);});
+ if(s)input.value=s.key||"";
+ var tip=wrap.querySelector("#owen-lic-tip");
+ wrap.querySelector("#owen-lic-btn").onclick=function(){tip.style.display="none";panel.style.display=panel.style.display==="none"?"block":"none";};
+ wrap.querySelector("#owen-lic-tip-btn").onclick=function(){panel.style.display="none";tip.style.display=tip.style.display==="none"?"block":"none";};
+ wrap.querySelector("#owen-lic-go").onclick=async function(){
+   var key=input.value.trim();
+   if(!key){showMsg("empty","err");input.focus();return;}
+   showMsg("checking","info");
+   try{var r=await activate(key);
+     if(r.ok){showMsg(r.all?"okAll":"ok","ok");setTimeout(function(){location.reload()},900);}
+     else showMsg(T[lang()][r.err]?r.err:"bad","err");
+   }catch(e){showMsg("net","err");}};
+ // silent revalidate saved key (revoke/expire), keep flags on network failure
+ if(s&&s.key){call("validate",{key:s.key}).then(function(v){
+   if(v.status===200&&v.data){var d=decide(v.data);
+     if(d.ok)apply(s.key,v.data,d);
+     else{ALLFLAGS.forEach(function(f){localStorage.removeItem("owen-pro-"+f)});localStorage.removeItem("owen-pro-all");localStorage.removeItem("owen-license");}}
+ }).catch(function(){});}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
+})();
+</script>
+<!-- /OWEN-LICENSE-V1 -->
+</body></html>
