@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="OCR Tool — Image to Text (English + Chinese), Free, Private" data-zh="OCR 工具 — 图片转文字（英文+中文），免费、隐私安全">OCR Tool — Image to Text (English + Chinese), Free, Private</title>
+<meta name="description" data-en-content="Extract text from images in English and Simplified Chinese, right in your browser. No upload, no signup. Powered by Tesseract.js." data-zh-content="在浏览器中提取图片里的英文和简体中文文字。不上传、无需注册。基于 Tesseract.js。" content="Extract text from images in English and Simplified Chinese, right in your browser. No upload, no signup. Powered by Tesseract.js.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#0f1115;color:#e8eaf0}
+.wrap{max-width:960px;margin:auto;padding:20px}header{text-align:center;padding:30px 0 6px}
+h1{font-size:34px;margin:0}.sub{color:#9aa3b2;margin:12px 0 18px;line-height:1.6}
+.card{background:#171b22;border:1px solid #262d38;border-radius:16px;padding:20px;margin:16px 0}
+.drop{border:2px dashed #3a4454;border-radius:14px;padding:36px 16px;text-align:center;cursor:pointer;color:#9aa3b2}
+.drop:hover,.drop.over{border-color:#ffb020;color:#e8eaf0}
+button{background:#ffb020;color:#111;border:0;padding:11px 20px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:#ffb020;border:1px solid #ffb020;padding:7px 14px;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+select{padding:9px;border-radius:10px;background:#0f1115;color:#e8eaf0;border:1px solid #3a4454}
+textarea{width:100%;min-height:200px;background:#0f1115;color:#e8eaf0;border:1px solid #262d38;border-radius:12px;padding:14px;font-size:15px;line-height:1.6}
+img.prev{max-width:100%;max-height:320px;border-radius:12px;display:none;margin:12px auto}
+.bar{height:10px;background:#262d38;border-radius:99px;overflow:hidden;display:none}.bar i{display:block;height:100%;width:0;background:#ffb020;transition:width .2s}
+.pill{display:inline-block;border:1px solid #3a4454;border-radius:999px;padding:5px 12px;margin:3px;font-size:13px;color:#9aa3b2}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px}.plan{border:2px solid #262d38;border-radius:16px;padding:20px}.plan.pro{border-color:#ffb020}
+.amt{font-size:34px;font-weight:800}.muted{color:#9aa3b2;font-size:14px;line-height:1.6}
+.lang{position:fixed;top:14px;right:16px;z-index:9}.lang button{padding:6px 12px;font-size:13px}.lang button.on{background:#ffb020;color:#111}
+#gate{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;background:#1d1710;border:1px solid #4a3a17;border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14px}
+@media(max-width:640px){.price{grid-template-columns:1fr}h1{font-size:26px}}
+</style><style id="mob-fix-v1">/* MOB-FIX-V1 */
+html,body{overflow-x:clip}
+img,canvas,video,svg{max-width:100%}
+pre,table{max-width:100%}
+@media(max-width:640px){
+ input,select,textarea{font-size:16px!important}
+ button,.btn,a.btn{min-height:40px}
+ #preview{overflow-wrap:anywhere}
+}
+</style>
+</head><body>
+<div class="lang"><button class="ghost" id="langEn" onclick="setLang('en')">EN</button> <button class="ghost" id="langZh" onclick="setLang('zh')">中文</button></div>
+<div class="wrap">
+<header><h1 data-en="🔍 OCR Tool — Image to Text" data-zh="🔍 OCR 图片转文字">🔍 OCR Tool — Image to Text</h1>
+<p class="sub" data-en="English + Simplified Chinese OCR, 100% in your browser. Images never leave your device — ideal for invoices, screenshots, ID documents and receipts." data-zh="英文+简体中文 OCR，全部在浏览器本地运行，图片不上传——适合发票、截图、证件、票据。">English + Simplified Chinese OCR, 100% in your browser. Images never leave your device — ideal for invoices, screenshots, ID documents and receipts.</p>
+<span class="pill" data-en="🔒 No upload" data-zh="🔒 不上传">🔒 No upload</span><span class="pill" data-en="EN + Chinese" data-zh="英文 + 中文">EN + Chinese</span><span class="pill" data-en="No signup" data-zh="免注册">No signup</span></header>
+
+<div id="gate"><span id="gateTxt"></span><button onclick="upgrade()" data-en="Go Pro — $9/mo, all tools" data-zh="升级 All-Access $9/月 · 全部工具">Go Pro — $9/mo, all tools</button></div>
+
+<div class="card">
+<div class="drop" id="drop"><div style="font-size:40px">🖼️</div><p data-en="Drop an image here, click to choose, or paste (Ctrl+V)" data-zh="拖入图片、点击选择，或直接粘贴（Ctrl+V）">Drop an image here, click to choose, or paste (Ctrl+V)</p><p class="muted">PNG · JPG · WebP · BMP</p></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<img class="prev" id="prev" data-en-alt="Preview" data-zh-alt="预览图" alt="Preview">
+<div class="row"><label for="langs" data-en="Language" data-zh="语言">Language</label>
+<select id="langs"><option value="eng+chi_sim" selected data-en="English + Chinese" data-zh="英文 + 中文">English + Chinese</option><option value="eng" data-en="English only" data-zh="仅英文">English only</option><option value="chi_sim" data-en="Chinese only" data-zh="仅中文">Chinese only</option></select>
+<button id="run" disabled data-en="Extract text" data-zh="提取文字">Extract text</button>
+<span class="muted" id="status"></span></div>
+<div class="bar" id="bar"><i id="barFill"></i></div>
+<p class="muted" data-en="First run downloads the OCR engine + language data (~15 MB) from CDN, then it's cached. Recognition runs locally." data-zh="首次运行从 CDN 下载 OCR 引擎+语言包（约15MB），之后缓存。识别在本地完成。">First run downloads the OCR engine + language data (~15 MB) from CDN, then it's cached. Recognition runs locally.</p>
+</div>
+
+<div class="card">
+<div class="row" style="justify-content:space-between"><strong data-en="Result" data-zh="识别结果">Result</strong><span class="muted" id="meta"></span></div>
+<textarea id="out" data-en-ph="Extracted text appears here…" data-zh-ph="识别出的文字会显示在这里…" placeholder="Extracted text appears here…"></textarea>
+<div class="row"><button class="ghost" onclick="copyOut()" data-en="Copy" data-zh="复制">Copy</button>
+<button class="ghost" onclick="downloadOut()" data-en="Download .txt" data-zh="下载 .txt">Download .txt</button>
+<span class="muted" id="copied"></span></div>
+</div>
+
+<div class="card"><h2 data-en="Pricing" data-zh="定价">Pricing</h2><div class="price">
+<div class="plan"><h3 data-en="Free" data-zh="免费版">Free</h3><div class="amt">$0</div><ul class="muted"><li data-en="3 images / day" data-zh="每天3张">3 images / day</li><li data-en="EN + Chinese" data-zh="英文 + 中文">EN + Chinese</li><li data-en="Copy & download text" data-zh="复制/下载文字">Copy &amp; download text</li></ul></div>
+<div class="plan pro"><h3 data-en="All-Access ⭐" data-zh="All-Access 全部工具 ⭐">All-Access ⭐</h3><div class="amt">$9 <small>/mo · $59/yr · $149 lifetime</small></div><ul class="muted"><li data-en="Unlimited images" data-zh="不限张数">Unlimited images</li><li data-en="Batch OCR (multiple files at once)" data-zh="批量识别多文件">Batch OCR (multiple files at once)</li><li data-en="Priority updates" data-zh="优先更新">Priority updates</li></ul>
+<button onclick="upgrade()" data-en="Get Pro" data-zh="购买专业版">Get Pro</button></div></div>
+<p class="muted" data-en="Powered by open-source Tesseract.js (Apache-2.0). Pro license key is emailed after checkout; enter it below to unlock." data-zh="基于开源 Tesseract.js（Apache-2.0）。付款后授权密钥发到邮箱，在下方输入解锁。">Powered by open-source Tesseract.js (Apache-2.0). Pro license key is emailed after checkout; enter it below to unlock.</p>
+<div class="row"><input id="lic" data-en-ph="License key" data-zh-ph="授权密钥" placeholder="License key" style="flex:1;padding:10px;border-radius:10px;background:#0f1115;color:#e8eaf0;border:1px solid #3a4454"><button class="ghost" onclick="activate()" data-en="Activate" data-zh="激活">Activate</button><span class="muted" id="licMsg"></span></div>
+</div>
+<p class="muted" style="text-align:center"><a href="/" style="color:#ffb020">owentemplates.com</a> · <span data-en="Support" data-zh="支持">Support</span>: shaoouso@hotmail.com</p>
+</div>
+<script>
+/* Multi-mirror library loader: China mirror first, then global CDNs. */
+window.__loadLib=function(urls,globalName){
+ if(window[globalName])return Promise.resolve(window[globalName]);
+ if(window.__loadLibPromise)return window.__loadLibPromise;
+ window.__loadLibPromise=(async function(){
+  var lastErr=null;
+  for(var i=0;i<urls.length;i++){
+   try{
+    await new Promise(function(resolve,reject){
+     var sc=document.createElement("script");sc.src=urls[i];sc.async=true;
+     var timer=setTimeout(function(){reject(new Error("timeout"))},15000);
+     sc.onload=function(){clearTimeout(timer);resolve();};
+     sc.onerror=function(){clearTimeout(timer);reject(new Error("load failed"));};
+     document.head.appendChild(sc);
+    });
+    if(window[globalName]){window.__libBase=urls[i];return window[globalName];}
+    lastErr=new Error("global missing");
+   }catch(e){lastErr=e;}
+  }
+  window.__loadLibPromise=null;
+  throw lastErr||new Error("library load failed");
+ })();
+ return window.__loadLibPromise;
+};
+</script><script>
+window.__ocrBases=[
+ "https://cdn.npmmirror.com/packages/tesseract.js/5.1.1/files",
+ "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1",
+ "https://unpkg.com/tesseract.js@5.1.1"];
+window.__ocrReady=function(){
+ return window.__loadLib(window.__ocrBases.map(function(b){return b+"/dist/tesseract.min.js";}),"Tesseract")
+  .then(function(t){
+   var loaded=window.__libBase||"";
+   window.__ocrBase=loaded.replace(/\/dist\/tesseract\.min\.js$/,"");
+   return t;
+  });
+};
+</script>
+<script>
+var CFG={tool:"ocr",creem:"https://www.creem.io/payment/prod_4F0a1jQTNGzNWfizwsEBbI",freePerDay:3};
+var lang=localStorage.getItem("owen-lang")||"en"; // EN default
+function setLang(l){l=l==="zh"?"zh":"en";lang=l;localStorage.setItem("owen-lang",l);document.documentElement.lang=l==="zh"?"zh-CN":"en";
+ document.querySelectorAll("[data-en]").forEach(function(e){e.textContent=e.getAttribute("data-"+l)});
+ document.querySelectorAll("[data-en-ph]").forEach(function(e){e.placeholder=e.getAttribute("data-"+l+"-ph")});
+ document.querySelectorAll("[data-en-content]").forEach(function(e){e.content=e.getAttribute("data-"+l+"-content")});
+ document.querySelectorAll("[data-en-alt]").forEach(function(e){e.alt=e.getAttribute("data-"+l+"-alt")});
+ document.getElementById("langEn").classList.toggle("on",l==="en");document.getElementById("langZh").classList.toggle("on",l==="zh");
+ gate();renderDyn();}
+function isPro(){return localStorage.getItem("owen-pro-"+CFG.tool)==="1"}
+function today(){return new Date().toISOString().slice(0,10)}
+function used(){try{var u=JSON.parse(localStorage.getItem("owen-use-"+CFG.tool)||"{}");return u.d===today()?u.n:0}catch(e){return 0}}
+function bump(n){localStorage.setItem("owen-use-"+CFG.tool,JSON.stringify({d:today(),n:used()+n}));gate()}
+function gate(){var g=document.getElementById("gateTxt");if(!g)return;
+ g.textContent=isPro()?(lang==="zh"?"专业版已解锁 · 不限量":"Pro unlocked · unlimited"):
+ (lang==="zh"?"免费版：每天 "+CFG.freePerDay+" 张 · 今日已用 "+used()+"/"+CFG.freePerDay+" · 批量识别为专业版功能":
+ "Free: "+CFG.freePerDay+" images/day · used "+used()+"/"+CFG.freePerDay+" today · batch OCR is Pro");}
+var lastMeta=null,lastStatus=null,lastCopied=false,lastLic=null;
+var STATUS_LABELS={"loading tesseract core":["Loading OCR engine","加载 OCR 引擎"],"initializing tesseract":["Initializing engine","初始化引擎"],"loading language traineddata":["Loading language data","加载语言包"],"initializing api":["Preparing","准备中"],"recognizing text":["Recognizing text","正在识别文字"]};
+function renderDyn(){var T=function(en,zh){return lang==="zh"?zh:en};
+ if(lastStatus){var s=lastStatus;
+  document.getElementById("status").textContent=s.k==="selected"?s.n+T(" image(s) selected"," 张已选"):
+   s.k==="progress"?(STATUS_LABELS[s.raw]||["Working","处理中"])[lang==="zh"?1:0]+" "+s.pct+"%":
+   s.k==="done"?"✓":s.k==="liberror"?T("OCR engine failed to load from all mirrors — check your connection and retry.","OCR 引擎从所有镜像加载失败——请检查网络后重试。"):T("Recognition failed — please try again.","识别失败，请重试。");}
+ document.getElementById("meta").textContent=lastMeta?T("Avg confidence ","平均置信度 ")+lastMeta.conf+"% · "+document.getElementById("out").value.length+T(" chars"," 字符"):"";
+ document.getElementById("copied").textContent=lastCopied?T("✓ Copied","✓ 已复制"):"";
+ document.getElementById("licMsg").textContent=lastLic==="ok"?T("✓ Pro unlocked","✓ 专业版已解锁"):lastLic==="bad"?T("Invalid key","密钥无效"):"";}
+function upgrade(){if(CFG.creem.indexOf("CREEM_URL_")!==0){location.href=CFG.creem;return}
+ alert(lang==="zh"?"付费开通即将上线，邮件预订 shaoouso@hotmail.com":"Checkout launching soon — email shaoouso@hotmail.com to pre-order");}
+async function __creemActivate(k){try{
+ var call=async function(path,b){var r=await fetch("https://api.creem.io/v1/client/licenses/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});var d=null;try{d=await r.json()}catch(e){}return{status:r.status,data:d}};
+ var v=await call("validate",{key:k}); if(v.status!==200||!v.data)return false; var r=v.data;
+ if(r.status==="inactive"){var a=await call("activate",{key:k,instance_name:"owentemplates.com"}); if(a.status===200&&a.data)r=a.data;}
+ if(r.status!=="active"&&r.status!=="inactive")return false;
+ if(r.expires_at&&Date.parse(r.expires_at)<Date.now())return false;
+ if(r.product_id!=="prod_3OOlv805xgMXN4RWl4Fbh4"&&r.product_id!=="prod_4epyNJIgx1ZEc1IHJKR8mX")return false;
+ localStorage.setItem("owen-license",JSON.stringify({key:k,product_id:r.product_id,status:r.status,ts:Date.now()}));
+ localStorage.setItem("owen-pro-"+CFG.tool,"1"); return true;}catch(e){return false}}
+async function activate(){var k=document.getElementById("lic").value.trim();
+ if(!k){lastLic="bad";renderDyn();return}
+ lastLic=(await __creemActivate(k))?"ok":"bad";gate();renderDyn();}
+var files=[],worker=null,workerLangs="";
+var drop=document.getElementById("drop"),fileIn=document.getElementById("file"),runBtn=document.getElementById("run");
+drop.onclick=function(){fileIn.click()};
+drop.ondragover=function(e){e.preventDefault();drop.classList.add("over")};
+drop.ondragleave=function(){drop.classList.remove("over")};
+drop.ondrop=function(e){e.preventDefault();drop.classList.remove("over");setFiles(e.dataTransfer.files)};
+fileIn.onchange=function(){setFiles(fileIn.files)};
+document.addEventListener("paste",function(e){var items=[].slice.call(e.clipboardData.items).filter(function(i){return i.type.indexOf("image")===0});
+ if(items.length)setFiles(items.map(function(i){return i.getAsFile()}))});
+function setFiles(list){files=[].slice.call(list).filter(function(f){return f&&f.type.indexOf("image")===0});
+ if(!files.length)return;
+ if(files.length>1&&!isPro()){alert(lang==="zh"?"批量识别是专业版功能，免费版处理第一张":"Batch OCR is Pro — free plan processes the first image");files=files.slice(0,1)}
+ var img=document.getElementById("prev");img.src=URL.createObjectURL(files[0]);img.style.display="block";
+ runBtn.disabled=false;lastStatus={k:"selected",n:files.length};renderDyn();}
+async function getWorker(langs){if(worker&&workerLangs===langs)return worker;
+ if(worker)await worker.terminate();
+ await window.__ocrReady();
+ var base=window.__ocrBase||"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1";
+ var coreBase=base.indexOf("npmmirror")>=0?
+  "https://cdn.npmmirror.com/packages/tesseract.js-core/5.1.0/files":
+  base.replace("tesseract.js@5.1.1","tesseract.js-core@5.1.0");
+ worker=await Tesseract.createWorker(langs.split("+"),1,{
+  workerPath:base+"/dist/worker.min.js",
+  corePath:coreBase,
+  langPath:"https://tessdata.projectnaptha.com/4.0.0",
+  logger:function(m){
+   if(m.status==="recognizing text"){document.getElementById("bar").style.display="block";
+     document.getElementById("barFill").style.width=Math.round(m.progress*100)+"%"}
+   lastStatus={k:"progress",raw:m.status,pct:Math.round((m.progress||0)*100)};renderDyn();}});
+ workerLangs=langs;return worker;}
+runBtn.onclick=async function(){
+ if(!isPro()&&used()+files.length>CFG.freePerDay){upgrade();return}
+ runBtn.disabled=true;var out=document.getElementById("out");out.value="";
+ try{var w=await getWorker(document.getElementById("langs").value);var confs=[];
+  for(var i=0;i<files.length;i++){var r=await w.recognize(files[i]);
+   out.value+=(files.length>1?("=== "+files[i].name+" ===\n"):"")+r.data.text.trim()+"\n\n";confs.push(r.data.confidence)}
+  bump(files.length);
+  lastMeta={conf:Math.round(confs.reduce(function(a,b){return a+b},0)/confs.length)};
+  lastStatus={k:"done"};renderDyn();
+ }catch(e){lastStatus={k:typeof Tesseract==="undefined"?"liberror":"error"};renderDyn()}
+ document.getElementById("bar").style.display="none";runBtn.disabled=false;};
+function copyOut(){navigator.clipboard.writeText(document.getElementById("out").value);
+ lastCopied=true;renderDyn()}
+function downloadOut(){var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([document.getElementById("out").value],{type:"text/plain;charset=utf-8"}));
+ a.download="ocr-result.txt";a.click()}
+setLang(lang);
+</script>
+
+
+
+
+
+
+<p class="owen-single-link" style="text-align:center;font-size:13px;opacity:.85;margin:14px auto">Single tool <b>$5/mo</b> · All tools <b>$9/mo</b> — <a href="https://www.creem.io/payment/prod_678cgzlbpPsSyhQXZ5qoid" style="color:#f5b301;text-decoration:underline">Get this tool $5/mo</a> · 单个工具 <b>$5/月</b> · 全部工具 <b>$9/月</b> — <a href="https://www.creem.io/payment/prod_678cgzlbpPsSyhQXZ5qoid" style="color:#f5b301;text-decoration:underline">只买这个 $5/月</a></p><!-- OWEN-LICENSE-V1 -->
+<script>
+(function(){
+var PRODUCTS={"prod_4oW4TdST9i5by4FkFQ0PTD":["formula"],"prod_4efcHNQLhsd0u2yV6RsSuJ":["invoice"],"prod_6QXJu8AoibaRZkeT4kxD7o":["ats"],"prod_5kWiz3lRB1lzutxQIkVXa5":["hook"],"prod_6qztmEWBIylyNTzvk8C82K":["profit"],"prod_7YphuK8ZiMa4NwzylThkTK":["contract"],"prod_1TTdYFUAed25qivXxgYCd2":["pdf-toolkit"],"prod_52jRmXEqahBFSbBxbnesWj":["image-toolkit"],"prod_2iPLfheXcwOsO6Au7aNOMk":["qr-generator"],"prod_678cgzlbpPsSyhQXZ5qoid":["ocr"],"prod_3gpkOq4pckbaKnylhDLSu4":["transcriber"],"prod_3BF2Gsq3vf9nV2de89dza6":["ai-summarizer","ai-sentiment","ai-bg-remover","ai"],"prod_4teCmduCN1CCkOArftDsZg":["json"],"prod_4qyHEc4IJ2KhPQW6lkB5lo":["regex"],"prod_5EYyX6IAuPWoHB0UrPxB30":["markdown"],"prod_2mAHpt3VSlKnf3fs4oluU7":["color"],
+ "prod_6YnjyjZFBGTQJDSEBRn0Ii":["formula"],"prod_5lFIOSyErHzhwLc4TBkCIv":["invoice"],
+ "prod_Spzo5bhuzYvw0fKuDQ1Dr":["ats"],"prod_3C0L2W3BKIayXZ7QX8mqjU":["hook"],
+ "prod_3zA6Pv5dEo5G3vNfSHzK7v":["profit"],"prod_5gvqOGOgF0jy4v5wk1KXsM":["contract"],
+ "prod_KZf9YH6G4lotLCpmvp7Vc":["pdf-toolkit"],"prod_25K9WfoHVstWW9vrPavxXP":["image-toolkit"],
+ "prod_4M0HlOmhflD9rRRwiAd0s7":["qr-generator"],"prod_3OOlv805xgMXN4RWl4Fbh4":["ocr"],
+ "prod_6SWrxrb2qKm5XByI1PG1QC":["transcriber"],
+ "prod_2BWGYRp79rvx9DD84KYHig":["ai-summarizer","ai-sentiment","ai-bg-remover","ai"],
+ "prod_4AhTkPxXRTwTRw2Eulu12f":["json"],"prod_32bc1SB7XhhOjNhIU3XRvK":["regex"],
+ "prod_4ipdhbUOdQrDtWUPKYy9uA":["markdown"],"prod_5LZHGLr6YM3B5uex9PMVH3":["color"]};
+var ALL="prod_4epyNJIgx1ZEc1IHJKR8mX";
+var ALLS=[ALL,"prod_4F0a1jQTNGzNWfizwsEBbI","prod_73GTDryhU6ryzxfOlLhmpV","prod_3FWbH055wnyqDKElbLJrw3"];
+var ALLFLAGS=["formula","invoice","ats","hook","profit","contract","pdf-toolkit","image-toolkit","qr-generator","ocr","transcriber","ai-summarizer","ai-sentiment","ai-bg-remover","ai","json","regex","markdown","color"];
+function decide(r){ // pure: license response -> {ok,flags,reason}
+ if(!r||typeof r!=="object")return{ok:false,reason:"bad"};
+ if(r.status==="expired")return{ok:false,reason:"expired"};
+ if(r.status==="disabled")return{ok:false,reason:"disabled"};
+ if(r.status!=="active"&&r.status!=="inactive")return{ok:false,reason:"status"};
+ if(r.expires_at&&Date.parse(r.expires_at)<Date.now())return{ok:false,reason:"expired"};
+ if(ALLS.indexOf(r.product_id)>=0)return{ok:true,flags:ALLFLAGS.slice(),all:true};
+ var f=PRODUCTS[r.product_id]; if(!f)return{ok:false,reason:"product"};
+ return{ok:true,flags:f.slice()};}
+window.__owenLicense={decide:decide,PRODUCTS:PRODUCTS,ALL:ALL,ALLS:ALLS};
+function lang(){return localStorage.getItem("owen-lang")==="zh"?"zh":"en";}
+var T={en:{btn:"Activate Pro",title:"Activate Pro license",ph:"Paste license key from your Creem receipt email",go:"Activate",checking:"Checking…",ok:"Pro activated on this device 🎉 Reloading…",okAll:"All-Access activated — every tool unlocked 🎉 Reloading…",active:"Pro active ✓",bad:"Key not recognized. Check for typos, or activation may not be enabled yet — email shaoouso@hotmail.com with your receipt and we'll sort it out.",expired:"This license has expired.",disabled:"This license is disabled. Email shaoouso@hotmail.com.",product:"This key is for a different product.",net:"Network error — please retry.",empty:"Please paste your license key.",tipTitle:"How Pro stays unlocked",tip:"After payment, Creem emails you a license key. Paste it here once — it is stored in this browser, so Pro stays unlocked next time you open the site, even after closing the browser. New device/browser or cleared data? Paste the same key again (up to 3 devices). Single-tool ($5/mo), All-Access monthly ($9) and yearly ($59) plans auto-renew; if you cancel, Pro lasts until the end of the paid period, then free quotas return. Lifetime ($149) never expires.",note:"No account needed: your key is stored in this browser. On a new device, just paste the same key again (up to 3 devices)."},
+zh:{btn:"激活 Pro",title:"激活 Pro 授权",ph:"粘贴 Creem 收据邮件里的 license key",go:"激活",checking:"验证中…",ok:"Pro 已在本设备激活 🎉 刷新中…",okAll:"All-Access 已激活，全部工具解锁 🎉 刷新中…",active:"Pro 已激活 ✓",bad:"无法识别该 key。请检查拼写，或激活功能尚未开启——把收据发到 shaoouso@hotmail.com 我们帮你处理。",expired:"该授权已过期。",disabled:"该授权已被禁用，请联系 shaoouso@hotmail.com。",product:"该 key 属于其他产品。",net:"网络错误，请重试。",empty:"请先粘贴 license key。",tipTitle:"付费后如何保持 Pro",tip:"付款后 Creem 会邮件发 license key。在这里粘贴一次即可——key 保存在本浏览器，下次打开网站（哪怕关过浏览器）自动保持 Pro。换设备/浏览器或清除了数据，重新粘贴同一个 key 即可（最多 3 台）。单工具（$5/月）、All-Access 月付（$9）与年付（$59）自动续费；取消后 Pro 保持到已付周期结束，之后回到免费额度。终身版（$149）永不过期。",note:"无需账号：key 保存在本浏览器。换设备时粘贴同一个 key 即可（最多3台）。"}};
+function saved(){try{return JSON.parse(localStorage.getItem("owen-license")||"null")}catch(e){return null}}
+function apply(key,r,d){localStorage.setItem("owen-license",JSON.stringify({key:key,product_id:r.product_id,status:r.status,expires_at:r.expires_at||null,ts:Date.now()}));
+ d.flags.forEach(function(f){localStorage.setItem("owen-pro-"+f,"1")});
+ if(d.all)localStorage.setItem("owen-pro-all","1");}
+async function call(path,body){var res=await fetch("https://api.creem.io/v1/client/licenses/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ var data=null;try{data=await res.json()}catch(e){}
+ return{status:res.status,data:data};}
+async function activate(key){
+ var v=await call("validate",{key:key});
+ if(v.status===404)return{err:"bad"};
+ if(v.status!==200||!v.data)return{err:"net"};
+ var r=v.data;
+ if(r.status==="inactive"){var a=await call("activate",{key:key,instance_name:"owentemplates.com"});
+   if(a.status===200&&a.data)r=a.data; else if(a.status===404)return{err:"bad"};}
+ var d=decide(r); if(!d.ok)return{err:d.reason};
+ apply(key,r,d); return{ok:true,all:!!d.all};}
+function build(){
+ var s=saved(),t=T[lang()];
+ var wrap=document.createElement("div");wrap.className="owen-ui";
+ wrap.innerHTML='<div style="position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:8px;align-items:center"><button id="owen-lic-tip-btn" aria-label="How Pro activation works" title="!" style="width:22px;height:22px;padding:0;border-radius:50%;background:rgba(22,24,29,.85);color:#f5b301;border:1px solid rgba(245,179,1,.55);font-size:13px;line-height:1;cursor:pointer;opacity:.85">i</button><button id="owen-lic-btn" style="background:#f5b301;color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)">'+(s?t.active:t.btn)+'</button></div>'
+ +'<div id="owen-lic-tip" role="tooltip" style="display:none;position:fixed;right:16px;bottom:64px;z-index:10000;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #f5b301;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif;font-size:13px;line-height:1.6"><div id="owen-lic-tip-title" style="font-weight:700;margin-bottom:6px;color:#f5b301">'+t.tipTitle+'</div><div id="owen-lic-tip-body">'+t.tip+'</div></div>'
+ +'<div id="owen-lic-panel" style="display:none;position:fixed;right:16px;bottom:64px;z-index:9999;width:min(340px,calc(100vw - 32px));background:#16181d;color:#eee;border:1px solid #333;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.5);font-family:system-ui,sans-serif">'
+ +'<div id="owen-lic-title" style="font-weight:700;margin-bottom:8px">'+t.title+'</div>'
+ +'<input id="owen-lic-key" placeholder="'+t.ph+'" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #444;background:#0d0f12;color:#eee;margin-bottom:8px">'
+ +'<button id="owen-lic-go" style="width:100%;padding:10px;border:0;border-radius:8px;background:#f5b301;color:#111;font-weight:700;cursor:pointer">'+t.go+'</button>'
+ +'<div id="owen-lic-msg" role="alert" aria-live="polite" style="display:none;font-size:13px;margin-top:8px;line-height:1.5;padding:8px 10px;border-radius:8px"></div>'
+ +'<div id="owen-lic-note" style="font-size:12px;color:#999;margin-top:8px;line-height:1.5">'+t.note+'</div>'
+ +'<div style="font-size:13px;margin-top:10px;line-height:1.7"><a href="https://www.creem.io/payment/prod_4F0a1jQTNGzNWfizwsEBbI" style="color:#f5b301" id="owen-lic-all1">All-Access $9/mo</a> · <a href="https://www.creem.io/payment/prod_73GTDryhU6ryzxfOlLhmpV" style="color:#f5b301" id="owen-lic-all2">$59/yr (save 45%)</a> · <a href="https://www.creem.io/payment/prod_3FWbH055wnyqDKElbLJrw3" style="color:#f5b301" id="owen-lic-all3">Lifetime $149</a></div></div>';
+ document.body.appendChild(wrap);
+ function relabel(){var tt=T[lang()];
+   wrap.querySelector("#owen-lic-btn").textContent=s?tt.active:tt.btn;
+   wrap.querySelector("#owen-lic-title").textContent=tt.title;
+   wrap.querySelector("#owen-lic-key").placeholder=tt.ph;
+   wrap.querySelector("#owen-lic-go").textContent=tt.go;
+   wrap.querySelector("#owen-lic-note").textContent=tt.note;
+   wrap.querySelector("#owen-lic-tip-title").textContent=tt.tipTitle;
+   wrap.querySelector("#owen-lic-tip-body").textContent=tt.tip;
+   wrap.querySelector("#owen-lic-tip-btn").setAttribute("aria-label",lang()==="zh"?"Pro 激活说明":"How Pro activation works");
+   var zh=lang()==="zh";
+   wrap.querySelector("#owen-lic-all1").textContent=zh?"All-Access $9/月":"All-Access $9/mo";
+   wrap.querySelector("#owen-lic-all2").textContent=zh?"$59/年（省 45%）":"$59/yr (save 45%)";
+   wrap.querySelector("#owen-lic-all3").textContent=zh?"终身 $149":"Lifetime $149";}
+ relabel();
+ if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(relabel);
+ var panel=wrap.querySelector("#owen-lic-panel"),msg=wrap.querySelector("#owen-lic-msg"),input=wrap.querySelector("#owen-lic-key");
+ var lastMsg=null;
+ function showMsg(key,kind){lastMsg={key:key,kind:kind};var tt=T[lang()];
+   msg.textContent=tt[key]||tt.bad;msg.style.display="block";
+   if(kind==="ok"){msg.style.background="rgba(46,160,67,.18)";msg.style.color="#7ee787";msg.style.border="1px solid #2ea043";}
+   else if(kind==="info"){msg.style.background="rgba(245,179,1,.15)";msg.style.color="#ffd75e";msg.style.border="1px solid #f5b301";}
+   else{msg.style.background="rgba(248,81,73,.18)";msg.style.color="#ffa198";msg.style.border="1px solid #f85149";}}
+ if(window.OwenGate&&OwenGate.onLangChange)OwenGate.onLangChange(function(){if(lastMsg)showMsg(lastMsg.key,lastMsg.kind);});
+ if(s)input.value=s.key||"";
+ var tip=wrap.querySelector("#owen-lic-tip");
+ wrap.querySelector("#owen-lic-btn").onclick=function(){tip.style.display="none";panel.style.display=panel.style.display==="none"?"block":"none";};
+ wrap.querySelector("#owen-lic-tip-btn").onclick=function(){panel.style.display="none";tip.style.display=tip.style.display==="none"?"block":"none";};
+ wrap.querySelector("#owen-lic-go").onclick=async function(){
+   var key=input.value.trim();
+   if(!key){showMsg("empty","err");input.focus();return;}
+   showMsg("checking","info");
+   try{var r=await activate(key);
+     if(r.ok){showMsg(r.all?"okAll":"ok","ok");setTimeout(function(){location.reload()},900);}
+     else showMsg(T[lang()][r.err]?r.err:"bad","err");
+   }catch(e){showMsg("net","err");}};
+ // silent revalidate saved key (revoke/expire), keep flags on network failure
+ if(s&&s.key){call("validate",{key:s.key}).then(function(v){
+   if(v.status===200&&v.data){var d=decide(v.data);
+     if(d.ok)apply(s.key,v.data,d);
+     else{ALLFLAGS.forEach(function(f){localStorage.removeItem("owen-pro-"+f)});localStorage.removeItem("owen-pro-all");localStorage.removeItem("owen-license");}}
+ }).catch(function(){});}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
+})();
+</script>
+<!-- /OWEN-LICENSE-V1 -->
+</body></html>
