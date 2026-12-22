@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var l="en";try{var q=new URLSearchParams(location.search).get("lang");var saved=localStorage.getItem("owen-soft-lang");if(q==="zh"||q==="en")l=q;else if(saved==="zh"||saved==="en")l=saved;}catch(e){}document.documentElement.lang=(l==="en"?"en":"zh-CN");document.documentElement.dataset.lang=l;})();</script>
 <title>Owen Soft 正版软件替代库｜付费软件的合法免费替代与中文教程</title>
 <meta name="description" content="40 款付费软件的合法免费/开源替代目录与官方下载链接，永久免费看。付费的是中文「迁移包」：设计/视频/办公科研/开发四套从付费软件转到免费替代的实操手册+邮件答疑。本站不提供破解版或盗版密钥。">
 <link rel="canonical" href="https://owentemplates.com/soft/">
@@ -107,139 +108,143 @@ footer a{color:#7dd3a8}footer .brand{color:#fff;font-weight:800;font-size:17px;m
 .steps code{background:#eef3f8;border-radius:6px;padding:1px 7px;font-family:inherit;font-weight:700}
 .modal .btn{width:100%;text-align:center;margin-top:4px}
 .modal .fine{color:var(--muted);font-size:13px;text-align:center;margin:12px 0 0}
-@media(max-width:560px){.nav nav a.hide-s{display:none}.hero{padding:44px 0 42px}section{padding-top:40px}}
+.lang-toggle{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;flex:none;background:#fff}
+.lang-toggle button{border:0;background:transparent;padding:6px 13px;font-weight:700;cursor:pointer;color:var(--muted);font-size:14px;line-height:1.4}
+.lang-toggle button.active{background:var(--ink);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+@media(max-width:560px){.nav{gap:10px}.nav nav{gap:10px;font-size:14px}.logo{font-size:17px}.lang-toggle button{padding:5px 10px}.nav nav a.hide-s{display:none}.nav nav a{white-space:nowrap}.nav nav a:last-child{display:none}.hero{padding:44px 0 42px}section{padding-top:40px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="logo" href="#top">Owen <span>Soft</span></a>
-<nav aria-label="主导航">
-<a href="#catalog">软件目录</a><a href="#packs" class="hide-s">迁移包</a><a href="#pricing">定价</a><a href="#faq" class="hide-s">常见问题</a><a href="https://owentemplates.com">Owen Tools</a>
-</nav></div></header>
+<nav aria-label="主导航" data-i18n-aria="nav.aria">
+<a href="#catalog" data-i18n="nav.catalog">软件目录</a><a href="#packs" class="hide-s" data-i18n="nav.packs">迁移包</a><a href="#pricing" data-i18n="nav.pricing">定价</a><a href="#faq" class="hide-s" data-i18n="nav.faq">常见问题</a><a href="https://owentemplates.com">Owen Tools</a>
+</nav><div class="lang-toggle" role="group" aria-label="Language / 语言"><button type="button" data-lang-btn="zh" aria-pressed="false">中文</button><button type="button" data-lang-btn="en" aria-pressed="true" class="active">EN</button></div></div></header>
 
 <div class="hero" id="top"><div class="wrap">
-<span class="kicker">OWEN SOFT · 正版软件替代库</span>
-<h1>付费软件太贵？<br>先看<em>合法免费替代</em>。</h1>
-<p class="lead">Photoshop、Office、Premiere、MATLAB……很多付费软件都有成熟的免费或开源替代。下面的 <strong>40 条替代目录和官方下载链接永久免费</strong>，直接点就能下，不用注册、不用付费。</p>
-<div class="hero-cta"><a class="btn btn-green" href="#catalog">免费看目录，直接下载</a><a class="btn btn-ghost" href="#packs">付费迁移包是什么？</a></div>
-<div class="hero-note"><strong>先说清楚，免得误会：</strong>目录和下载链接是免费的，本站不提供破解版、不提供盗版密钥。付费买的不是软件、也不是目录，而是四套中文「迁移包」实操手册（怎么从付费软件顺畅转到免费替代）加邮件答疑——不买也完全能用免费目录。</div>
+<span class="kicker" data-i18n="hero.kicker">OWEN SOFT · 正版软件替代库</span>
+<h1 data-i18n-html="hero.h1">付费软件太贵？<br>先看<em>合法免费替代</em>。</h1>
+<p class="lead" data-i18n-html="hero.lead">Photoshop、Office、Premiere、MATLAB……很多付费软件都有成熟的免费或开源替代。下面的 <strong>40 条替代目录和官方下载链接永久免费</strong>，直接点就能下，不用注册、不用付费。</p>
+<div class="hero-cta"><a class="btn btn-green" href="#catalog" data-i18n="hero.cta1">免费看目录，直接下载</a><a class="btn btn-ghost" href="#packs" data-i18n="hero.cta2">付费迁移包是什么？</a></div>
+<div class="hero-note" data-i18n-html="hero.note"><strong>先说清楚，免得误会：</strong>目录和下载链接是免费的，本站不提供破解版、不提供盗版密钥。付费买的不是软件、也不是目录，而是四套中文「迁移包」实操手册（怎么从付费软件顺畅转到免费替代）加邮件答疑——不买也完全能用免费目录。</div>
 <div class="hero-stats">
-<div><b id="stat-count">40</b><span>款付费软件的替代方案</span></div>
-<div><b>8</b><span>大使用场景分类</span></div>
-<div><b>¥0</b><span>目录与官方下载，永久免费</span></div>
+<div><b id="stat-count">40</b><span data-i18n="hero.stat1">款付费软件的替代方案</span></div>
+<div><b>8</b><span data-i18n="hero.stat2">大使用场景分类</span></div>
+<div><b>¥0</b><span data-i18n="hero.stat3">目录与官方下载，永久免费</span></div>
 </div>
 </div></div>
 
 <main class="wrap">
 <section id="catalog" aria-labelledby="catalog-h">
-<h2 id="catalog-h">免费替代目录</h2>
-<p class="sub">左边是你原本想买的付费软件，右边是合法免费替代，点按钮直达官方下载页——这一整块永久免费，不设付费墙。装完不会用、快捷键全变了、文件兼容出问题？那才是下面付费迁移包解决的事。</p>
+<h2 id="catalog-h" data-i18n="catalog.h">免费替代目录</h2>
+<p class="sub" data-i18n="catalog.sub">左边是你原本想买的付费软件，右边是合法免费替代，点按钮直达官方下载页——这一整块永久免费，不设付费墙。装完不会用、快捷键全变了、文件兼容出问题？那才是下面付费迁移包解决的事。</p>
 <div class="toolbar">
 <label class="searchbox">
 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-<input id="search" type="search" placeholder="搜索软件名，如 Photoshop、Office、剪辑、统计…" aria-label="搜索软件">
+<input id="search" type="search" placeholder="搜索软件名，如 Photoshop、Office、剪辑、统计…" aria-label="搜索软件" data-i18n-ph="search.ph" data-i18n-aria="search.aria">
 </label>
-<div class="filters" id="filters" role="group" aria-label="按分类筛选"></div>
+<div class="filters" id="filters" role="group" aria-label="按分类筛选" data-i18n-aria="filters.aria"></div>
 <p class="count" id="count" aria-live="polite"></p>
 </div>
 <div class="grid" id="grid"></div>
-<p class="empty" id="empty">没有找到匹配的软件。换个关键词试试；实在找不到，发邮件到 shaoouso@hotmail.com 免费问我们帮你找替代。</p>
+<p class="empty" id="empty" data-i18n="catalog.empty">没有找到匹配的软件。换个关键词试试；实在找不到，发邮件到 shaoouso@hotmail.com 免费问我们帮你找替代。</p>
 </section>
 
 <section id="packs" aria-labelledby="packs-h">
-<h2 id="packs-h">付费的是「迁移包」，不是目录</h2>
-<p class="sub">目录免费，软件免费。真正费时间的是迁移：快捷键全变、界面找不到、旧文件打开乱版、导出参数不知道填多少。我们把四个最高频场景写成了成体系的中文实操手册，付款核对后以文件形式发到你的邮箱，永久保存在你自己手里。</p>
+<h2 id="packs-h" data-i18n="packs.h">付费的是「迁移包」，不是目录</h2>
+<p class="sub" data-i18n="packs.sub">目录免费，软件免费。真正费时间的是迁移：快捷键全变、界面找不到、旧文件打开乱版、导出参数不知道填多少。我们把四个最高频场景写成了成体系的中文实操手册，付款核对后以文件形式发到你的邮箱，永久保存在你自己手里。</p>
 <div class="pack-grid">
-<article class="pack"><span class="no">迁移包 01 · 设计</span><h3>Photoshop / Illustrator → GIMP / Inkscape / Photopea</h3>
-<p>你能得到：</p><ul><li>中文安装与界面语言设置</li><li>PS→GIMP、AI→Inkscape 快捷键与菜单对照表</li><li>抠图、图层蒙版、矢量描摹分步做法</li><li>印刷导出与小红书/抖音/公众号/B站尺寸表</li><li>PSD/AI 文件兼容的真实限制说明</li><li>7 天练习任务清单</li></ul>
-<p class="fit"><b>适合：</b>做海报、封面、社媒图、轻度修图的人。<br><span class="no-fit"><b>不适合：</b></span>靠 CMYK 印刷流程和 Adobe 插件生态吃饭的专业设计师。</p></article>
-<article class="pack"><span class="no">迁移包 02 · 视频</span><h3>Premiere / Camtasia / Bandicam → DaVinci Resolve 免费版 / OBS / Shotcut</h3>
-<p>你能得到：</p><ul><li>OBS 录制设置：码率、编码器、场景搭建</li><li>Resolve 剪辑全流程：粗剪、字幕、调色、音频</li><li>B站/抖音/YouTube 导出预设参数表，照填即可</li><li>手机素材卡顿、音画不同步等常见坑</li><li>发布前检查清单</li></ul>
-<p class="fit"><b>适合：</b>短视频、vlog、录课、游戏录制的创作者。<br><span class="no-fit"><b>不适合：</b></span>需要团队协作工程和 Premiere 插件链的专业后期。</p></article>
-<article class="pack"><span class="no">迁移包 03 · 办公科研</span><h3>Office / Acrobat / EndNote / SPSS → LibreOffice / Zotero / JASP</h3>
-<p>你能得到：</p><ul><li>docx/xlsx 兼容注意事项与默认格式设置</li><li>论文样式、目录、页眉页脚排版流程</li><li>Zotero 文献抓取、插入引用、GB/T 7714 样式</li><li>JASP 描述统计、t 检验、方差分析、回归上手</li><li>PDF 导出、批注、合并拆分工作流</li><li>论文提交前检查清单</li></ul>
-<p class="fit"><b>适合：</b>学生、研究生、日常办公写文档做表的人。<br><span class="no-fit"><b>不适合：</b></span>重度依赖 VBA 宏和机构专属 EndNote 模板的人。</p></article>
-<article class="pack"><span class="no">迁移包 04 · 开发</span><h3>Sublime / JetBrains / WinRAR / IDM → VS Code / 7-Zip</h3>
-<p>你能得到：</p><ul><li>VS Code 扩展清单：名称+用途，按需装不臃肿</li><li>可直接粘贴的 settings.json 示例</li><li>Sublime/JetBrains → VS Code 快捷键对照</li><li>Git 基础配置与 SSH 密钥步骤</li><li>终端工具清单与新电脑装机检查清单</li></ul>
-<p class="fit"><b>适合：</b>写代码、做网站、想把开发环境一次配好的人。<br><span class="no-fit"><b>不适合：</b></span>离不开 JetBrains 深度重构与数据库工具的人。</p></article>
+<article class="pack"><span class="no" data-i18n="pack1.no">迁移包 01 · 设计</span><h3>Photoshop / Illustrator → GIMP / Inkscape / Photopea</h3>
+<p data-i18n="pack.get">你能得到：</p><ul><li data-i18n="pack.li0">中文安装与界面语言设置</li><li data-i18n="pack.li1">PS→GIMP、AI→Inkscape 快捷键与菜单对照表</li><li data-i18n="pack.li2">抠图、图层蒙版、矢量描摹分步做法</li><li data-i18n="pack.li3">印刷导出与小红书/抖音/公众号/B站尺寸表</li><li data-i18n="pack.li4">PSD/AI 文件兼容的真实限制说明</li><li data-i18n="pack.li5">7 天练习任务清单</li></ul>
+<p class="fit" data-i18n-html="pack1.fit"><b>适合：</b>做海报、封面、社媒图、轻度修图的人。<br><span class="no-fit"><b>不适合：</b></span>靠 CMYK 印刷流程和 Adobe 插件生态吃饭的专业设计师。</p></article>
+<article class="pack"><span class="no" data-i18n="pack2.no">迁移包 02 · 视频</span><h3 data-i18n="pack2.title">Premiere / Camtasia / Bandicam → DaVinci Resolve 免费版 / OBS / Shotcut</h3>
+<p data-i18n="pack.get">你能得到：</p><ul><li data-i18n="pack.li6">OBS 录制设置：码率、编码器、场景搭建</li><li data-i18n="pack.li7">Resolve 剪辑全流程：粗剪、字幕、调色、音频</li><li data-i18n="pack.li8">B站/抖音/YouTube 导出预设参数表，照填即可</li><li data-i18n="pack.li9">手机素材卡顿、音画不同步等常见坑</li><li data-i18n="pack.li10">发布前检查清单</li></ul>
+<p class="fit" data-i18n-html="pack2.fit"><b>适合：</b>短视频、vlog、录课、游戏录制的创作者。<br><span class="no-fit"><b>不适合：</b></span>需要团队协作工程和 Premiere 插件链的专业后期。</p></article>
+<article class="pack"><span class="no" data-i18n="pack3.no">迁移包 03 · 办公科研</span><h3>Office / Acrobat / EndNote / SPSS → LibreOffice / Zotero / JASP</h3>
+<p data-i18n="pack.get">你能得到：</p><ul><li data-i18n="pack.li11">docx/xlsx 兼容注意事项与默认格式设置</li><li data-i18n="pack.li12">论文样式、目录、页眉页脚排版流程</li><li data-i18n="pack.li13">Zotero 文献抓取、插入引用、GB/T 7714 样式</li><li data-i18n="pack.li14">JASP 描述统计、t 检验、方差分析、回归上手</li><li data-i18n="pack.li15">PDF 导出、批注、合并拆分工作流</li><li data-i18n="pack.li16">论文提交前检查清单</li></ul>
+<p class="fit" data-i18n-html="pack3.fit"><b>适合：</b>学生、研究生、日常办公写文档做表的人。<br><span class="no-fit"><b>不适合：</b></span>重度依赖 VBA 宏和机构专属 EndNote 模板的人。</p></article>
+<article class="pack"><span class="no" data-i18n="pack4.no">迁移包 04 · 开发</span><h3>Sublime / JetBrains / WinRAR / IDM → VS Code / 7-Zip</h3>
+<p data-i18n="pack.get">你能得到：</p><ul><li data-i18n="pack.li17">VS Code 扩展清单：名称+用途，按需装不臃肿</li><li data-i18n="pack.li18">可直接粘贴的 settings.json 示例</li><li data-i18n="pack.li19">Sublime/JetBrains → VS Code 快捷键对照</li><li data-i18n="pack.li20">Git 基础配置与 SSH 密钥步骤</li><li data-i18n="pack.li21">终端工具清单与新电脑装机检查清单</li></ul>
+<p class="fit" data-i18n-html="pack4.fit"><b>适合：</b>写代码、做网站、想把开发环境一次配好的人。<br><span class="no-fit"><b>不适合：</b></span>离不开 JetBrains 深度重构与数据库工具的人。</p></article>
 </div>
 <div class="sample">
-<h3>免费样章：迁移包 01 节选（PS → GIMP 快捷键对照）</h3>
-<p>先看质量再决定买不买。下面是设计迁移包里对照表的真实节选，完整版有 15+ 行对照、抠图分步和尺寸表。</p>
+<h3 data-i18n="sample.h">免费样章：迁移包 01 节选（PS → GIMP 快捷键对照）</h3>
+<p data-i18n="sample.sub">先看质量再决定买不买。下面是设计迁移包里对照表的真实节选，完整版有 15+ 行对照、抠图分步和尺寸表。</p>
 <div class="tblwrap"><table>
-<tr><th>操作</th><th>Photoshop</th><th>GIMP</th><th>说明</th></tr>
-<tr><td>自由变换</td><td><code>Ctrl+T</code></td><td><code>Shift+T</code>（统一变换工具）</td><td>GIMP 一个工具合并缩放/旋转/透视</td></tr>
-<tr><td>复制图层</td><td><code>Ctrl+J</code></td><td><code>Shift+Ctrl+D</code></td><td>或图层面板右键「复制图层」</td></tr>
-<tr><td>取消选区</td><td><code>Ctrl+D</code></td><td><code>Shift+Ctrl+A</code></td><td>GIMP 的 Ctrl+D 是「复制图像」别按错</td></tr>
-<tr><td>反选</td><td><code>Shift+Ctrl+I</code></td><td><code>Ctrl+I</code></td><td>菜单：选择 → 反转</td></tr>
-<tr><td>画笔大小</td><td><code>[</code> / <code>]</code></td><td><code>[</code> / <code>]</code></td><td>这组两边一致，放心用</td></tr>
-<tr><td>导出为图片</td><td><code>Ctrl+Alt+Shift+S</code></td><td><code>Shift+Ctrl+E</code></td><td>GIMP 的 Ctrl+S 只存工程文件 XCF</td></tr>
+<tr><th data-i18n="sample.th1">操作</th><th>Photoshop</th><th>GIMP</th><th data-i18n="sample.th4">说明</th></tr>
+<tr><td data-i18n="sample.r1a">自由变换</td><td><code>Ctrl+T</code></td><td><code>Shift+T</code><span data-i18n="sample.r1b">（统一变换工具）</span></td><td data-i18n="sample.r1c">GIMP 一个工具合并缩放/旋转/透视</td></tr>
+<tr><td data-i18n="sample.r2a">复制图层</td><td><code>Ctrl+J</code></td><td><code>Shift+Ctrl+D</code></td><td data-i18n="sample.r2c">或图层面板右键「复制图层」</td></tr>
+<tr><td data-i18n="sample.r3a">取消选区</td><td><code>Ctrl+D</code></td><td><code>Shift+Ctrl+A</code></td><td data-i18n="sample.r3c">GIMP 的 Ctrl+D 是「复制图像」别按错</td></tr>
+<tr><td data-i18n="sample.r4a">反选</td><td><code>Shift+Ctrl+I</code></td><td><code>Ctrl+I</code></td><td data-i18n="sample.r4c">菜单：选择 → 反转</td></tr>
+<tr><td data-i18n="sample.r5a">画笔大小</td><td><code>[</code> / <code>]</code></td><td><code>[</code> / <code>]</code></td><td data-i18n="sample.r5c">这组两边一致，放心用</td></tr>
+<tr><td data-i18n="sample.r6a">导出为图片</td><td><code>Ctrl+Alt+Shift+S</code></td><td><code>Shift+Ctrl+E</code></td><td data-i18n="sample.r6c">GIMP 的 Ctrl+S 只存工程文件 XCF</td></tr>
 </table></div>
-<p style="margin-top:14px">觉得这种「对照着就能上手」的整理对你有用，再考虑下面的套餐；没用就只用免费目录，一分钱不用花。</p>
+<p style="margin-top:14px" data-i18n="sample.foot">觉得这种「对照着就能上手」的整理对你有用，再考虑下面的套餐；没用就只用免费目录，一分钱不用花。</p>
 </div>
 </section>
 
 <section id="pricing" aria-labelledby="pricing-h">
-<h2 id="pricing-h">迁移包定价</h2>
-<p class="sub">再强调一次：目录和官方下载永久免费。下面三档买的都是迁移包文件 + 邮件答疑，区别只在拿到几个包、更新和答疑多久。</p>
+<h2 id="pricing-h" data-i18n="pricing.h">迁移包定价</h2>
+<p class="sub" data-i18n="pricing.sub">再强调一次：目录和官方下载永久免费。下面三档买的都是迁移包文件 + 邮件答疑，区别只在拿到几个包、更新和答疑多久。</p>
 <div class="pricing">
-<div class="plan"><h3>月付</h3><p class="price">¥19<small> /月</small></p><p class="per">只解决眼前一个场景</p>
-<ul><li>4 个迁移包中任选 1 个（付款邮件里写明选哪个）</li><li>当月邮件答疑</li><li>目录与官方下载照常免费</li></ul>
-<button class="btn btn-blue" data-plan="月付（任选1个迁移包）" data-price="19" data-deliver="你将收到：4 个迁移包中任选 1 个（在付款邮件里写明选设计/视频/办公科研/开发哪一个）+ 当月邮件答疑。人工核对到账后 24 小时内发到你的邮箱。">微信 / 支付宝购买</button></div>
-<div class="plan hot"><span class="tag">主推 · 最划算</span><h3>年付</h3><p class="price">¥99<small> /年</small></p><p class="per">折合每月 ¥8.25，四个场景全覆盖</p>
-<ul><li>全部 4 个迁移包</li><li>一年内迁移包更新版免费重发</li><li>一年邮件答疑</li><li>正版优惠与学生价信息提醒</li></ul>
-<button class="btn btn-green" data-plan="年付（全部4个迁移包）" data-price="99" data-deliver="你将收到：全部 4 个迁移包 + 一年内更新版免费重发 + 一年邮件答疑。人工核对到账后 24 小时内发到你的邮箱。">微信 / 支付宝购买</button></div>
-<div class="plan"><h3>一次性买断</h3><p class="price">¥299<small> /永久</small></p><p class="per">付一次，长期用，不惦记续费</p>
-<ul><li>全部 4 个迁移包</li><li>终身更新：新版迁移包免费重发</li><li>优先邮件答疑</li><li>正版优惠与学生价信息提醒</li></ul>
-<button class="btn btn-blue" data-plan="买断（全部4个迁移包+终身更新）" data-price="299" data-deliver="你将收到：全部 4 个迁移包 + 终身更新免费重发 + 优先邮件答疑。人工核对到账后 24 小时内发到你的邮箱。">微信 / 支付宝购买</button></div>
+<div class="plan"><h3 data-i18n="plan.monthly">月付</h3><p class="price">¥19<small data-i18n="plan.perMonth"> /月</small></p><p class="per" data-i18n="plan.mPer">只解决眼前一个场景</p>
+<ul><li data-i18n="plan.li.m1">4 个迁移包中任选 1 个（付款邮件里写明选哪个）</li><li data-i18n="plan.li.m2">当月邮件答疑</li><li data-i18n="plan.li.m3">目录与官方下载照常免费</li></ul>
+<button class="btn btn-blue" data-plan-key="monthly" data-i18n="plan.buy" data-plan="月付（任选1个迁移包）" data-price="19" data-deliver="你将收到：4 个迁移包中任选 1 个（在付款邮件里写明选设计/视频/办公科研/开发哪一个）+ 当月邮件答疑。人工核对到账后 24 小时内发到你的邮箱。">微信 / 支付宝购买</button></div>
+<div class="plan hot"><span class="tag" data-i18n="plan.tag">主推 · 最划算</span><h3 data-i18n="plan.yearly">年付</h3><p class="price">¥99<small data-i18n="plan.perYear"> /年</small></p><p class="per" data-i18n="plan.yPer">折合每月 ¥8.25，四个场景全覆盖</p>
+<ul><li data-i18n="plan.li.all4">全部 4 个迁移包</li><li data-i18n="plan.li.y2">一年内迁移包更新版免费重发</li><li data-i18n="plan.li.y3">一年邮件答疑</li><li data-i18n="plan.li.deals">正版优惠与学生价信息提醒</li></ul>
+<button class="btn btn-green" data-plan-key="yearly" data-i18n="plan.buy" data-plan="年付（全部4个迁移包）" data-price="99" data-deliver="你将收到：全部 4 个迁移包 + 一年内更新版免费重发 + 一年邮件答疑。人工核对到账后 24 小时内发到你的邮箱。">微信 / 支付宝购买</button></div>
+<div class="plan"><h3 data-i18n="plan.lifetime">一次性买断</h3><p class="price">¥299<small data-i18n="plan.perLife"> /永久</small></p><p class="per" data-i18n="plan.lPer">付一次，长期用，不惦记续费</p>
+<ul><li data-i18n="plan.li.all4">全部 4 个迁移包</li><li data-i18n="plan.li.l2">终身更新：新版迁移包免费重发</li><li data-i18n="plan.li.l3">优先邮件答疑</li><li data-i18n="plan.li.deals">正版优惠与学生价信息提醒</li></ul>
+<button class="btn btn-blue" data-plan-key="lifetime" data-i18n="plan.buy" data-plan="买断（全部4个迁移包+终身更新）" data-price="299" data-deliver="你将收到：全部 4 个迁移包 + 终身更新免费重发 + 优先邮件答疑。人工核对到账后 24 小时内发到你的邮箱。">微信 / 支付宝购买</button></div>
 </div>
-<p class="pay-note">付款方式：微信支付 / 支付宝扫码。迁移包是文件，人工核对到账后 24 小时内发到你的邮箱（静态收款码没有自动回调，所以不是自动发货，请留意邮箱）。没发货前可全额退款。</p>
+<p class="pay-note" data-i18n="pricing.note">付款方式：微信支付 / 支付宝扫码。迁移包是文件，人工核对到账后 24 小时内发到你的邮箱（静态收款码没有自动回调，所以不是自动发货，请留意邮箱）。没发货前可全额退款。</p>
 </section>
 
 <section aria-labelledby="tools-h"><div class="crosssell">
-<h2 id="tools-h">不想花钱？先用我们的免费工具</h2>
-<p>Owen Tools 有 25 个在浏览器里直接运行的免费工具（PDF、图片、文本、二维码等），不用安装、文件不上传服务器。目录、下载、工具都免费，迁移包只是给想省迁移时间的人的可选项。</p>
-<p><a class="btn btn-green" href="https://owentemplates.com">去 Owen Tools 免费使用 →</a></p>
+<h2 id="tools-h" data-i18n="tools.h">不想花钱？先用我们的免费工具</h2>
+<p data-i18n="tools.p">Owen Tools 有 25 个在浏览器里直接运行的免费工具（PDF、图片、文本、二维码等），不用安装、文件不上传服务器。目录、下载、工具都免费，迁移包只是给想省迁移时间的人的可选项。</p>
+<p><a class="btn btn-green" href="https://owentemplates.com" data-i18n="tools.cta">去 Owen Tools 免费使用 →</a></p>
 </div></section>
 
 <section id="faq" class="faq" aria-labelledby="faq-h">
-<h2 id="faq-h">常见问题</h2>
-<p class="sub">买之前先看这几条，省得误会。</p>
-<details><summary>目录和下载链接都免费，那付费到底买什么？</summary><p>买四套中文「迁移包」实操手册和邮件答疑。目录解决「用什么替代」，迁移包解决「怎么顺畅转过去」：快捷键对照、界面位置、旧文件兼容、导出参数、常见坑，成体系整理好发到你邮箱。页面上有免费样章，先看质量再决定。</p></details>
-<details><summary>目录为什么免费？以后会收费吗？</summary><p>目录是引流和口碑，承诺永久免费、不设付费墙。我们的收入来自迁移包和 Owen Tools 的付费工具，不靠把免费链接藏起来收费。</p></details>
-<details><summary>这里卖的是破解版吗？</summary><p>不是。本站不提供任何破解版软件、盗版密钥或绕过授权的方法。目录里全是合法免费、开源或官方免费版，链接直达官网；迁移包只讲怎么用这些合法软件。</p></details>
-<details><summary>和我自己搜教程有什么区别？</summary><p>老实说，信息网上都有。区别是省时间：中文、成体系、按「从付费软件转过来」的顺序排好，附对照表、参数表和检查清单，卡住了还能邮件问。如果你愿意自己搜几个小时拼凑，完全不用买，免费目录够用。</p></details>
-<details><summary>付款后怎么交付？多久？</summary><p>扫码付款备注「套餐名 + 你的邮箱」，付完点弹窗按钮发邮件到 shaoouso@hotmail.com 附截图或交易号（月付请写明选哪个迁移包）。我们人工核对到账后 24 小时内把迁移包文件发到你的邮箱。静态收款码无法自动发货，这点先讲明。</p></details>
-<details><summary>可以退款吗？</summary><p>还没发货的，全额退。已发货的数字文件原则上不支持退款；如果内容与页面描述严重不符，发邮件说明，我们协商处理。建议先看免费样章再买。</p></details>
-<details><summary>免费替代和付费原版功能一样吗？</summary><p>不完全一样，迁移包里每个包都写了「不适合谁」和真实差距（如 Photoshop 的 CMYK 印刷流程、JetBrains 的深度重构）。日常场景大多够用，专业场景该买正版就买正版，我们也会提醒学生价和官方优惠。</p></details>
+<h2 id="faq-h" data-i18n="faq.h">常见问题</h2>
+<p class="sub" data-i18n="faq.sub">买之前先看这几条，省得误会。</p>
+<details><summary data-i18n="faq1.q">目录和下载链接都免费，那付费到底买什么？</summary><p data-i18n="faq1.a">买四套中文「迁移包」实操手册和邮件答疑。目录解决「用什么替代」，迁移包解决「怎么顺畅转过去」：快捷键对照、界面位置、旧文件兼容、导出参数、常见坑，成体系整理好发到你邮箱。页面上有免费样章，先看质量再决定。</p></details>
+<details><summary data-i18n="faq2.q">目录为什么免费？以后会收费吗？</summary><p data-i18n="faq2.a">目录是引流和口碑，承诺永久免费、不设付费墙。我们的收入来自迁移包和 Owen Tools 的付费工具，不靠把免费链接藏起来收费。</p></details>
+<details><summary data-i18n="faq3.q">这里卖的是破解版吗？</summary><p data-i18n="faq3.a">不是。本站不提供任何破解版软件、盗版密钥或绕过授权的方法。目录里全是合法免费、开源或官方免费版，链接直达官网；迁移包只讲怎么用这些合法软件。</p></details>
+<details><summary data-i18n="faq4.q">和我自己搜教程有什么区别？</summary><p data-i18n="faq4.a">老实说，信息网上都有。区别是省时间：中文、成体系、按「从付费软件转过来」的顺序排好，附对照表、参数表和检查清单，卡住了还能邮件问。如果你愿意自己搜几个小时拼凑，完全不用买，免费目录够用。</p></details>
+<details><summary data-i18n="faq5.q">付款后怎么交付？多久？</summary><p data-i18n="faq5.a">扫码付款备注「套餐名 + 你的邮箱」，付完点弹窗按钮发邮件到 shaoouso@hotmail.com 附截图或交易号（月付请写明选哪个迁移包）。我们人工核对到账后 24 小时内把迁移包文件发到你的邮箱。静态收款码无法自动发货，这点先讲明。</p></details>
+<details><summary data-i18n="faq6.q">可以退款吗？</summary><p data-i18n="faq6.a">还没发货的，全额退。已发货的数字文件原则上不支持退款；如果内容与页面描述严重不符，发邮件说明，我们协商处理。建议先看免费样章再买。</p></details>
+<details><summary data-i18n="faq7.q">免费替代和付费原版功能一样吗？</summary><p data-i18n="faq7.a">不完全一样，迁移包里每个包都写了「不适合谁」和真实差距（如 Photoshop 的 CMYK 印刷流程、JetBrains 的深度重构）。日常场景大多够用，专业场景该买正版就买正版，我们也会提醒学生价和官方优惠。</p></details>
 </section>
 </main>
 
 <footer><div class="wrap">
-<p class="brand">Owen Soft · 正版软件替代库</p>
-<p>免责声明：本站为独立整理与教程服务，与 Adobe、Microsoft、Autodesk 等厂商无隶属关系；文中软件名称归各自权利人所有。所有下载链接指向软件官方网站，请自行确认版本与系统兼容性；免费/开源软件的授权条款以其官网说明为准。本站不提供破解版、盗版密钥或任何绕过授权的内容。</p>
-<p>联系邮箱：<a href="mailto:shaoouso@hotmail.com">shaoouso@hotmail.com</a>　·　更多免费工具：<a href="https://owentemplates.com">owentemplates.com</a></p>
+<p class="brand" data-i18n="footer.brand">Owen Soft · 正版软件替代库</p>
+<p data-i18n="footer.disclaimer">免责声明：本站为独立整理与教程服务，与 Adobe、Microsoft、Autodesk 等厂商无隶属关系；文中软件名称归各自权利人所有。所有下载链接指向软件官方网站，请自行确认版本与系统兼容性；免费/开源软件的授权条款以其官网说明为准。本站不提供破解版、盗版密钥或任何绕过授权的内容。</p>
+<p data-i18n-html="footer.contact">联系邮箱：<a href="mailto:shaoouso@hotmail.com">shaoouso@hotmail.com</a>　·　更多免费工具：<a href="https://owentemplates.com">owentemplates.com</a></p>
 <p>© 2026 Owen Soft</p>
 </div></footer>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
 <div class="modal">
-<button class="close" id="modal-close" aria-label="关闭付款弹窗">✕</button>
-<h3 id="modal-title">购买迁移包</h3>
-<p class="amount">套餐：<span id="modal-plan">年付（全部4个迁移包）</span>　应付 <b id="modal-price">¥99</b></p>
+<button class="close" id="modal-close" aria-label="关闭付款弹窗" data-i18n-aria="modal.close">✕</button>
+<h3 id="modal-title" data-i18n="modal.title">购买迁移包</h3>
+<p class="amount"><span data-i18n="modal.planLabel">套餐：</span><span id="modal-plan">年付（全部4个迁移包）</span>　<span data-i18n="modal.due">应付</span> <b id="modal-price">¥99</b></p>
 <p class="deliver" id="modal-deliver">你将收到：全部 4 个迁移包 + 一年内更新版免费重发 + 一年邮件答疑。人工核对到账后 24 小时内发到你的邮箱。</p>
-<div class="tabs" role="tablist" aria-label="选择付款方式">
-<button class="tab" role="tab" data-pay="wechat" aria-selected="true">微信支付</button>
-<button class="tab" role="tab" data-pay="alipay" aria-selected="false">支付宝</button>
+<div class="tabs" role="tablist" aria-label="选择付款方式" data-i18n-aria="modal.tabs">
+<button class="tab" role="tab" data-pay="wechat" aria-selected="true" data-i18n="modal.wechat">微信支付</button>
+<button class="tab" role="tab" data-pay="alipay" aria-selected="false" data-i18n="modal.alipay">支付宝</button>
 </div>
 <div class="qrbox"><img id="qr-img" alt="收款二维码" width="280" height="280"><p id="qr-tip">打开微信「扫一扫」，输入金额后付款</p></div>
 <ol class="steps">
-<li>扫码付款 <strong id="step-price">¥99</strong>，备注写：<code id="step-note">年付（全部4个迁移包）+你的邮箱</code></li>
-<li>付完点下方按钮，发邮件到 <strong>shaoouso@hotmail.com</strong>，附付款截图或交易号</li>
-<li>我们人工核对到账后 24 小时内把迁移包发到你的邮箱（人工发货，非自动）</li>
+<li><span data-i18n="modal.step1a">扫码付款</span> <strong id="step-price">¥99</strong><span data-i18n="modal.step1b">，备注写：</span><code id="step-note">年付（全部4个迁移包）+你的邮箱</code></li>
+<li data-i18n-html="modal.step2">付完点下方按钮，发邮件到 <strong>shaoouso@hotmail.com</strong>，附付款截图或交易号</li>
+<li data-i18n="modal.step3">我们人工核对到账后 24 小时内把迁移包发到你的邮箱（人工发货，非自动）</li>
 </ol>
-<a class="btn btn-green" id="mail-btn" href="mailto:shaoouso@hotmail.com">已付款，发邮件提交凭证</a>
-<p class="fine">请用备注里的同一个邮箱发邮件，方便核对到账。月付请在邮件里写明选哪个迁移包；未发货前可全额退款。</p>
+<a class="btn btn-green" id="mail-btn" href="mailto:shaoouso@hotmail.com" data-i18n="modal.mailBtn">已付款，发邮件提交凭证</a>
+<p class="fine" data-i18n="modal.fine">请用备注里的同一个邮箱发邮件，方便核对到账。月付请在邮件里写明选哪个迁移包；未发货前可全额退款。</p>
 </div></div>
 
 <script>
@@ -287,6 +292,51 @@ var CATALOG=[
 {paid:"TeamViewer（商用）",cat:"效率安全",alt:"RustDesk",use:"开源远程桌面，可自建服务器，帮家人修电脑也方便。",links:[["RustDesk 官网下载","rustdesk.com/download"]]}
 ];
 var CATS=["全部","设计","办公","PDF","视频音频","开发","数据科研","工程3D","效率安全"];
+
+var LANG_KEY="owen-soft-lang";
+var SEARCH_EXTRA={"设计":"design photo graphics","办公":"office documents notes","PDF":"pdf ocr","视频音频":"video editing audio music recording","开发":"development coding programming","数据科研":"data research statistics statistical","工程3D":"engineering 3d cad modeling","效率安全":"productivity security password download remote"};
+var CAT_EN={"全部":"All","设计":"Design","办公":"Office","PDF":"PDF","视频音频":"Video & Audio","开发":"Development","数据科研":"Data & Research","工程3D":"Engineering & 3D","效率安全":"Productivity & Security"};
+var USE_EN={"Adobe Photoshop": "Photo editing, compositing, and poster design; Photopea opens PSD files right in your browser.", "Adobe Illustrator": "Vector drawing, logos, and illustration, with SVG and PDF export.", "Adobe Lightroom": "Batch RAW photo editing and management — plenty for photography hobbyists.", "Capture One": "A free route for professional RAW processing and tethered shooting.", "Figma（付费版）": "Open-source UI design and prototyping; self-host or use the official cloud.", "Canva（付费版）": "Posters, covers, and social graphics — build your own templates for full freedom.", "Microsoft Office": "Documents, spreadsheets, and presentations, compatible with docx/xlsx/pptx.", "Microsoft Visio": "Flowcharts, architecture diagrams, and mind maps, free in your browser.", "XMind（付费版）": "Open-source mind mapping for reading notes and project planning.", "Notion（付费版）": "Open-source notes and knowledge base with Markdown and multi-device sync.", "Microsoft Project": "Gantt charts and project scheduling for small teams and personal projects.", "Grammarly": "English grammar and spell checking; the free tier covers everyday writing.", "Adobe Acrobat": "Merge, split, convert, and fill PDFs — everyday PDF work covered.", "Nitro PDF": "A free online + desktop PDF toolset for converting and editing.", "ABBYY FineReader": "Open-source OCR engine that turns scans into text, Chinese included.", "Adobe Premiere Pro": "Professional editing and color grading; the free edition is enough for short video and vlogs.", "Adobe After Effects": "Effects compositing and motion graphics; Blender also does 3D animation.", "Adobe Audition": "Record, denoise, and edit audio — the classic free tool for podcasts and voiceover.", "FL Studio": "Open-source music workstation: compose, mix, and export in one place.", "Final Cut Pro": "An equally professional free editing and color option on Mac.", "Bandicam / Camtasia": "Screen recording and live streaming for gameplay and tutorials.", "Sublime Text / JetBrains IDE": "Microsoft's official free editor, with plugins for nearly every language.", "Unity（付费授权）": "Open-source game engine for 2D and 3D, with no licensing fees to worry about.", "GitKraken": "The official free Git toolchain; the GUI is plenty for managing repos.", "Postman（付费版）": "Open-source API client; collections stored as local files for peace of mind.", "Navicat": "Free database manager for MySQL, PostgreSQL, and other mainstream databases.", "MATLAB": "Highly MATLAB-compatible syntax for numerical computing and plotting, free.", "IBM SPSS": "Free statistical analysis with a friendly interface; common thesis analyses included.", "Tableau": "Data visualization and dashboards you can self-host and share with a team.", "EndNote": "Reference management and citation insertion — a free essential for writing papers.", "Origin": "Scientific plotting and curve fitting for publication-grade charts, free.", "ArcGIS": "Open-source GIS with powerful mapping and spatial analysis.", "AutoCAD": "LibreCAD for 2D drafting, FreeCAD for 3D modeling.", "SolidWorks": "Open-source parametric 3D modeling, enough for mechanical design and 3D printing.", "SketchUp（付费版）": "A free route for architecture and interior modeling, with stronger rendering.", "Autodesk Maya": "Modeling, sculpting, animation, and rendering — a film-grade open-source tool.", "WinRAR": "Open-source archiver with no ads, no popups, and broad format support.", "Internet Download Manager": "Free download manager with resume support and batch downloads.", "1Password": "Open-source password manager; the free tier syncs across devices.", "TeamViewer（商用）": "Open-source remote desktop you can self-host — handy for fixing family PCs too."};
+var EN={"nav.aria": "Main navigation", "nav.catalog": "Directory", "nav.packs": "Migration packs", "nav.pricing": "Pricing", "nav.faq": "FAQ", "hero.kicker": "OWEN SOFT · LEGAL SOFTWARE ALTERNATIVES", "hero.h1": "Paid software too expensive?<br>Try a <em>legal free alternative</em> first.", "hero.lead": "Photoshop, Office, Premiere, MATLAB… many paid tools have mature free or open-source alternatives. The <strong>40 alternatives and official download links below are free forever</strong> — click and download, no sign-up, no payment.", "hero.cta1": "Browse the free directory", "hero.cta2": "What are the paid migration packs?", "hero.note": "<strong>Up front, so there is no misunderstanding:</strong> the directory and download links are free, and this site offers no cracked software and no pirated license keys. What you pay for is not software and not the directory — it is four Chinese-language “migration pack” guides (how to move smoothly from paid software to the free alternatives) plus email Q&amp;A. You can use the free directory without buying anything. Note: the migration packs are currently written in Chinese, and payment is in RMB via WeChat Pay / Alipay QR codes.", "hero.stat1": "paid tools with free alternatives", "hero.stat2": "use-case categories", "hero.stat3": "directory & official downloads, free forever", "catalog.h": "Free alternatives directory", "catalog.sub": "On the left is the paid software you were about to buy; on the right is a legal free alternative. Buttons go straight to the official download page — this whole section is free forever, with no paywall. If the new tool's shortcuts, interface, or file compatibility trip you up after installing, that is exactly what the paid migration packs below solve.", "search.ph": "Search software, e.g. Photoshop, Office, video editing, statistics…", "search.aria": "Search software", "filters.aria": "Filter by category", "catalog.empty": "No matching software found. Try another keyword — or email shaoouso@hotmail.com and ask us to find an alternative for free.", "packs.h": "You pay for the “migration packs”, not the directory", "packs.sub": "The directory is free and the software is free. What actually eats your time is migrating: every shortcut changes, menus move, old files open broken, and you don't know what export settings to use. We turned the four most common scenarios into structured Chinese-language guides, emailed to you as files after payment is verified, yours to keep. Please note: the packs are currently Chinese-language guides.", "pack1.no": "Migration pack 01 · Design", "pack.get": "What you get:", "pack.li0": "Chinese installation and interface-language setup", "pack.li1": "Photoshop→GIMP and Illustrator→Inkscape shortcut & menu cheat sheets", "pack.li2": "Step-by-step cutouts, layer masks, and vector tracing", "pack.li3": "Print export settings and size tables for Xiaohongshu / Douyin / WeChat / Bilibili", "pack.li4": "Honest notes on PSD/AI file-compatibility limits", "pack.li5": "A 7-day practice task list", "pack1.fit": "<b>Good for:</b> posters, covers, social-media graphics, and light photo editing.<br><span class=\"no-fit\"><b>Not for:</b></span> professional designers who live on CMYK print workflows and the Adobe plugin ecosystem.", "pack2.no": "Migration pack 02 · Video", "pack2.title": "Premiere / Camtasia / Bandicam → DaVinci Resolve (free) / OBS / Shotcut", "pack.li6": "OBS recording setup: bitrate, encoder, scene building", "pack.li7": "Full Resolve editing workflow: rough cut, subtitles, color, audio", "pack.li8": "Export preset tables for Bilibili / Douyin / YouTube — just copy the numbers", "pack.li9": "Common pitfalls: choppy phone footage, audio/video sync, and more", "pack.li10": "Pre-publish checklist", "pack2.fit": "<b>Good for:</b> short-video, vlog, course-recording, and gameplay creators.<br><span class=\"no-fit\"><b>Not for:</b></span> professional post-production that needs team project collaboration and a Premiere plugin chain.", "pack3.no": "Migration pack 03 · Office & research", "pack.li11": "docx/xlsx compatibility notes and default-format setup", "pack.li12": "Thesis styles, table of contents, headers & footers workflow", "pack.li13": "Zotero reference capture, in-text citations, GB/T 7714 style", "pack.li14": "JASP basics: descriptive stats, t-tests, ANOVA, regression", "pack.li15": "PDF export, annotation, merge & split workflow", "pack.li16": "Pre-submission checklist for papers", "pack3.fit": "<b>Good for:</b> students, researchers, and anyone writing documents and spreadsheets daily.<br><span class=\"no-fit\"><b>Not for:</b></span> heavy VBA macro users or people locked into institution-specific EndNote templates.", "pack4.no": "Migration pack 04 · Development", "pack.li17": "VS Code extension list: name + purpose, install only what you need", "pack.li18": "A ready-to-paste settings.json example", "pack.li19": "Sublime/JetBrains → VS Code shortcut cheat sheet", "pack.li20": "Git basics and SSH key setup steps", "pack.li21": "Terminal tool list and new-computer setup checklist", "pack4.fit": "<b>Good for:</b> coding, building websites, and setting up a dev environment properly once.<br><span class=\"no-fit\"><b>Not for:</b></span> developers who can't live without JetBrains' deep refactoring and database tools.", "sample.h": "Free sample: from Migration Pack 01 (Photoshop → GIMP shortcuts)", "sample.sub": "Check the quality before deciding. This is a real excerpt from the design pack's cheat sheet; the full version has 15+ shortcut rows, step-by-step cutouts, and size tables. (The packs themselves are in Chinese.)", "sample.th1": "Action", "sample.th4": "Notes", "sample.r1a": "Free transform", "sample.r1b": " (Unified Transform tool)", "sample.r1c": "One GIMP tool combines scale / rotate / perspective", "sample.r2a": "Duplicate layer", "sample.r2c": "Or right-click the layer → Duplicate Layer", "sample.r3a": "Deselect", "sample.r3c": "Careful: Ctrl+D in GIMP duplicates the image", "sample.r4a": "Invert selection", "sample.r4c": "Menu: Select → Invert", "sample.r5a": "Brush size", "sample.r5c": "Same on both sides — safe to keep using", "sample.r6a": "Export as image", "sample.r6c": "Ctrl+S in GIMP only saves the XCF project file", "sample.foot": "If this kind of side-by-side, use-it-right-away reference is useful to you, consider a plan below; if not, just use the free directory and pay nothing.", "pricing.h": "Migration pack pricing", "pricing.sub": "Once more: the directory and official downloads are free forever. All three plans buy migration-pack files + email Q&A — they differ only in how many packs you get and how long updates and support last. The packs are Chinese-language guides; prices are in RMB (¥).", "plan.monthly": "Monthly", "plan.perMonth": " /month", "plan.mPer": "Fix one scenario right now", "plan.li.m1": "Any 1 of the 4 migration packs (name it in your payment email)", "plan.li.m2": "Email Q&A for the month", "plan.li.m3": "Directory & official downloads stay free", "plan.buy": "Buy with WeChat / Alipay", "plan.tag": "Recommended · best value", "plan.yearly": "Yearly", "plan.perYear": " /year", "plan.yPer": "¥8.25/month equivalent, all four scenarios covered", "plan.li.all4": "All 4 migration packs", "plan.li.y2": "Free updated editions for one year", "plan.li.y3": "Email Q&A for one year", "plan.li.deals": "Alerts on official discounts & student pricing", "plan.lifetime": "One-time buyout", "plan.perLife": " /forever", "plan.lPer": "Pay once, use long-term, no renewals to track", "plan.li.l2": "Lifetime updates: new editions re-sent free", "plan.li.l3": "Priority email Q&A", "pricing.note": "Payment: scan a WeChat Pay or Alipay QR code (RMB ¥). The packs are files, emailed to you within 24 hours after we manually verify payment (static personal QR codes have no payment callback, so delivery is not automatic — please watch your inbox). Full refund any time before delivery.", "tools.h": "Don't want to spend? Start with our free tools", "tools.p": "Owen Tools has 25 free tools that run right in your browser (PDF, images, text, QR codes, and more) — no install, and your files are never uploaded. The directory, downloads, and tools are all free; the migration packs are just an option for people who want to save migration time.", "tools.cta": "Use Owen Tools for free →", "faq.h": "Frequently asked questions", "faq.sub": "Read these before buying, to avoid any misunderstanding.", "faq1.q": "If the directory and links are free, what exactly am I paying for?", "faq1.a": "Four Chinese-language “migration pack” guides plus email Q&A. The directory answers “what should I switch to”; the packs answer “how do I switch smoothly”: shortcut cheat sheets, where things live in the new interface, old-file compatibility, export settings, and common pitfalls, organized and emailed to you. There is a free sample above — check the quality first. Note the packs are currently written in Chinese.", "faq2.q": "Why is the directory free? Will it cost money later?", "faq2.a": "The directory is for reach and reputation, and it is promised free forever with no paywall. Our income comes from the migration packs and Owen Tools' paid tools, not from hiding free links behind a charge.", "faq3.q": "Is this selling cracked software?", "faq3.a": "No. This site provides no cracked software, no pirated license keys, and no way to bypass licensing. Everything in the directory is legal free, open-source, or an official free edition, linked to the vendor's own site; the packs only teach you how to use that legal software.", "faq4.q": "How is this different from searching for tutorials myself?", "faq4.a": "Honestly, the information is all online. The difference is time: Chinese-language, structured, ordered for “switching from the paid tool”, with cheat sheets, settings tables, and checklists — and you can email us when you're stuck. If you'd rather spend a few hours piecing it together yourself, don't buy; the free directory is enough.", "faq5.q": "How and when do I receive the packs after paying?", "faq5.a": "Pay by WeChat Pay / Alipay QR code (RMB) with the note “plan name + your email”, then use the button in the payment dialog to email shaoouso@hotmail.com with a screenshot or transaction ID (monthly buyers: name your chosen pack). We manually verify payment and email the pack files within 24 hours. Static QR codes cannot deliver automatically — stating that plainly up front.", "faq6.q": "Can I get a refund?", "faq6.a": "Anything not yet delivered is refunded in full. Delivered digital files are generally non-refundable; if the content seriously differs from this page's description, email us and we'll work it out. We recommend reading the free sample before buying.", "faq7.q": "Are the free alternatives identical to the paid originals?", "faq7.a": "Not completely. Each pack states who it is not for and the real gaps (e.g. Photoshop's CMYK print workflow, JetBrains' deep refactoring). Everyday use is usually covered; for professional work, buy the genuine license — we'll also flag student pricing and official discounts.", "footer.brand": "Owen Soft · Legal Software Alternatives", "footer.disclaimer": "Disclaimer: This is an independent curation and tutorial service, not affiliated with Adobe, Microsoft, Autodesk, or other vendors; software names belong to their respective owners. All download links point to the software's official website — please check version and system compatibility yourself; free/open-source license terms are as stated on their official sites. This site provides no cracked software, pirated keys, or anything that bypasses licensing.", "footer.contact": "Contact: <a href=\"mailto:shaoouso@hotmail.com\">shaoouso@hotmail.com</a> · More free tools: <a href=\"https://owentemplates.com\">owentemplates.com</a>", "modal.close": "Close payment dialog", "modal.title": "Buy a migration pack", "modal.planLabel": "Plan: ", "modal.due": "Amount due", "modal.tabs": "Choose payment method", "modal.wechat": "WeChat Pay", "modal.alipay": "Alipay", "modal.step1a": "Scan and pay", "modal.step1b": ", with the note: ", "modal.step2": "Then tap the button below and email <strong>shaoouso@hotmail.com</strong> with your payment screenshot or transaction ID", "modal.step3": "We manually verify payment and email the packs within 24 hours (manual delivery, not automatic)", "modal.mailBtn": "I've paid — email my receipt", "modal.fine": "Please email from the same address you put in the payment note, so we can match your payment. Monthly buyers: name your chosen pack in the email. Full refund before delivery. Packs are Chinese-language guides; payment is RMB via WeChat Pay / Alipay."};
+var PLANS_EN={
+ monthly:{name:"Monthly (any 1 migration pack)",deliver:"You will receive: any 1 of the 4 migration packs (name design / video / office & research / development in your payment email) + email Q&A for the month. Emailed within 24 hours after we manually verify payment. Packs are Chinese-language guides."},
+ yearly:{name:"Yearly (all 4 migration packs)",deliver:"You will receive: all 4 migration packs + free updated editions for one year + email Q&A for one year. Emailed within 24 hours after we manually verify payment. Packs are Chinese-language guides."},
+ lifetime:{name:"One-time buyout (all 4 packs + lifetime updates)",deliver:"You will receive: all 4 migration packs + lifetime free updated editions + priority email Q&A. Emailed within 24 hours after we manually verify payment. Packs are Chinese-language guides."}
+};
+var META={
+ zh:{title:"Owen Soft 正版软件替代库｜付费软件的合法免费替代与中文教程",desc:"40 款付费软件的合法免费/开源替代目录与官方下载链接，永久免费看。付费的是中文「迁移包」：设计/视频/办公科研/开发四套从付费软件转到免费替代的实操手册+邮件答疑。本站不提供破解版或盗版密钥。"},
+ en:{title:"Owen Soft — Legal Free Alternatives to Paid Software",desc:"A free directory of legal free/open-source alternatives and official download links for 40 paid tools. Paid option: four Chinese-language migration-pack guides (design / video / office & research / development) plus email Q&A, paid in RMB via WeChat Pay / Alipay. No cracked software or pirated keys."}
+};
+function resolveLang(){try{var q=new URLSearchParams(location.search).get("lang");if(q==="zh"||q==="en")return q;var saved=localStorage.getItem(LANG_KEY);if(saved==="zh"||saved==="en")return saved;}catch(e){}return "en";}
+var lang=resolveLang();
+var ZH_TEXT={},ZH_HTML={},ZH_PH={},ZH_ARIA={};
+Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(el){ZH_TEXT[el.getAttribute("data-i18n")]=el.textContent;});
+Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"),function(el){ZH_HTML[el.getAttribute("data-i18n-html")]=el.innerHTML;});
+Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"),function(el){ZH_PH[el.getAttribute("data-i18n-ph")]=el.getAttribute("placeholder")||"";});
+Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"),function(el){ZH_ARIA[el.getAttribute("data-i18n-aria")]=el.getAttribute("aria-label")||"";});
+function paidEn(s){return s.replace("（付费版）"," (paid)").replace("（付费授权）"," (paid license)").replace("（商用）"," (commercial)");}
+function altEn(s){return s.replace(/免费版/g,"(free)").replace(/社区版/g,"Community").replace(/开源版/g,"Open-source").replace(/工具集/g,"Tools");}
+function linkEn(s){return s.replace("官网下载","official download").replace("官方仓库","official repo").replace("在线版","online").replace("官网","official site");}
+function applyLang(next,updateUrl){
+  lang=(next==="zh")?"zh":"en";
+  document.documentElement.lang=(lang==="en")?"en":"zh-CN";
+  document.documentElement.dataset.lang=lang;
+  document.title=META[lang].title;
+  var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",META[lang].desc);
+  var ogt=document.querySelector('meta[property="og:title"]');if(ogt)ogt.setAttribute("content",META[lang].title);
+  var ogd=document.querySelector('meta[property="og:description"]');if(ogd)ogd.setAttribute("content",META[lang].desc);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(el){var k=el.getAttribute("data-i18n");el.textContent=(lang==="en"&&EN[k])?EN[k]:(ZH_TEXT[k]||el.textContent);});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"),function(el){var k=el.getAttribute("data-i18n-html");el.innerHTML=(lang==="en"&&EN[k])?EN[k]:(ZH_HTML[k]||el.innerHTML);});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"),function(el){var k=el.getAttribute("data-i18n-ph");el.setAttribute("placeholder",(lang==="en"&&EN[k])?EN[k]:(ZH_PH[k]||""));});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"),function(el){var k=el.getAttribute("data-i18n-aria");el.setAttribute("aria-label",(lang==="en"&&EN[k])?EN[k]:(ZH_ARIA[k]||""));});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lang-btn]"),function(b){var on=b.getAttribute("data-lang-btn")===lang;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false");});
+  try{localStorage.setItem(LANG_KEY,lang);}catch(e){}
+  if(updateUrl){try{var u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState(null,"",u.toString());}catch(e){}}
+  renderFilters();render();refreshModal();
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-lang-btn]"),function(b){
+  b.addEventListener("click",function(){applyLang(b.getAttribute("data-lang-btn"),true);});
+});
 var state={cat:"全部",q:""};
 var grid=document.getElementById("grid"),countEl=document.getElementById("count"),emptyEl=document.getElementById("empty");
 document.getElementById("stat-count").textContent=CATALOG.length;
@@ -296,49 +346,70 @@ function render(){
   var list=CATALOG.filter(function(it){
     if(state.cat!=="全部"&&it.cat!==state.cat)return false;
     if(!q)return true;
-    return (it.paid+" "+it.alt+" "+it.cat+" "+it.use).toLowerCase().indexOf(q)!==-1;
+    return ((SEARCH_EXTRA[it.cat]||"")+" "+it.paid+" "+paidEn(it.paid)+" "+it.alt+" "+altEn(it.alt)+" "+it.cat+" "+(CAT_EN[it.cat]||"")+" "+it.use+" "+(USE_EN[it.paid]||"")).toLowerCase().indexOf(q)!==-1;
   });
   grid.innerHTML=list.map(function(it){
-    var links=it.links.map(function(l){return '<a href="https://'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+' ↗</a>';}).join("");
-    return '<article class="card"><span class="cat">'+esc(it.cat)+'</span><h3>'+esc(it.paid)+' <span class="arrow">→</span></h3><div class="alt">'+esc(it.alt)+'</div><p>'+esc(it.use)+'</p><div class="links">'+links+'</div></article>';
+    var links=it.links.map(function(l){return '<a href="https://'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(lang==="en"?linkEn(l[0]):l[0])+' ↗</a>';}).join("");
+    var catLabel=lang==="en"?(CAT_EN[it.cat]||it.cat):it.cat;
+    var paidLabel=lang==="en"?paidEn(it.paid):it.paid;
+    var altLabel=lang==="en"?altEn(it.alt):it.alt;
+    var useLabel=lang==="en"?(USE_EN[it.paid]||it.use):it.use;
+    return '<article class="card"><span class="cat">'+esc(catLabel)+'</span><h3>'+esc(paidLabel)+' <span class="arrow">→</span></h3><div class="alt">'+esc(altLabel)+'</div><p>'+esc(useLabel)+'</p><div class="links">'+links+'</div></article>';
   }).join("");
-  countEl.textContent="共 "+list.length+" 条替代方案（目录总计 "+CATALOG.length+" 条）";
+  countEl.textContent=lang==="en"?(list.length+" alternative"+(list.length===1?"":"s")+" shown ("+CATALOG.length+" in the full directory)"):"共 "+list.length+" 条替代方案（目录总计 "+CATALOG.length+" 条）";
   emptyEl.style.display=list.length?"none":"block";
 }
 var filtersEl=document.getElementById("filters");
-CATS.forEach(function(c){
-  var b=document.createElement("button");
-  b.className="chip";b.type="button";b.textContent=c;
-  b.setAttribute("aria-pressed",c===state.cat?"true":"false");
-  b.addEventListener("click",function(){
-    state.cat=c;
-    Array.prototype.forEach.call(filtersEl.children,function(x){x.setAttribute("aria-pressed",x.textContent===c?"true":"false");});
-    render();
+function renderFilters(){
+  filtersEl.innerHTML="";
+  CATS.forEach(function(c){
+    var b=document.createElement("button");
+    b.className="chip";b.type="button";b.textContent=lang==="en"?(CAT_EN[c]||c):c;
+    b.setAttribute("aria-pressed",c===state.cat?"true":"false");
+    b.addEventListener("click",function(){
+      state.cat=c;
+      Array.prototype.forEach.call(filtersEl.children,function(x,i){x.setAttribute("aria-pressed",CATS[i]===c?"true":"false");});
+      render();
+    });
+    filtersEl.appendChild(b);
   });
-  filtersEl.appendChild(b);
-});
+}
+renderFilters();
 document.getElementById("search").addEventListener("input",function(e){state.q=e.target.value;render();});
 render();
 var overlay=document.getElementById("overlay"),qrImg=document.getElementById("qr-img"),qrTip=document.getElementById("qr-tip");
-var current={plan:"年付（全部4个迁移包）",price:"99",pay:"wechat",deliver:""};
+var PLANS_ZH={};
+Array.prototype.forEach.call(document.querySelectorAll("[data-plan-key]"),function(btn){
+  PLANS_ZH[btn.getAttribute("data-plan-key")]={name:btn.getAttribute("data-plan"),deliver:btn.getAttribute("data-deliver")||""};
+});
+var current={planKey:"yearly",price:"99",pay:"wechat"};
+function planInfo(){return lang==="en"?PLANS_EN[current.planKey]:PLANS_ZH[current.planKey];}
 function refreshModal(){
-  document.getElementById("modal-plan").textContent=current.plan;
+  var info=planInfo();if(!info)return;
+  document.getElementById("modal-plan").textContent=info.name;
   document.getElementById("modal-price").textContent="¥"+current.price;
   document.getElementById("step-price").textContent="¥"+current.price;
-  document.getElementById("step-note").textContent=current.plan+"+你的邮箱";
-  if(current.deliver)document.getElementById("modal-deliver").textContent=current.deliver;
+  document.getElementById("step-note").textContent=info.name+(lang==="en"?" + your email":"+你的邮箱");
+  document.getElementById("modal-deliver").textContent=info.deliver;
   qrImg.src=QR[current.pay];
-  qrImg.alt=(current.pay==="wechat"?"微信支付":"支付宝")+"收款二维码";
-  qrTip.textContent=(current.pay==="wechat"?"打开微信「扫一扫」":"打开支付宝「扫一扫」")+"，输入 ¥"+current.price+" 并备注套餐名+邮箱";
-  var subject="Owen Soft 迁移包购买："+current.plan+" ¥"+current.price;
-  var body="你好，我已付款购买 Owen Soft 迁移包，请核对发货。\n\n套餐："+current.plan+"（¥"+current.price+"）\n月付选包（月付填写：设计/视频/办公科研/开发）：\n付款方式："+(current.pay==="wechat"?"微信支付":"支付宝")+"\n付款备注邮箱：（填写你备注的邮箱）\n交易号：（填写，或在附件附上付款截图）\n付款时间：\n";
-  document.getElementById("mail-btn").href="mailto:shaoouso@hotmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  if(lang==="en"){
+    qrImg.alt=(current.pay==="wechat"?"WeChat Pay":"Alipay")+" payment QR code (RMB)";
+    qrTip.textContent="Open "+(current.pay==="wechat"?"WeChat":"Alipay")+" Scan, enter ¥"+current.price+" (RMB), and add the note: plan name + your email";
+    var subjectEn="Owen Soft migration pack purchase: "+info.name+" ¥"+current.price;
+    var bodyEn="Hello, I have paid for an Owen Soft migration pack. Please verify and deliver.\n\nPlan: "+info.name+" (¥"+current.price+" RMB)\nMonthly pack choice (monthly only: design / video / office & research / development):\nPayment method: "+(current.pay==="wechat"?"WeChat Pay":"Alipay")+"\nEmail in payment note: (the email you wrote in the note)\nTransaction ID: (fill in, or attach a payment screenshot)\nPayment time:\n\nI understand the packs are Chinese-language guides.\n";
+    document.getElementById("mail-btn").href="mailto:shaoouso@hotmail.com?subject="+encodeURIComponent(subjectEn)+"&body="+encodeURIComponent(bodyEn);
+  }else{
+    qrImg.alt=(current.pay==="wechat"?"微信支付":"支付宝")+"收款二维码";
+    qrTip.textContent=(current.pay==="wechat"?"打开微信「扫一扫」":"打开支付宝「扫一扫」")+"，输入 ¥"+current.price+" 并备注套餐名+邮箱";
+    var subject="Owen Soft 迁移包购买："+info.name+" ¥"+current.price;
+    var body="你好，我已付款购买 Owen Soft 迁移包，请核对发货。\n\n套餐："+info.name+"（¥"+current.price+"）\n月付选包（月付填写：设计/视频/办公科研/开发）：\n付款方式："+(current.pay==="wechat"?"微信支付":"支付宝")+"\n付款备注邮箱：（填写你备注的邮箱）\n交易号：（填写，或在附件附上付款截图）\n付款时间：\n";
+    document.getElementById("mail-btn").href="mailto:shaoouso@hotmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  }
 }
 Array.prototype.forEach.call(document.querySelectorAll("[data-plan]"),function(btn){
   btn.addEventListener("click",function(){
-    current.plan=btn.getAttribute("data-plan");
+    current.planKey=btn.getAttribute("data-plan-key");
     current.price=btn.getAttribute("data-price");
-    current.deliver=btn.getAttribute("data-deliver")||"";
     refreshModal();
     overlay.classList.add("open");
     document.getElementById("modal-close").focus();
@@ -355,7 +426,7 @@ function closeModal(){overlay.classList.remove("open");}
 document.getElementById("modal-close").addEventListener("click",closeModal);
 overlay.addEventListener("click",function(e){if(e.target===overlay)closeModal();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
-refreshModal();
+applyLang(lang,false);
 </script>
 </body>
 </html>
